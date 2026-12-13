@@ -1,0 +1,1114 @@
+[
+{
+"name": "Filbert Steps",
+"lat": 37.80197,
+"lon": -122.40464,
+"steps": 72,
+"flights": 11,
+"hood": "North Beach"
+},
+{
+"name": "Vallejo Street Stairway",
+"lat": 37.79916,
+"lon": -122.40441,
+"steps": 39,
+"flights": 7,
+"hood": "North Beach"
+},
+{
+"name": "Sanchez Street",
+"lat": 37.7594,
+"lon": -122.43043,
+"steps": null,
+"flights": 5,
+"hood": "Castro/Upper Market"
+},
+{
+"name": "Lone Mountain Terrace",
+"lat": 37.77891,
+"lon": -122.45491,
+"steps": 39,
+"flights": 5,
+"hood": "Lone Mountain/USF"
+},
+{
+"name": "Pacheco Street",
+"lat": 37.74488,
+"lon": -122.46052,
+"steps": null,
+"flights": 5,
+"hood": "West of Twin Peaks"
+},
+{
+"name": "Franconia Street",
+"lat": 37.74544,
+"lon": -122.40801,
+"steps": null,
+"flights": 4,
+"hood": "Bernal Heights"
+},
+{
+"name": "Blairwood Lane",
+"lat": 37.7543,
+"lon": -122.45812,
+"steps": null,
+"flights": 3,
+"hood": "Inner Sunset"
+},
+{
+"name": "Aerial Way",
+"lat": 37.75267,
+"lon": -122.46995,
+"steps": 205,
+"flights": 3,
+"hood": "Inner Sunset"
+},
+{
+"name": "Esmeralda Avenue",
+"lat": 37.74354,
+"lon": -122.41824,
+"steps": 257,
+"flights": 3,
+"hood": "Bernal Heights"
+},
+{
+"name": "Vista Lane",
+"lat": 37.75205,
+"lon": -122.44578,
+"steps": 20,
+"flights": 3,
+"hood": "Twin Peaks"
+},
+{
+"name": "Greenwich Steps",
+"lat": 37.80284,
+"lon": -122.40455,
+"steps": 331,
+"flights": 3,
+"hood": "North Beach"
+},
+{
+"name": "20th Street",
+"lat": 37.75794,
+"lon": -122.43054,
+"steps": null,
+"flights": 3,
+"hood": "Castro/Upper Market"
+},
+{
+"name": "22nd Street",
+"lat": 37.75438,
+"lon": -122.43612,
+"steps": null,
+"flights": 3,
+"hood": "Noe Valley"
+},
+{
+"name": "Peter Macchiarini Steps",
+"lat": 37.79857,
+"lon": -122.4056,
+"steps": null,
+"flights": 3,
+"hood": "North Beach"
+},
+{
+"name": "Harry Street",
+"lat": 37.74012,
+"lon": -122.43121,
+"steps": 231,
+"flights": 2,
+"hood": "Glen Park"
+},
+{
+"name": "Oneida Avenue",
+"lat": 37.72058,
+"lon": -122.43945,
+"steps": null,
+"flights": 2,
+"hood": "Outer Mission"
+},
+{
+"name": "Lulu Alley",
+"lat": 37.73444,
+"lon": -122.45282,
+"steps": null,
+"flights": 2,
+"hood": "West of Twin Peaks"
+},
+{
+"name": "Terrace Walk",
+"lat": 37.73637,
+"lon": -122.46386,
+"steps": null,
+"flights": 2,
+"hood": "West of Twin Peaks"
+},
+{
+"name": "Acme Alley",
+"lat": 37.75736,
+"lon": -122.44014,
+"steps": null,
+"flights": 2,
+"hood": "Twin Peaks"
+},
+{
+"name": "Pemberton Place",
+"lat": 37.75843,
+"lon": -122.44685,
+"steps": 48,
+"flights": 2,
+"hood": "Inner Sunset"
+},
+{
+"name": "Encinal Walk",
+"lat": 37.75635,
+"lon": -122.47113,
+"steps": null,
+"flights": 2,
+"hood": "Inner Sunset"
+},
+{
+"name": "Vallejo Street",
+"lat": 37.79799,
+"lon": -122.41366,
+"steps": null,
+"flights": 2,
+"hood": "Nob Hill"
+},
+{
+"name": "Peralta Avenue",
+"lat": 37.74493,
+"lon": -122.40891,
+"steps": null,
+"flights": 2,
+"hood": "Bernal Heights"
+},
+{
+"name": "Baker Street",
+"lat": 37.7935,
+"lon": -122.44495,
+"steps": null,
+"flights": 2,
+"hood": "Pacific Heights"
+},
+{
+"name": "Quintara Street",
+"lat": 37.74882,
+"lon": -122.47137,
+"steps": null,
+"flights": 2,
+"hood": "Inner Sunset"
+},
+{
+"name": "Cumberland Street",
+"lat": 37.75868,
+"lon": -122.43133,
+"steps": null,
+"flights": 2,
+"hood": "Castro/Upper Market"
+},
+{
+"name": "Buchanan Street",
+"lat": 37.78513,
+"lon": -122.42971,
+"steps": 4,
+"flights": 2,
+"hood": "Japantown"
+},
+{
+"name": "Mayflower Street",
+"lat": 37.74237,
+"lon": -122.40881,
+"steps": null,
+"flights": 2,
+"hood": "Bernal Heights"
+},
+{
+"name": "Detroit Street",
+"lat": 37.73163,
+"lon": -122.44433,
+"steps": null,
+"flights": 2,
+"hood": "West of Twin Peaks"
+},
+{
+"name": "Goldberg Lane",
+"lat": 37.79018,
+"lon": -122.43366,
+"steps": 4,
+"flights": 2,
+"hood": "Pacific Heights"
+},
+{
+"name": "Wyton Lane",
+"lat": 37.72303,
+"lon": -122.4737,
+"steps": null,
+"flights": 2,
+"hood": "West of Twin Peaks"
+},
+{
+"name": "Fallon Place",
+"lat": 37.7977,
+"lon": -122.41341,
+"steps": null,
+"flights": 2,
+"hood": "Nob Hill"
+},
+{
+"name": "Farnsworth Lane",
+"lat": 37.76375,
+"lon": -122.45474,
+"steps": null,
+"flights": 2,
+"hood": "Inner Sunset"
+},
+{
+"name": "Dixie Alley",
+"lat": 37.75352,
+"lon": -122.44215,
+"steps": null,
+"flights": 1,
+"hood": "Twin Peaks"
+},
+{
+"name": "Penny Lane",
+"lat": 37.73543,
+"lon": -122.43307,
+"steps": null,
+"flights": 1,
+"hood": "Glen Park"
+},
+{
+"name": "3rd Avenue",
+"lat": 37.78708,
+"lon": -122.46151,
+"steps": 28,
+"flights": 1,
+"hood": "Inner Richmond"
+},
+{
+"name": "Vulcan Stairway",
+"lat": 37.76348,
+"lon": -122.44118,
+"steps": 219,
+"flights": 1,
+"hood": "Castro/Upper Market"
+},
+{
+"name": "Avoca Alley",
+"lat": 37.73804,
+"lon": -122.45041,
+"steps": null,
+"flights": 1,
+"hood": "West of Twin Peaks"
+},
+{
+"name": "Reno Place",
+"lat": 37.79976,
+"lon": -122.40544,
+"steps": null,
+"flights": 1,
+"hood": "North Beach"
+},
+{
+"name": "Corbin Place",
+"lat": 37.76187,
+"lon": -122.44289,
+"steps": null,
+"flights": 1,
+"hood": "Castro/Upper Market"
+},
+{
+"name": "Argent Alley",
+"lat": 37.7528,
+"lon": -122.44352,
+"steps": null,
+"flights": 1,
+"hood": "Twin Peaks"
+},
+{
+"name": "Havens Street",
+"lat": 37.79989,
+"lon": -122.41762,
+"steps": null,
+"flights": 1,
+"hood": "Russian Hill"
+},
+{
+"name": "Saint Mary's Avenue",
+"lat": 37.73533,
+"lon": -122.42883,
+"steps": null,
+"flights": 1,
+"hood": "Glen Park"
+},
+{
+"name": "Joy Street",
+"lat": 37.74377,
+"lon": -122.40684,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Onique Lane",
+"lat": 37.73923,
+"lon": -122.43912,
+"steps": null,
+"flights": 1,
+"hood": "Glen Park"
+},
+{
+"name": "Glenhaven Lane",
+"lat": 37.75558,
+"lon": -122.45695,
+"steps": null,
+"flights": 1,
+"hood": "Inner Sunset"
+},
+{
+"name": "Brewster Street",
+"lat": 37.74516,
+"lon": -122.40677,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Cascade Walk",
+"lat": 37.75432,
+"lon": -122.47013,
+"steps": null,
+"flights": 1,
+"hood": "Inner Sunset"
+},
+{
+"name": "Iron Alley",
+"lat": 37.75807,
+"lon": -122.44463,
+"steps": null,
+"flights": 1,
+"hood": "Castro/Upper Market"
+},
+{
+"name": "Sunglow Lane",
+"lat": 37.72928,
+"lon": -122.42054,
+"steps": null,
+"flights": 1,
+"hood": "Excelsior"
+},
+{
+"name": "Opalo Lane",
+"lat": 37.74282,
+"lon": -122.43933,
+"steps": null,
+"flights": 1,
+"hood": "Glen Park"
+},
+{
+"name": "Sunbeam Lane",
+"lat": 37.72013,
+"lon": -122.44071,
+"steps": null,
+"flights": 1,
+"hood": "Outer Mission"
+},
+{
+"name": "Monument Way",
+"lat": 37.76218,
+"lon": -122.4464,
+"steps": 72,
+"flights": 1,
+"hood": "Haight Ashbury"
+},
+{
+"name": "Campus Lane",
+"lat": 37.72597,
+"lon": -122.41535,
+"steps": null,
+"flights": 1,
+"hood": "Portola"
+},
+{
+"name": "Beeman Lane",
+"lat": 37.71454,
+"lon": -122.40039,
+"steps": null,
+"flights": 1,
+"hood": "Visitacion Valley"
+},
+{
+"name": "Clover Lane",
+"lat": 37.75935,
+"lon": -122.44106,
+"steps": null,
+"flights": 1,
+"hood": "Castro/Upper Market"
+},
+{
+"name": "Globe Alley",
+"lat": 37.73502,
+"lon": -122.4576,
+"steps": null,
+"flights": 1,
+"hood": "West of Twin Peaks"
+},
+{
+"name": "Jack Micheline Place",
+"lat": 37.80222,
+"lon": -122.408,
+"steps": null,
+"flights": 1,
+"hood": "North Beach"
+},
+{
+"name": "Coralino Lane",
+"lat": 37.74461,
+"lon": -122.44305,
+"steps": null,
+"flights": 1,
+"hood": "Noe Valley"
+},
+{
+"name": "Jean Way",
+"lat": 37.78062,
+"lon": -122.44917,
+"steps": 29,
+"flights": 1,
+"hood": "Lone Mountain/USF"
+},
+{
+"name": "Larkin Street",
+"lat": 37.80367,
+"lon": -122.42165,
+"steps": 58,
+"flights": 1,
+"hood": "Russian Hill"
+},
+{
+"name": "Mandalay Lane",
+"lat": 37.75073,
+"lon": -122.47143,
+"steps": null,
+"flights": 1,
+"hood": "Inner Sunset"
+},
+{
+"name": "Mount Lane",
+"lat": 37.75423,
+"lon": -122.47158,
+"steps": null,
+"flights": 1,
+"hood": "Inner Sunset"
+},
+{
+"name": "Bessie Street",
+"lat": 37.74664,
+"lon": -122.41499,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Rutledge Street",
+"lat": 37.74512,
+"lon": -122.40603,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "8th Avenue",
+"lat": 37.75112,
+"lon": -122.46386,
+"steps": null,
+"flights": 1,
+"hood": "Inner Sunset"
+},
+{
+"name": "Duncan Street",
+"lat": 37.74584,
+"lon": -122.43115,
+"steps": null,
+"flights": 1,
+"hood": "Noe Valley"
+},
+{
+"name": "Eugenia Avenue",
+"lat": 37.74135,
+"lon": -122.41976,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Faith Street",
+"lat": 37.74435,
+"lon": -122.40698,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Harrison Street",
+"lat": 37.74451,
+"lon": -122.41138,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Kingston Street",
+"lat": 37.74128,
+"lon": -122.42119,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "27th Street",
+"lat": 37.74663,
+"lon": -122.43183,
+"steps": null,
+"flights": 1,
+"hood": "Noe Valley"
+},
+{
+"name": "Amatista Lane",
+"lat": 37.73822,
+"lon": -122.42938,
+"steps": null,
+"flights": 1,
+"hood": "Glen Park"
+},
+{
+"name": "Colleen Way",
+"lat": 37.7397,
+"lon": -122.4383,
+"steps": null,
+"flights": 1,
+"hood": "Glen Park"
+},
+{
+"name": "Kenny Alley",
+"lat": 37.71905,
+"lon": -122.43831,
+"steps": null,
+"flights": 1,
+"hood": "Excelsior"
+},
+{
+"name": "Oriole Way",
+"lat": 37.75099,
+"lon": -122.46737,
+"steps": 84,
+"flights": 1,
+"hood": "Inner Sunset"
+},
+{
+"name": "Greenwich Street",
+"lat": 37.80125,
+"lon": -122.41815,
+"steps": 54,
+"flights": 1,
+"hood": "Russian Hill"
+},
+{
+"name": "Montclair Terrace",
+"lat": 37.80291,
+"lon": -122.41905,
+"steps": null,
+"flights": 1,
+"hood": "Russian Hill"
+},
+{
+"name": "Macondray Lane",
+"lat": 37.79932,
+"lon": -122.41436,
+"steps": null,
+"flights": 1,
+"hood": "Russian Hill"
+},
+{
+"name": "Head Street",
+"lat": 37.71149,
+"lon": -122.4644,
+"steps": null,
+"flights": 1,
+"hood": "Oceanview/Merced/Ingleside"
+},
+{
+"name": "Houston Street",
+"lat": 37.80385,
+"lon": -122.41646,
+"steps": null,
+"flights": 1,
+"hood": "Russian Hill"
+},
+{
+"name": "Forest Hill Path",
+"lat": 37.74885,
+"lon": -122.46201,
+"steps": null,
+"flights": 1,
+"hood": "West of Twin Peaks"
+},
+{
+"name": "Naglee Avenue",
+"lat": 37.71413,
+"lon": -122.44926,
+"steps": null,
+"flights": 1,
+"hood": "Outer Mission"
+},
+{
+"name": "Clifford Terrace Stairway",
+"lat": 37.76346,
+"lon": -122.44294,
+"steps": 42,
+"flights": 1,
+"hood": "Castro/Upper Market"
+},
+{
+"name": "Levant Street Stairway",
+"lat": 37.7651,
+"lon": -122.44239,
+"steps": 44,
+"flights": 1,
+"hood": "Castro/Upper Market"
+},
+{
+"name": "15th Avenue",
+"lat": 37.75958,
+"lon": -122.47235,
+"steps": null,
+"flights": 1,
+"hood": "Inner Sunset"
+},
+{
+"name": "De Forest Way",
+"lat": 37.76488,
+"lon": -122.43666,
+"steps": null,
+"flights": 1,
+"hood": "Castro/Upper Market"
+},
+{
+"name": "Athens Street",
+"lat": 37.72503,
+"lon": -122.4258,
+"steps": null,
+"flights": 1,
+"hood": "Excelsior"
+},
+{
+"name": "Liberty Street",
+"lat": 37.75704,
+"lon": -122.43214,
+"steps": null,
+"flights": 1,
+"hood": "Castro/Upper Market"
+},
+{
+"name": "Glendale Street",
+"lat": 37.75611,
+"lon": -122.4431,
+"steps": null,
+"flights": 1,
+"hood": "Twin Peaks"
+},
+{
+"name": "Mono Street",
+"lat": 37.75836,
+"lon": -122.44357,
+"steps": null,
+"flights": 1,
+"hood": "Castro/Upper Market"
+},
+{
+"name": "Douglass Street",
+"lat": 37.75726,
+"lon": -122.43902,
+"steps": null,
+"flights": 1,
+"hood": "Castro/Upper Market"
+},
+{
+"name": "Jack Balestreri Way",
+"lat": 37.76001,
+"lon": -122.40022,
+"steps": null,
+"flights": 1,
+"hood": "Potrero Hill"
+},
+{
+"name": "Green Street",
+"lat": 37.79892,
+"lon": -122.41438,
+"steps": null,
+"flights": 1,
+"hood": "Russian Hill"
+},
+{
+"name": "Hidden Garden Steps",
+"lat": 37.75961,
+"lon": -122.47357,
+"steps": 148,
+"flights": 1,
+"hood": "Inner Sunset"
+},
+{
+"name": "Peru Avenue",
+"lat": 37.72614,
+"lon": -122.42455,
+"steps": null,
+"flights": 1,
+"hood": "Excelsior"
+},
+{
+"name": "Priest Street",
+"lat": 37.79388,
+"lon": -122.41519,
+"steps": null,
+"flights": 1,
+"hood": "Nob Hill"
+},
+{
+"name": "Moraga Street",
+"lat": 37.75633,
+"lon": -122.47063,
+"steps": null,
+"flights": 1,
+"hood": "Inner Sunset"
+},
+{
+"name": "Tompkins Avenue",
+"lat": 37.73695,
+"lon": -122.41131,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Bronte Street",
+"lat": 37.73747,
+"lon": -122.41031,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Codman Place",
+"lat": 37.79424,
+"lon": -122.40999,
+"steps": null,
+"flights": 1,
+"hood": "Nob Hill"
+},
+{
+"name": "Ward Street",
+"lat": 37.719,
+"lon": -122.40075,
+"steps": null,
+"flights": 1,
+"hood": "Visitacion Valley"
+},
+{
+"name": "Tuscany Alley",
+"lat": 37.8031,
+"lon": -122.41034,
+"steps": null,
+"flights": 1,
+"hood": "North Beach"
+},
+{
+"name": "Gilroy Street",
+"lat": 37.71571,
+"lon": -122.38932,
+"steps": null,
+"flights": 1,
+"hood": "Bayview Hunters Point"
+},
+{
+"name": "Rosenkranz Street",
+"lat": 37.74223,
+"lon": -122.41066,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Nevada St",
+"lat": 37.74234,
+"lon": -122.41106,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Gates Street",
+"lat": 37.7423,
+"lon": -122.41371,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Prentiss Street",
+"lat": 37.74217,
+"lon": -122.41192,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Normandie Terrace",
+"lat": 37.79439,
+"lon": -122.44085,
+"steps": null,
+"flights": 1,
+"hood": "Pacific Heights"
+},
+{
+"name": "Fair Avenue",
+"lat": 37.74504,
+"lon": -122.41845,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Freeman Court",
+"lat": 37.79361,
+"lon": -122.40991,
+"steps": null,
+"flights": 1,
+"hood": "Nob Hill"
+},
+{
+"name": "Lake Merced Hills Community Center Access Stairs",
+"lat": 37.7084,
+"lon": -122.48399,
+"steps": 30,
+"flights": 1,
+"hood": "Lakeshore"
+},
+{
+"name": "McKinley - Vermont Lower Steps",
+"lat": 37.75832,
+"lon": -122.40409,
+"steps": null,
+"flights": 1,
+"hood": "Potrero Hill"
+},
+{
+"name": "Andover Street",
+"lat": 37.74186,
+"lon": -122.4163,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Oakhurst Lane",
+"lat": 37.75705,
+"lon": -122.46072,
+"steps": null,
+"flights": 1,
+"hood": "Inner Sunset"
+},
+{
+"name": "Moultrie Street",
+"lat": 37.74192,
+"lon": -122.41565,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Montcalm Street",
+"lat": 37.74769,
+"lon": -122.40589,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Nevada Street",
+"lat": 37.74157,
+"lon": -122.4113,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Powhattan Avenue",
+"lat": 37.74153,
+"lon": -122.41391,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Flights of Fancy",
+"lat": 37.73067,
+"lon": -122.37405,
+"steps": 87,
+"flights": 1,
+"hood": "Bayview Hunters Point"
+},
+{
+"name": "Hooper's Steps",
+"lat": 37.76853,
+"lon": -122.43881,
+"steps": null,
+"flights": 1,
+"hood": "Haight Ashbury"
+},
+{
+"name": "Banks Street",
+"lat": 37.74169,
+"lon": -122.41262,
+"steps": null,
+"flights": 1,
+"hood": "Bernal Heights"
+},
+{
+"name": "Francisco Street",
+"lat": 37.80397,
+"lon": -122.41856,
+"steps": null,
+"flights": 1,
+"hood": "Russian Hill"
+},
+{
+"name": "Ingerson Avenue",
+"lat": 37.72007,
+"lon": -122.39491,
+"steps": null,
+"flights": 1,
+"hood": "Bayview Hunters Point"
+},
+{
+"name": "Coronado Street",
+"lat": 37.71742,
+"lon": -122.3903,
+"steps": null,
+"flights": 1,
+"hood": "Bayview Hunters Point"
+},
+{
+"name": "Arbol Lane",
+"lat": 37.77929,
+"lon": -122.44383,
+"steps": 70,
+"flights": 1,
+"hood": "Lone Mountain/USF"
+},
+{
+"name": "Vicha Ratanapakdee Way",
+"lat": 37.78169,
+"lon": -122.44372,
+"steps": 66,
+"flights": 1,
+"hood": "Lone Mountain/USF"
+},
+{
+"name": "Selma Way",
+"lat": 37.75485,
+"lon": -122.46905,
+"steps": null,
+"flights": 1,
+"hood": "Inner Sunset"
+},
+{
+"name": "Ridge Lane",
+"lat": 37.71807,
+"lon": -122.44973,
+"steps": null,
+"flights": 1,
+"hood": "Oceanview/Merced/Ingleside"
+},
+{
+"name": "Adah's Stairway",
+"lat": 37.77002,
+"lon": -122.43884,
+"steps": 90,
+"flights": 1,
+"hood": "Haight Ashbury"
+},
+{
+"name": "Saturn Steps",
+"lat": 37.76271,
+"lon": -122.4406,
+"steps": null,
+"flights": 1,
+"hood": "Castro/Upper Market"
+},
+{
+"name": "Buena Vista Park Waller Steps",
+"lat": 37.76996,
+"lon": -122.43934,
+"steps": 13,
+"flights": 1,
+"hood": "Haight Ashbury"
+},
+{
+"name": "Bruce's Stairs",
+"lat": 37.80367,
+"lon": -122.42023,
+"steps": null,
+"flights": 1,
+"hood": "Russian Hill"
+},
+{
+"name": "Edna Street",
+"lat": 37.73384,
+"lon": -122.44661,
+"steps": null,
+"flights": 1,
+"hood": "West of Twin Peaks"
+},
+{
+"name": "Ortega Way",
+"lat": 37.7526,
+"lon": -122.47147,
+"steps": 148,
+"flights": 1,
+"hood": "Inner Sunset"
+},
+{
+"name": "Pier 39",
+"lat": 37.81049,
+"lon": -122.41059,
+"steps": null,
+"flights": 1,
+"hood": "North Beach"
+},
+{
+"name": "Shiloh's Way",
+"lat": 37.76098,
+"lon": -122.44438,
+"steps": null,
+"flights": 1,
+"hood": "Castro/Upper Market"
+},
+{
+"name": "Zelda Way",
+"lat": 37.73571,
+"lon": -122.43295,
+"steps": null,
+"flights": 1,
+"hood": "Glen Park"
+},
+{
+"name": "Functional and Fantasy Stair",
+"lat": 37.77916,
+"lon": -122.41598,
+"steps": 26,
+"flights": 1,
+"hood": "Tenderloin"
+}
+]

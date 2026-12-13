@@ -1,0 +1,176 @@
+{
+ "figures": [
+  {
+   "zone": "NoPa",
+   "name": "Curtis \"CB\" Bryant",
+   "bio": "The \"Mayor of Divisadero.\" A Laguna Honda nurse and Army medic who lived on the street from 1973, known for his bold style, small gifts and catchphrases. His mural is on Madrone Art Bar.",
+   "url": "https://www.sfgate.com/characters/article/mayor-of-divisadero-curtis-cb-bryant-sf-16021961.php",
+   "tie": null
+  },
+  {
+   "zone": "North Beach",
+   "name": "Joe DiMaggio",
+   "bio": "Joseph Paul DiMaggio, nicknamed \"Joltin' Joe\", \"the Yankee Clipper\" and \"Joe D.\", was an American professional baseball center fielder who played his entire 13-year career in Major League Baseball for the New York Yankees. Born to Italian immigrants in California, he is considered to be one of the greatest baseball players of all time and set the record for the longest hitting streak.",
+   "url": "https://en.wikipedia.org/wiki/Joe_DiMaggio",
+   "tie": "Grew up in North Beach, a fisherman's son; the neighborhood playground carries his name."
+  },
+  {
+   "zone": "Western Addition",
+   "name": "Charles Sullivan",
+   "bio": "Charles Sullivan was the Black American concert promoter and businessman who created San Francisco's Fillmore Auditorium.",
+   "url": "https://en.wikipedia.org/wiki/Charles_Sullivan_(promoter)",
+   "tie": "Ran dances at the Fillmore Auditorium before Bill Graham, at the heart of the Harlem of the West."
+  },
+  {
+   "zone": "Castro/Upper Market",
+   "name": "Gilbert Baker",
+   "bio": "Gilbert Baker was an American artist, designer, activist, and vexillographer, best known as the creator of the rainbow flag.",
+   "url": "https://en.wikipedia.org/wiki/Gilbert_Baker_(artist)",
+   "tie": "Sewed the first rainbow flags in 1978 for San Francisco's Pride parade."
+  },
+  {
+   "zone": "Mission",
+   "name": "Ren\u00e9 Ya\u00f1ez",
+   "bio": "Ren\u00e9 Ya\u00f1ez was a Mexican-American painter, assemblage artist, performance artist, curator and community activist located in San Francisco, California. He was a well-known contributor to the arts of San Francisco and is a co-founder of Galer\u00eda de la Raza, a non-profit community focused gallery that features Latino and Chicano artists and their allies.",
+   "url": "https://en.wikipedia.org/wiki/Ren%C3%A9_Ya%C3%B1ez",
+   "tie": "Co-founded Galer\u00eda de la Raza and helped bring D\u00eda de los Muertos to the Mission."
+  },
+  {
+   "zone": "Bernal Heights",
+   "name": "Susan Cervantes",
+   "bio": "Susan Kelk Cervantes is an American artist. She is a leading member of the San Francisco mural movement and the co-founder and executive director of the community-based non-profit, Precita Eyes Muralists.",
+   "url": "https://en.wikipedia.org/wiki/Susan_Cervantes",
+   "tie": "Founded Precita Eyes Muralists on Precita Avenue."
+  },
+  {
+   "zone": "Tenderloin",
+   "name": "Cecil Williams",
+   "bio": "Albert Cecil Williams was an American pastor, civil and LGBT rights activist, community leader, and author who was the pastor of Glide Memorial Church in San Francisco. He was one of the first five African-American graduates of the Perkins School of Theology at Southern Methodist University.",
+   "url": "https://en.wikipedia.org/wiki/Cecil_Williams_(pastor)",
+   "tie": "Led Glide Memorial Church, feeding and sheltering the Tenderloin for decades."
+  },
+  {
+   "zone": "Chinatown",
+   "name": "Him Mark Lai",
+   "bio": "Him Mark Lai was an American historian and writer. He contributed to Chinese American historiography.",
+   "url": "https://en.wikipedia.org/wiki/Him_Mark_Lai",
+   "tie": "Chronicled Chinese American history from San Francisco's Chinatown."
+  },
+  {
+   "zone": "Japantown",
+   "name": "Hats Aizawa",
+   "bio": "Hatsuro \"Hats\" Aizawa spent a lifetime serving Japantown: a founding board member of the San Francisco Japantown Foundation and co-chair of the 2006 Japantown Centennial.",
+   "url": "https://rafu.com/2013/10/s-f-japantown-community-leader-hats-aizawa-dies/",
+   "tie": null
+  },
+  {
+   "zone": "Haight Ashbury",
+   "name": "Chet Helms",
+   "bio": "Chester Leo \"Chet\" Helms, often called the father of San Francisco's 1967 \"Summer of Love,\" was a music promoter and a counterculture figure in San Francisco during its hippie period in the mid- to-late 1960s. Helms was the founder and manager of Big Brother and the Holding Company and recruited Janis Joplin as its lead singer.",
+   "url": "https://en.wikipedia.org/wiki/Chet_Helms",
+   "tie": "Ran the Family Dog and the Avalon Ballroom during the Summer of Love."
+  },
+  {
+   "zone": "South of Market",
+   "name": "Jack London",
+   "bio": "John Griffith London, better known as Jack London, was an American novelist, journalist and activist. A pioneer of commercial fiction and American magazines, he was one of the first American authors to become an international celebrity and earn a large fortune from writing.",
+   "url": "https://en.wikipedia.org/wiki/Jack_London",
+   "tie": "Born in 1876 at Third and Brannan."
+  },
+  {
+   "zone": "Financial District/South Beach",
+   "name": "Harry Bridges",
+   "bio": "Harry Bridges was an Australian-born American union leader, first with the International Longshoremen's Association. In 1937, he led several Pacific Coast chapters of the ILA to form a new union, the International Longshore and Warehouse Union, expanding its ranks to include thousands of additional warehouse workers.",
+   "url": "https://en.wikipedia.org/wiki/Harry_Bridges",
+   "tie": "Led the 1934 waterfront strike; the plaza at the Ferry Building is named for him."
+  },
+  {
+   "zone": "Noe Valley",
+   "name": "Ruth Asawa",
+   "bio": "Ruth Aiko Asawa was an American modernist artist primarily known for her abstract looped-wire sculptures inspired by natural and organic forms. In addition to her three-dimensional work, Asawa created figurative and abstract drawings and prints influenced by nature, particularly flowers and plants.",
+   "url": "https://en.wikipedia.org/wiki/Ruth_Asawa",
+   "tie": "Lived and worked in Noe Valley; her fountains are all over the city."
+  },
+  {
+   "zone": "Hayes Valley",
+   "name": "Patricia Walkup",
+   "bio": "Neighborhood activist who fought to tear down the earthquake-damaged Central Freeway. Patricia's Green, the park where it once stood, is named for her.",
+   "url": null,
+   "tie": null
+  },
+  {
+   "zone": "Russian Hill",
+   "name": "Jack Kerouac",
+   "bio": "Jean-Louis Lebris de K\u00e9rouac, known as Jack Kerouac, was an American novelist and poet who, alongside William S. Burroughs and Allen Ginsberg, was a pioneer of the Beat Generation.",
+   "url": "https://en.wikipedia.org/wiki/Jack_Kerouac",
+   "tie": "Stayed with Neal Cassady on Russell Street, an alley off Hyde."
+  },
+  {
+   "zone": "Nob Hill",
+   "name": "Tony Bennett",
+   "bio": "Anthony Dominick Benedetto, known professionally as Tony Bennett, was an American jazz and traditional pop singer. He received many accolades, including 20 Grammy Awards, a Lifetime Achievement Award, and two Primetime Emmy Awards.",
+   "url": "https://en.wikipedia.org/wiki/Tony_Bennett",
+   "tie": "First sang \"I Left My Heart in San Francisco\" at the Fairmont."
+  },
+  {
+   "zone": "Marina",
+   "name": "Bernard Maybeck",
+   "bio": "Bernard Ralph Maybeck was an American architect. He worked primarily in the San Francisco Bay Area, designing public buildings, including the Palace of Fine Arts in San Francisco, and also private houses, especially in Berkeley, where he lived and taught at the University of California.",
+   "url": "https://en.wikipedia.org/wiki/Bernard_Maybeck",
+   "tie": "Designed the Palace of Fine Arts for the 1915 exposition."
+  },
+  {
+   "zone": "Sunset/Parkside",
+   "name": "Henry Doelger",
+   "bio": "Henry Doelger was an American real estate developer and builder known for the creation of large low-cost housing tracts in San Francisco and Daly City. He worked alongside his brothers to form the company Doelger Homes.",
+   "url": "https://en.wikipedia.org/wiki/Henry_Doelger",
+   "tie": "Built thousands of the Sunset's row houses in the 1930s and 40s."
+  },
+  {
+   "zone": "Outer Richmond",
+   "name": "Adolph Sutro",
+   "bio": "Adolph Heinrich Joseph Sutro was a German-American engineer, politician and philanthropist who served as the 24th mayor of San Francisco from 1895 until 1897. Born a German Jew, he moved to Virginia City, Nevada and made a fortune at the Comstock Lode.",
+   "url": "https://en.wikipedia.org/wiki/Adolph_Sutro",
+   "tie": "Built Sutro Baths and Sutro Heights above Ocean Beach; later mayor."
+  },
+  {
+   "zone": "Seacliff",
+   "name": "Robin Williams",
+   "bio": "Robin McLaurin Williams was an American actor and comedian. Known for his improvisational skills and the wide variety of characters he created spontaneously and portrayed in drama and comedy films, he is regarded as one of the greatest comedians of all time.",
+   "url": "https://en.wikipedia.org/wiki/Robin_Williams",
+   "tie": "Made his home in Sea Cliff."
+  },
+  {
+   "zone": "Bayview Hunters Point",
+   "name": "Espanola Jackson",
+   "bio": "Bayview Hunters Point community leader and environmental justice activist.",
+   "url": null,
+   "tie": null
+  },
+  {
+   "zone": "Excelsior",
+   "name": "Jerry Garcia",
+   "bio": "Jerome John Garcia was an American musician who was the lead guitarist and a vocalist with the rock band Grateful Dead, which he co-founded and which came to prominence during the counterculture of the 1960s. Although he disavowed the role, Garcia was viewed by many as the leader of the band.",
+   "url": "https://en.wikipedia.org/wiki/Jerry_Garcia",
+   "tie": "Grew up in the Excelsior; the amphitheater in McLaren Park is named for him."
+  }
+ ],
+ "nopa": [
+  [
+   -122.437611,
+   37.774062
+  ],
+  [
+   -122.445902,
+   37.772995
+  ],
+  [
+   -122.44704,
+   37.778622
+  ],
+  [
+   -122.43874,
+   37.77966
+  ]
+ ]
+}

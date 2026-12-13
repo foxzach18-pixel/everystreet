@@ -1,0 +1,2106 @@
+[
+{
+"lat": 37.77318,
+"lon": -122.39364,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.78422,
+"lon": -122.50183,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.78433,
+"lon": -122.40783,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.80047,
+"lon": -122.4097,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.78769,
+"lon": -122.40744,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.77663,
+"lon": -122.39467,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.77236,
+"lon": -122.44764,
+"name": "Panhandle Toilets",
+"hours": "08:00-17:30",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.76798,
+"lon": -122.50181,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.75215,
+"lon": -122.4188,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.78403,
+"lon": -122.41244,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.76678,
+"lon": -122.49277,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.71006,
+"lon": -122.38955,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.73602,
+"lon": -122.48716,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.73618,
+"lon": -122.47821,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.73715,
+"lon": -122.47641,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.82722,
+"lon": -122.51069,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.83279,
+"lon": -122.48034,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.73321,
+"lon": -122.50342,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.73409,
+"lon": -122.50526,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.73374,
+"lon": -122.50297,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.7332,
+"lon": -122.49997,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.73194,
+"lon": -122.50278,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.77132,
+"lon": -122.39861,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.79362,
+"lon": -122.40702,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.80277,
+"lon": -122.41209,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.79568,
+"lon": -122.42064,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.80847,
+"lon": -122.42095,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.7396,
+"lon": -122.47618,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.82937,
+"lon": -122.48326,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.80852,
+"lon": -122.47109,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.76854,
+"lon": -122.4279,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.76281,
+"lon": -122.43474,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.76981,
+"lon": -122.46865,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.76848,
+"lon": -122.49716,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.80568,
+"lon": -122.44828,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.80563,
+"lon": -122.45176,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.78795,
+"lon": -122.49095,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.76024,
+"lon": -122.50958,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.82818,
+"lon": -122.48954,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.75437,
+"lon": -122.44647,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.76845,
+"lon": -122.45357,
+"name": "Public restroom",
+"hours": "24/7",
+"wheelchair": "yes",
+"fee": "yes"
+},
+{
+"lat": 37.80647,
+"lon": -122.43454,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.77964,
+"lon": -122.51155,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.74007,
+"lon": -122.37592,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "limited",
+"fee": "no"
+},
+{
+"lat": 37.82686,
+"lon": -122.42275,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.71485,
+"lon": -122.50253,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.75941,
+"lon": -122.4224,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.7829,
+"lon": -122.40119,
+"name": "Public restroom",
+"hours": "09:00-17:00",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.74353,
+"lon": -122.48093,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.72575,
+"lon": -122.4997,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.80111,
+"lon": -122.41062,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.71244,
+"lon": -122.48959,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.76936,
+"lon": -122.51019,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.72684,
+"lon": -122.44779,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.74789,
+"lon": -122.43843,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.74776,
+"lon": -122.43842,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.73306,
+"lon": -122.49981,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.77598,
+"lon": -122.42752,
+"name": "Public restroom",
+"hours": "08:00-17:30",
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.80127,
+"lon": -122.4168,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.79058,
+"lon": -122.45975,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.78309,
+"lon": -122.51039,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.75613,
+"lon": -122.39705,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.74392,
+"lon": -122.44025,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.74143,
+"lon": -122.50711,
+"name": "Public restroom",
+"hours": "Mar-Aug: 08:00-20:00; Sep-Feb: 08:00-17:30",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.74258,
+"lon": -122.42838,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.74232,
+"lon": -122.42848,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.715,
+"lon": -122.43182,
+"name": "Women's Restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.71496,
+"lon": -122.43191,
+"name": "Men's Restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.72241,
+"lon": -122.41449,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.72369,
+"lon": -122.42274,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.72244,
+"lon": -122.41443,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.80609,
+"lon": -122.42283,
+"name": "Public restroom",
+"hours": "24/7",
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.72513,
+"lon": -122.44561,
+"name": "Men",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.72513,
+"lon": -122.44547,
+"name": "Women",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.79396,
+"lon": -122.45586,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.75699,
+"lon": -122.48699,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.82703,
+"lon": -122.49933,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.80567,
+"lon": -122.42312,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.8018,
+"lon": -122.45632,
+"name": "Public restroom",
+"hours": "Mo-Su 07:00-19:30",
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.80909,
+"lon": -122.4097,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.80478,
+"lon": -122.40221,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.8048,
+"lon": -122.40225,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.72793,
+"lon": -122.47659,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.7278,
+"lon": -122.47658,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.72883,
+"lon": -122.47747,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.70393,
+"lon": -122.48473,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.78508,
+"lon": -122.42905,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.79784,
+"lon": -122.39596,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.78213,
+"lon": -122.49426,
+"name": "Public restroom",
+"hours": "Mar-Aug: 08:00-20:00+ open \"Summer hours\"; Sep-Jan: 08:00-17:30+ open \"Winter hours\"",
+"wheelchair": "no",
+"fee": "no"
+},
+{
+"lat": 37.80635,
+"lon": -122.42387,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.79179,
+"lon": -122.40546,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.72405,
+"lon": -122.4562,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.73693,
+"lon": -122.44054,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.7688,
+"lon": -122.38695,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.71606,
+"lon": -122.4574,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.75434,
+"lon": -122.4465,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.76801,
+"lon": -122.49668,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.76954,
+"lon": -122.43446,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.75167,
+"lon": -122.45587,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.76239,
+"lon": -122.41878,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.79127,
+"lon": -122.45375,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.80154,
+"lon": -122.43324,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.80149,
+"lon": -122.43323,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.79443,
+"lon": -122.39938,
+"name": "Public restroom",
+"hours": "24/7",
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.78475,
+"lon": -122.43219,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.78026,
+"lon": -122.41306,
+"name": "Public restroom",
+"hours": "24/7",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.82695,
+"lon": -122.49935,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.80165,
+"lon": -122.45697,
+"name": "Public restroom",
+"hours": "Mo-Su 09:00-17:00",
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.78389,
+"lon": -122.40296,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.81049,
+"lon": -122.41086,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.81356,
+"lon": -122.35992,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.79499,
+"lon": -122.3988,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.77877,
+"lon": -122.41702,
+"name": "Civic Center Pit Stop",
+"hours": "Mo-Su 07:00-19:00",
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.76391,
+"lon": -122.39885,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.81087,
+"lon": -122.41036,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.81059,
+"lon": -122.41032,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.78556,
+"lon": -122.41808,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.80357,
+"lon": -122.42123,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.80374,
+"lon": -122.45578,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.82265,
+"lon": -122.37547,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.75072,
+"lon": -122.49828,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.75066,
+"lon": -122.49834,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.78289,
+"lon": -122.40116,
+"name": "Public restroom",
+"hours": "09:00-17:00",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.76938,
+"lon": -122.4932,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.7694,
+"lon": -122.49302,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.79474,
+"lon": -122.39471,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.76621,
+"lon": -122.45616,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.76621,
+"lon": -122.45586,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.74167,
+"lon": -122.4653,
+"name": "Public restroom",
+"hours": "Mo-Su 08:00-20:00",
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.74857,
+"lon": -122.41604,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.8069,
+"lon": -122.40487,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.72933,
+"lon": -122.40968,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.79683,
+"lon": -122.39499,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.70004,
+"lon": -122.48216,
+"name": "Public restroom",
+"hours": "Mo-Su 08:00-21:00",
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.80938,
+"lon": -122.41644,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.77005,
+"lon": -122.45959,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.78488,
+"lon": -122.40179,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.81739,
+"lon": -122.37144,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.81743,
+"lon": -122.37132,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.76425,
+"lon": -122.4708,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.79771,
+"lon": -122.39572,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.72657,
+"lon": -122.47635,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.79744,
+"lon": -122.45943,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.80735,
+"lon": -122.41813,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.80723,
+"lon": -122.41883,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.76913,
+"lon": -122.50653,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.80261,
+"lon": -122.40601,
+"name": "Public restroom",
+"hours": "24/7",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.7267,
+"lon": -122.4778,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.79259,
+"lon": -122.39703,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.79525,
+"lon": -122.39717,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.74315,
+"lon": -122.38687,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.75151,
+"lon": -122.4652,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.74172,
+"lon": -122.46526,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.7251,
+"lon": -122.47408,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.77631,
+"lon": -122.3885,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.73581,
+"lon": -122.40981,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.80392,
+"lon": -122.4487,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.83277,
+"lon": -122.47821,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.80874,
+"lon": -122.4156,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.8026,
+"lon": -122.46116,
+"name": "Public restroom",
+"hours": "Mo-Su 07:00-19:00",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.78336,
+"lon": -122.47806,
+"name": "Public restroom",
+"hours": "Tu-Fr 10:00-21:00; Sa 09:00-17:00",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.7325,
+"lon": -122.37603,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.73223,
+"lon": -122.37576,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.784,
+"lon": -122.43765,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.784,
+"lon": -122.43768,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.791,
+"lon": -122.48415,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.80527,
+"lon": -122.41515,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.78179,
+"lon": -122.46821,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.7339,
+"lon": -122.43379,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.76351,
+"lon": -122.4587,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.75825,
+"lon": -122.42797,
+"name": "Dolores Park Pissoir",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.77018,
+"lon": -122.45108,
+"name": "Public restroom",
+"hours": "Th, Sa 10:00-17:45; Mo 11:00-17:45; Tu 10:00-19:45; We 12:00-19:45; Fr 13:00-17:45; Su 13:00-16:45",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.77936,
+"lon": -122.41584,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.77935,
+"lon": -122.41589,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.77936,
+"lon": -122.41585,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.77935,
+"lon": -122.4159,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.7789,
+"lon": -122.41909,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.76303,
+"lon": -122.3875,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.73886,
+"lon": -122.41615,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.73887,
+"lon": -122.41617,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.7785,
+"lon": -122.49714,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.8056,
+"lon": -122.42307,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.79238,
+"lon": -122.48306,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.82693,
+"lon": -122.42136,
+"name": "Restrooms",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.82647,
+"lon": -122.42223,
+"name": "Restrooms",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.79172,
+"lon": -122.42812,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.76376,
+"lon": -122.43851,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.7946,
+"lon": -122.40561,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.73089,
+"lon": -122.3837,
+"name": "Public restroom",
+"hours": "08:00-20:00",
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.76819,
+"lon": -122.45892,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.79125,
+"lon": -122.43816,
+"name": "Public restroom",
+"hours": "08:00-17:30",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.77098,
+"lon": -122.47685,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.77153,
+"lon": -122.47208,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.7702,
+"lon": -122.49562,
+"name": "Model Yacht Clubhouse",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.76639,
+"lon": -122.4767,
+"name": "Public restroom",
+"hours": "Jan-Mar Mo-Su 08:00-17:30; Apr-Sep Mo-Su 08:00-20:00; Oct-Dec Mo-Su 08:00-17:30",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.76854,
+"lon": -122.46538,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.76728,
+"lon": -122.50797,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.76953,
+"lon": -122.48471,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.83291,
+"lon": -122.48049,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.80977,
+"lon": -122.47645,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.7823,
+"lon": -122.43567,
+"name": "Public restroom",
+"hours": "08:00-17:30",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.73389,
+"lon": -122.44827,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.73519,
+"lon": -122.507,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.80731,
+"lon": -122.47478,
+"name": "Public restroom",
+"hours": "Mo-Su 06:00-21:00",
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.80238,
+"lon": -122.4745,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.80429,
+"lon": -122.42987,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.807,
+"lon": -122.42588,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.72557,
+"lon": -122.39305,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.72887,
+"lon": -122.35918,
+"name": "Latrine",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.71069,
+"lon": -122.49028,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.77676,
+"lon": -122.40603,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.77603,
+"lon": -122.43438,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.70199,
+"lon": -122.43441,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.72519,
+"lon": -122.44426,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.72853,
+"lon": -122.46604,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.78697,
+"lon": -122.47177,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.79216,
+"lon": -122.45329,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.73711,
+"lon": -122.42061,
+"name": "Public restroom",
+"hours": "08:00-17:30",
+"wheelchair": "no",
+"fee": "no"
+},
+{
+"lat": 37.76079,
+"lon": -122.42775,
+"name": "Dolores Park Public Restroom",
+"hours": "06:00-22:00",
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.71355,
+"lon": -122.43001,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.83388,
+"lon": -122.49427,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.72294,
+"lon": -122.41856,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "yes"
+},
+{
+"lat": 37.72086,
+"lon": -122.41693,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.77662,
+"lon": -122.43392,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.80878,
+"lon": -122.41303,
+"name": "Public restroom",
+"hours": "24/7",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.80872,
+"lon": -122.41303,
+"name": "Public restroom",
+"hours": "24/7",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.80116,
+"lon": -122.46298,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.73307,
+"lon": -122.38257,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.70871,
+"lon": -122.37473,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.77259,
+"lon": -122.46083,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.76448,
+"lon": -122.50498,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.778,
+"lon": -122.45772,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.72212,
+"lon": -122.42065,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.78507,
+"lon": -122.43177,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": "no"
+},
+{
+"lat": 37.78531,
+"lon": -122.43035,
+"name": "Public restroom",
+"hours": "Mo-Su 10:00+",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.78052,
+"lon": -122.42584,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.7586,
+"lon": -122.42643,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.79894,
+"lon": -122.39701,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.75154,
+"lon": -122.43923,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.83247,
+"lon": -122.51624,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.79018,
+"lon": -122.38878,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.7985,
+"lon": -122.39449,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "no",
+"fee": null
+},
+{
+"lat": 37.73197,
+"lon": -122.44079,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": null,
+"fee": null
+},
+{
+"lat": 37.79603,
+"lon": -122.39378,
+"name": "Public restroom",
+"hours": "Mo-Su 07:00-22:00",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.79606,
+"lon": -122.39374,
+"name": "Public restroom",
+"hours": "Mo-Su 07:00-22:00",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.79515,
+"lon": -122.3929,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.79513,
+"lon": -122.39294,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.79575,
+"lon": -122.39665,
+"name": "Clay/Drumm",
+"hours": "24/7",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.81012,
+"lon": -122.36319,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.78841,
+"lon": -122.39796,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.78834,
+"lon": -122.39805,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.78884,
+"lon": -122.39722,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.78887,
+"lon": -122.39718,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.78972,
+"lon": -122.39603,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.78979,
+"lon": -122.39611,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.78816,
+"lon": -122.39827,
+"name": "Public restroom",
+"hours": "May-Oct: 06:00-21:00; Nov-Apr: 06:00-20:00",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.78812,
+"lon": -122.39831,
+"name": "Public restroom",
+"hours": "May-Oct: 06:00-21:00; Nov-Apr: 06:00-20:00",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.72817,
+"lon": -122.45162,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.72576,
+"lon": -122.4476,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": null
+},
+{
+"lat": 37.75151,
+"lon": -122.42887,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.80737,
+"lon": -122.4749,
+"name": "Public restroom",
+"hours": null,
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.76494,
+"lon": -122.42007,
+"name": "Mission Pit Stop",
+"hours": "24/7",
+"wheelchair": "yes",
+"fee": "no"
+},
+{
+"lat": 37.74724,
+"lon": -122.41148,
+"name": "Public restroom",
+"hours": "08:00-17:30+",
+"wheelchair": "yes",
+"fee": "no"
+}
+]

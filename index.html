@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{const t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Street</title>
+<meta name="claude:search" content="Every Street: walk every city street in San Francisco. A 3D fog map that clears as you walk, built from your own Strava, Garmin or GPX walks, with neighborhood crowns, badges, stairways, restrooms and street history.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3ecdc,#141c24);--ink:light-dark(#1d2228,#eef1f3);--mute:light-dark(#5e646b,#9aa5af);
+--panel:light-dark(#fffaf0,#1b2530);--line:light-dark(#ddd2bb,#2c3946);
+--sun:#f2b134;--sea:light-dark(#2f6f8f,#6fb3d2);--accent:#e4572e;--fog:light-dark(#cfd5db,#4a5562)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Narrow",Archivo,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:28px;margin-bottom:12px}
+a{color:var(--sea)}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding:18px max(16px,calc(50% - 620px)) 12px}
+header p{margin:4px 0 0;color:var(--mute)}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{font:600 15px Archivo,sans-serif;padding:10px 18px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.stage{position:relative;height:min(80vh,860px);background:#cfe0ea;border-block:1px solid var(--line)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#ov{pointer-events:none}.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(20,30,40,.28))}
+.hud{position:absolute;left:16px;top:16px;background:color-mix(in srgb,var(--panel) 92%,transparent);border-radius:14px;padding:14px 16px;max-width:300px;box-shadow:0 6px 30px #0003}
+.big{font:800 52px/1 "Archivo Narrow",sans-serif;color:var(--ink)}
+.big small{font-size:20px;color:var(--mute)}
+.hud p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.tools{position:absolute;right:16px;top:16px;display:flex;flex-direction:column;gap:8px;align-items:end}
+.chip{font:600 14px Archivo,sans-serif;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=false]{opacity:.6}
+.chip.go{background:var(--sun);color:#1d2228;border-color:var(--sun)}
+.pop{position:absolute;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));max-height:70%;overflow:auto;background:var(--panel);border-radius:14px;padding:14px 16px;box-shadow:0 6px 30px #0004;display:none}
+.pop.on{display:block}
+.pop .x{float:right;border:0;background:none;color:var(--ink);font-size:22px;min-width:44px;min-height:44px;cursor:pointer;margin:-10px -12px 0 0}
+.thumb{width:100%;aspect-ratio:160/112;border-radius:8px;background-color:#333;background-repeat:no-repeat;margin:8px 0}
+.pop ul{padding-left:18px;margin:6px 0;font-size:14px}
+.legend{position:absolute;left:16px;bottom:16px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink);background:var(--panel);border-radius:999px;padding:6px 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+main{padding:28px max(16px,calc(50% - 620px)) 48px;display:grid;gap:36px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 36px}
+.crowns{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.crown{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.crown b{display:block;font:700 19px "Archivo Narrow",sans-serif}
+.crown span{font-size:13px;color:var(--mute)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin:8px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sea)}
+.bar i.d{background:var(--sun)}
+.held{color:var(--accent);font-weight:700;font-size:13px}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge{border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:var(--panel);width:min(100%,200px)}
+.badge b{display:block;font:700 16px "Archivo Narrow",sans-serif}
+.badge span{font-size:13px;color:var(--mute)}
+.badge.no{opacity:.5}
+.note{font-size:13px;color:var(--mute)}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:20px;background:var(--panel);text-align:center;display:grid;gap:4px;justify-items:center}.drop.over{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 12%,var(--panel))}
+.steps{padding-left:22px;margin:8px 0}.steps li{margin-bottom:6px}
+header #tag{margin:4px 0 0;color:var(--mute)}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#cfd5db;font:600 16px Archivo,sans-serif}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1 id="h1">Walk every street in San Francisco</h1><p id="tag">Every Street: the fog clears where you've walked.</p></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><div class="seg" role="group" aria-label="Appearance" id="themeSeg"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="auto">Auto</button></div><div class="seg" role="group" aria-label="Wing"><button id="wFoot" aria-pressed="true">On foot</button><button id="wBike" aria-pressed="false">Bike</button></div></div>
+</header>
+<div class="stage" id="stage">
+ <canvas id="gl" aria-label="3D fog map of San Francisco city streets"></canvas><canvas id="ov" aria-hidden="true"></canvas><div class="vig"></div>
+ <div id="load">Loading the city… <span id="lp"></span></div>
+ <div class="hud"><div class="big" id="pct">–<small>%</small></div><p id="sub">of city streets on foot</p><p id="sub2"></p></div>
+ <div class="tools">
+  <button class="chip" id="tPhotos" aria-pressed="true">Old photos</button>
+  <button class="chip" id="tStairs" aria-pressed="true">Stairways</button>
+  <button class="chip" id="tWC" aria-pressed="true">Restrooms</button>
+  <button class="chip" id="tStory" aria-pressed="true">Street Stories</button>
+  <button class="chip" id="tTargets" aria-pressed="false">Show unwalked</button>
+ </div>
+ <div class="legend"><span><i style="background:#f4dca2"></i>Clear: walked</span><span><i style="background:#dfe4e9;border:1px solid #aab"></i>Fog: not yet</span><span><i style="background:#9fd3ea"></i>Historical photo</span><span><i style="background:#e4572e"></i>Stairway</span><span><i style="background:#3ccb7f"></i>Public restroom</span><span><i style="background:#7b5cd6"></i>Street Story</span></div>
+ <div class="pop" id="pop" role="dialog" aria-live="polite"><button class="x" id="px" aria-label="Close">×</button><div id="pbody"></div></div>
+</div>
+<main>
+ <section id="yours">
+  <h2>Your walks</h2>
+  <p id="wcount" class="note"></p>
+  <div class="drop" id="drop"><b>Drop a Strava archive, GPX, TCX or FIT file here</b><span class="note">Only walks, runs and hikes inside San Francisco count. Your files are read here in your browser and never uploaded.</span>
+   <label class="chip go" style="display:inline-block;margin-top:10px">Choose files<input type="file" id="pickf" multiple accept=".zip,.gpx,.tcx,.fit,.gz" hidden></label>
+   <p id="wmsg" aria-live="polite" style="margin:10px 0 0;font-weight:600"></p></div>
+  <div class="cols" style="margin-top:20px">
+   <div><h3>All your past Strava walks</h3><ol class="steps">
+    <li>On <a href="https://www.strava.com/athlete/delete_your_account" target="_blank" rel="noopener">strava.com</a>, go to <b>Settings</b>, then <b>My Account</b>.</li>
+    <li>Under <b>Download your account</b>, click <b>Get Started</b>, then <b>Request download</b>.</li>
+    <li>Strava emails you a link, usually within a few hours. Download the zip.</li>
+    <li>Drop the zip above. No need to unzip it.</li></ol></div>
+   <div><h3>Just one walk</h3><ol class="steps">
+    <li>On strava.com, open the activity, click <b>⋯</b> and choose <b>Export GPX</b>. On Garmin Connect, open the activity, click the gear and choose <b>Export to GPX</b>.</li>
+    <li>Drop the file above.</li></ol>
+    <h3 style="margin-top:18px">Recording new walks</h3><ol class="steps">
+    <li>Use <b>Start walk</b> in the Every Street phone app. It clears your fog when you finish.</li>
+    <li>Want it on Strava too? Until Strava approves Every Street, start a Walk in the Strava app at the same time, or upload the app's GPX at <a href="https://www.strava.com/upload/select" target="_blank" rel="noopener">strava.com/upload/select</a>.</li></ol></div>
+  </div>
+  <button class="chip" id="wreset" style="margin-top:14px" hidden>Remove all walks from this browser</button>
+ </section>
+ <section>
+  <h2>Neighborhood crowns</h2>
+  <p class="note">Each title goes to whoever walked the biggest share of that neighborhood's city streets in the last 30 days. Walking all of it earns a permanent badge. Crowns without a named figure yet are still being researched.</p>
+  <div class="crowns" id="crowns"></div>
+ </section>
+ <div class="cols">
+  <section><h2>Leaderboard</h2><table><thead><tr><th>#</th><th>Walker</th><th>On foot</th><th>Crowns</th></tr></thead><tbody id="lb"></tbody></table>
+   <p class="note">Just you for now. Other walkers join when sign-up opens.</p>
+   <h3 style="margin-top:22px">Hall of Fame</h3><p class="note">Nobody has walked every city street yet.</p></section>
+  <section><h2>Badges</h2><div class="badges" id="badges"></div>
+   <h3 style="margin-top:26px">Street Stories while you walk</h3>
+   <p class="note">How often the phone app reads history aloud as you pass it. A story never gets cut off; skipped spots are ones you've already passed.</p>
+   <input type="range" id="freq" min="0" max="3" step="1" value="2" aria-label="Story frequency" style="width:100%;min-height:44px">
+   <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute)"><span>Off</span><span>Occasional</span><span>Every ~2 min</span><span>Back-to-back</span></div></section>
+ </div>
+ <p class="note">Street data: DataSF Streets (active, city-maintained). Walk data: your own files, kept in this browser. Historical photos: San Francisco Public Library collection, located by OldSF. Stairways and restrooms: OpenStreetMap contributors. Street Stories: adapted from Wikipedia (CC BY-SA).</p>
+</main>
+<script src="es.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S,P,ST,FG,WC,L,SS,DEM,BL,BASE,ALLB;
+let layers={photos:true,stairs:true,targets:false,wc:true,story:true},anim=null,bike=false;
+
+// ---------- geography: data units are (lon+122.52)*1e5, (lat-37.70)*1e5 ----------
+const KX=0.7903, U=10, EX=1.8;                       // 1 world unit = 10 m, hills x1.8
+const DX=16500, DY=13500;                            // data extent (lon 0.165, lat 0.135 deg)
+const WX=DX*KX/U, WZ=DY/U;                           // world size
+const wx=x=>x*KX/U, wz=y=>-y/U;                      // data -> world (north = -z)
+function elev(x,y){ // metres, bilinear from the 1024 grid (row 0 = north)
+  const N=1024,fx=Math.min(N-1.001,Math.max(0,x/DX*(N-1))),fy=Math.min(N-1.001,Math.max(0,(1-y/DY)*(N-1)));
+  const i=fx|0,j=fy|0,a=fx-i,b=fy-j,h=(p,q)=>DEM[q*N+p];
+  return (h(i,j)*(1-a)+h(i+1,j)*a)*(1-b)+(h(i,j+1)*(1-a)+h(i+1,j+1)*a)*b;}
+const hy=(x,y)=>Math.max(0,elev(x,y))/U*EX;
+
+// ---------- renderer ----------
+const gl=$('gl'),ov=$('ov'),oc=ov.getContext('2d');
+const renderer=new THREE.WebGLRenderer({canvas:gl,antialias:true,preserveDrawingBuffer:true});
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);};
+const SKY=isDark()?0x1a2633:0xcfe0ea;
+scene.background=new THREE.Color(SKY);scene.fog=new THREE.Fog(SKY,1300,3000);
+const camera=new THREE.PerspectiveCamera(32,1,5,8000);
+const controls=new OrbitControls(camera,gl);
+controls.enableDamping=true;controls.dampingFactor=.08;controls.minPolarAngle=.45;controls.maxPolarAngle=.95;controls.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_ROTATE};controls.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.ROTATE};controls.minDistance=60;controls.maxDistance=2600;controls.screenSpacePanning=false;
+const center=new THREE.Vector3(WX*.58,0,-WZ*.45);
+controls.target.copy(center);camera.position.set(center.x-160,760,center.z+1300);
+
+scene.add(new THREE.HemisphereLight(isDark()?0x8fa6c4:0xfff4e0,isDark()?0x1c2420:0x5d6b56,isDark()?.55:.62));
+const sun=new THREE.DirectionalLight(isDark()?0xbfd2ff:0xffd9a6,isDark()?1.3:3.6);
+sun.position.set(center.x-1150,430,center.z+250);sun.target.position.copy(center);scene.add(sun,sun.target);
+sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.0006;sun.shadow.normalBias=.6;sun.shadow.radius=4;
+Object.assign(sun.shadow.camera,{left:-1100,right:1100,top:1100,bottom:-1100,near:10,far:3000});
+
+// ---------- textures painted from data ----------
+const TS=Math.min(4096,renderer.capabilities.maxTextureSize);
+const cx=x=>x/DX*TS, cy=y=>(1-y/DY)*TS;
+function canvas(n){const c=document.createElement('canvas');c.width=c.height=n;return c;}
+const colC=canvas(TS),emC=canvas(TS/2),maskC=canvas(1024);
+function path(g,c,k){g.moveTo(c[0]*k[0],(DY-c[1])*k[1]);for(let i=2;i<c.length;i+=2)g.lineTo(c[i]*k[0],(DY-c[i+1])*k[1]);}
+function ring(g,c,k){path(g,c,k);g.closePath();}
+function paintColor(){const g=colC.getContext('2d'),k=[TS/DX,TS/DY],d=isDark();
+  g.fillStyle=d?'#2b3a44':'#e9d9b4';g.fillRect(0,0,TS,TS);                               // shallows / sand
+  g.fillStyle=d?'#3a4a52':'#ead7b0';g.beginPath();L.land.forEach(r=>ring(g,r[0],k));g.fill(); // land, warm clay
+  g.fillStyle=d?'#2f4a36':'#8fbb6c';g.beginPath();L.parks.forEach(r=>ring(g,r[0],k));g.fill(); // parks
+  g.lineCap=g.lineJoin='round';
+  g.strokeStyle=d?'#55636d':'#d8c49c';g.lineWidth=TS/2600;g.beginPath();for(const s of S.segs)path(g,s[5],k);g.stroke();
+  if(!bike){g.strokeStyle=d?'#efe2c4':'#8a6a45';g.lineWidth=TS/2600;g.beginPath();for(const s of S.segs)if(s[0])path(g,s[5],k);g.stroke();}
+  paintRoute(g,k,TS/900);colT.needsUpdate=true;}
+function paintMask(upto){const n=1024,g=maskC.getContext('2d'),k=[n/DX,n/DY];g.fillStyle='#000';g.fillRect(0,0,n,n);
+  g.filter='blur(3px)';g.strokeStyle='#fff';g.lineCap=g.lineJoin='round';g.lineWidth=5;g.beginPath();
+  if(!bike)for(const s of S.segs)if(s[0]&&(s[2]<0||upto===undefined))path(g,s[5],k);g.stroke();
+  if(!bike&&BL){g.fillStyle='#fff';g.beginPath();for(const r of BL){g.moveTo(r[0]*k[0],(DY-r[1])*k[1]);for(let i=2;i<r.length;i+=2)g.lineTo(r[i]*k[0],(DY-r[i+1])*k[1]);g.closePath();}g.fill();}
+  if(!bike&&upto!==undefined)walks(g,upto,k);g.filter='none';
+  if(L&&L.parks){g.fillStyle='#fff';g.beginPath();L.parks.forEach(r=>ring(g,r[0],k));g.fill();}maskT.needsUpdate=true;}
+function paintGlow(upto){const n=TS/2,g=emC.getContext('2d'),k=[n/DX,n/DY];g.clearRect(0,0,n,n);g.fillStyle='#000';g.fillRect(0,0,n,n);
+  if(bike)return void(emT.needsUpdate=true);
+  g.lineCap=g.lineJoin='round';g.strokeStyle='#ffb22e';g.lineWidth=n/1100;g.shadowColor='#ffcf6b';g.shadowBlur=n/300;
+  g.shadowBlur=0;if(ROUTE){g.globalAlpha=.55;paintRoute(g,k,n/1300);g.globalAlpha=1;}emT.needsUpdate=true;}
+let ROUTE=null,ME=null;
+function paintRoute(g,k,w){if(!ROUTE)return;const c=ROUTE.p,pr=ROUTE.at||0;g.lineCap=g.lineJoin='round';
+  g.strokeStyle='#ffb22e';g.lineWidth=w*1.1;g.beginPath();g.moveTo(c[0]*k[0],(DY-c[1])*k[1]);for(let i=1;i<=pr;i++)g.lineTo(c[2*i]*k[0],(DY-c[2*i+1])*k[1]);g.stroke();
+  g.strokeStyle='#2f8fe0';g.lineWidth=w*1.4;g.beginPath();g.moveTo(c[2*pr]*k[0],(DY-c[2*pr+1])*k[1]);for(let i=pr+1;i<c.length/2;i++)g.lineTo(c[2*i]*k[0],(DY-c[2*i+1])*k[1]);g.stroke();}
+window.EveryStreet={
+  setRoute(p,at){ROUTE=p?{p,at:at||0}:null;paintColor();paintGlow(anim?anim.p:undefined);},
+  setMe(x,y,heading){ME=[x,y,heading||0];},
+  focus(x,y,dist,tilt,az){const t=new THREE.Vector3(wx(x),hy(x,y),wz(y));controls.target.copy(t);const d=dist||300,tl=tilt??0.9,a=az??0;
+    camera.position.set(t.x+d*Math.sin(tl)*Math.sin(a),t.y+d*Math.cos(tl),t.z+d*Math.sin(tl)*Math.cos(a));controls.update();},
+  setTheme(t){document.documentElement.dataset.theme=t;location.reload();}};
+function walks(g,upto,k){for(let w=0;w<S.walks.length&&w<upto;w++){const c=S.walks[w].c,n=c.length/2,lim=Math.min(n,Math.floor(n*Math.min(1,upto-w)));if(lim<2)continue;
+  g.beginPath();g.moveTo(c[0]*k[0],(DY-c[1])*k[1]);for(let i=1;i<lim;i++)g.lineTo(c[2*i]*k[0],(DY-c[2*i+1])*k[1]);g.stroke();}}
+const colT=new THREE.CanvasTexture(colC);colT.colorSpace=THREE.SRGBColorSpace;colT.anisotropy=renderer.capabilities.getMaxAnisotropy();
+const emT=new THREE.CanvasTexture(emC);emT.colorSpace=THREE.SRGBColorSpace;
+const maskT=new THREE.CanvasTexture(maskC);
+const tgtC=canvas(TS/2);const tgtT=new THREE.CanvasTexture(tgtC);
+function paintTargets(){const n=TS/2,g=tgtC.getContext('2d'),k=[n/DX,n/DY];g.fillStyle='#000';g.fillRect(0,0,n,n);
+  if(layers.targets&&!bike){g.strokeStyle='#fff';g.lineCap=g.lineJoin='round';g.lineWidth=n/1700;g.beginPath();for(const s of S.segs)if(!s[0])path(g,s[5],k);g.stroke();}tgtT.needsUpdate=true;}
+
+// ---------- terrain ----------
+const uni={uMask:{value:maskT},uTgt:{value:tgtT},uTime:{value:0},uFog:{value:new THREE.Color(isDark()?0x8796a6:0xf1f4f6)}};
+const NOISE=`
+float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.03+vec2(17.1,9.2);a*=.5;}return s;}`;
+function terrain(){const N=511,geo=new THREE.PlaneGeometry(WX,WZ,N,N);geo.rotateX(-Math.PI/2);geo.translate(WX/2,0,-WZ/2);
+  const p=geo.attributes.position;
+  for(let i=0;i<p.count;i++){const x=p.getX(i)/KX*U,y=-p.getZ(i)*U,e=elev(x,y);p.setY(i,e<0?Math.max(-3,e/U*3):e/U*EX);}
+  geo.computeVertexNormals();
+  const m=new THREE.MeshStandardMaterial({map:colT,emissiveMap:emT,emissive:0xffffff,emissiveIntensity:1.6,roughness:.92,metalness:0});
+  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,uni);
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vUv2;varying vec3 vW;').replace('#include <uv_vertex>','#include <uv_vertex>\nvUv2=uv;vW=(modelMatrix*vec4(position,1.)).xyz;');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uMask;uniform sampler2D uTgt;uniform float uTime;uniform vec3 uFog;varying vec2 vUv2;varying vec3 vW;'+NOISE)
+     .replace('#include <dithering_fragment>',`#include <dithering_fragment>
+       float clear=smoothstep(.18,.55,texture2D(uMask,vUv2).r);
+       float n=fbm(vW.xz*.0012+vec2(uTime*.004,uTime*.002));
+       float fog=(1.-clear)*.80;
+       gl_FragColor.rgb=mix(gl_FragColor.rgb,uFog*(.95+.06*n),fog);
+       float tg=texture2D(uTgt,vUv2).r;gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.93,.33,.20),tg*.92);`);};
+  const mesh=new THREE.Mesh(geo,m);mesh.castShadow=mesh.receiveShadow=true;return mesh;}
+
+// ---------- water ----------
+function water(){const geo=new THREE.PlaneGeometry(9000,9000,1,1);geo.rotateX(-Math.PI/2);
+  const m=new THREE.MeshStandardMaterial({color:isDark()?0x1b4a60:0x2c7591,roughness:.16,metalness:.1});
+  m.onBeforeCompile=sh=>{sh.uniforms.uTime=uni.uTime;
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uTime;varying vec3 vW;'+NOISE)
+     .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+       vec2 q=vW.xz*.05;float e=.4;float a=fbm(q+uTime*.03),b=fbm(q+vec2(e,0)+uTime*.03),c=fbm(q+vec2(0,e)+uTime*.03);
+       normal=normalize(normal+vec3((a-b)*.9,0.,(a-c)*.9));`);};
+  const w=new THREE.Mesh(geo,m);w.position.set(WX/2,.4,-WZ/2);w.receiveShadow=true;return w;}
+
+// ---------- volumetric-looking fog banks ----------
+function fogLayer(y,scale,alpha,speed){const geo=new THREE.PlaneGeometry(WX*1.6,WZ*1.6,1,1);geo.rotateX(-Math.PI/2);
+  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,uniforms:{...uni,uY:{value:y},uS:{value:scale},uA:{value:alpha},uV:{value:speed}},
+   vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+   fragmentShader:`uniform sampler2D uMask;uniform float uTime,uS,uA,uV;uniform vec3 uFog;varying vec3 vW;${NOISE}
+     void main(){vec2 uv=vec2(vW.x/${WX.toFixed(2)},1.+vW.z/${WZ.toFixed(2)});
+       float inside=step(0.,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);
+       float clear=inside*smoothstep(.12,.5,texture2D(uMask,clamp(uv,0.,1.)).r);
+       float n=fbm(vW.xz*uS+vec2(uTime*uV,uTime*uV*.4));
+       float a=smoothstep(.42,.82,n)*(1.-clear)*uA;
+       a*=1.-smoothstep(.55,.78,length(uv-.5));
+       vec3 c=mix(uFog*vec3(.74,.79,.87),uFog*1.04,smoothstep(.45,.9,n));
+       gl_FragColor=vec4(c,a);}`});
+  const f=new THREE.Mesh(geo,m);f.position.set(WX/2,y,-WZ/2);f.renderOrder=2;return f;}
+
+// ---------- overlay: pins and labels projected from 3D ----------
+const v3=new THREE.Vector3();let W=0,H=0;
+function px(x,y,lift=1.2){v3.set(wx(x),hy(x,y)+lift,wz(y)).project(camera);return [(v3.x+1)/2*W,(1-v3.y)/2*H,v3.z];}
+function overlay(){oc.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);oc.clearRect(0,0,W,H);
+  const d=camera.position.distanceTo(controls.target),z=1300/d;
+  const pin=(x,y,r,col,shape)=>{oc.beginPath();if(shape==='sq')oc.roundRect(x-r,y-r,2*r,2*r,r*.4);else if(shape==='tri'){oc.moveTo(x,y-r*1.2);oc.lineTo(x+r*1.1,y+r*.8);oc.lineTo(x-r*1.1,y+r*.8);oc.closePath();}else oc.arc(x,y,r,0,7);
+    oc.shadowColor='rgba(0,0,0,.35)';oc.shadowBlur=4;oc.shadowOffsetY=1.5;oc.fillStyle=col;oc.fill();oc.shadowColor='transparent';oc.lineWidth=1.5;oc.strokeStyle='#fff';oc.stroke();};
+  const at=(x,y,f)=>{const p=px(x,y);if(p[2]<1&&p[0]>-20&&p[1]>-20&&p[0]<W+20&&p[1]<H+20)f(p[0],p[1]);};
+  if(layers.photos&&P&&z>4)for(const p of P)at((p[1]+122.52)*1e5,(p[0]-37.70)*1e5,(a,b)=>pin(a,b,z>7?5:3.5,'#5aa9cf'));
+  if(layers.stairs&&ST&&z>1.4)for(const s of ST)at((s.lon+122.52)*1e5,(s.lat-37.70)*1e5,(a,b)=>pin(a,b,z>3?5.5:4,'#e4572e','tri'));
+  if(layers.wc&&WC&&z>1.4)for(const w of WC)at((w.lon+122.52)*1e5,(w.lat-37.70)*1e5,(a,b)=>pin(a,b,z>3?5.5:4,'#2fb36f','sq'));
+  if(layers.story&&SS&&z>1.1)for(const st of SS)for(const q of st.pts)at((q[0]+122.52)*1e5,(q[1]-37.70)*1e5,(a,b)=>pin(a,b,st.kind==='hood'?7:(z>2?5.5:4),'#7b5cd6'));
+  if(L&&z>1.2){oc.font=`600 ${z>3?14:12}px Archivo,sans-serif`;oc.textAlign='center';oc.lineWidth=3.5;oc.lineJoin='round';
+    for(const [n,lx,ly] of L.labels)at(lx,ly,(a,b)=>{oc.strokeStyle='rgba(255,255,255,.9)';oc.fillStyle='#1d2228';oc.strokeText(n,a,b-10);oc.fillText(n,a,b-10);});}
+  streetNames(z);
+  if(ME){const p=px(ME[0],ME[1],2);if(p[2]<1){oc.fillStyle='rgba(47,143,224,.25)';oc.beginPath();oc.arc(p[0],p[1],22,0,7);oc.fill();oc.fillStyle='#fff';oc.beginPath();oc.arc(p[0],p[1],10,0,7);oc.fill();oc.fillStyle='#2f8fe0';oc.beginPath();oc.arc(p[0],p[1],7,0,7);oc.fill();}}
+  if(z<=1.4&&!ME){oc.font='600 13px Archivo,sans-serif';oc.textAlign='right';oc.fillStyle=isDark()?'rgba(230,236,242,.8)':'rgba(29,34,40,.8)';oc.fillText('Drag to move · scroll to zoom · right-drag to turn',W-16,H-20);}}
+
+
+// ---------- street names along the streets ----------
+let SN=null;
+function prepNames(){SN=[];const tc=s=>s.toLowerCase().replace(/\b([a-z])/g,m=>m.toUpperCase()).replace(/\b0*(\d+)(st|nd|rd|th)\b/gi,(m,a,b)=>a+b.toLowerCase()).replace(/\bMc([a-z])/g,(m,a)=>'Mc'+a.toUpperCase()).replace(/\bO(farrell|shaughnessy|reilly|connor)\b/g,(m,a)=>"O'"+a[0].toUpperCase()+a.slice(1)).replace(/^O ([A-Z])/,"O'$1");
+  for(const s of S.segs){const c=s[5];if(!s[4]||c.length<4||s[3]<45)continue;const n=c.length/2;let L2=0,acc=[0];
+    for(let i=1;i<n;i++){L2+=Math.hypot((c[2*i]-c[2*i-2])*KX,c[2*i+1]-c[2*i-1]);acc.push(L2);}
+    let k=1;while(k<n-1&&acc[k]<L2/2)k++;const t=(L2/2-acc[k-1])/Math.max(1e-6,acc[k]-acc[k-1]);
+    const mx=c[2*k-2]+(c[2*k]-c[2*k-2])*t,my=c[2*k-1]+(c[2*k+1]-c[2*k-1])*t;
+    SN.push({n:tc(s[4]),x:mx,y:my,ax:c[2*k-2],ay:c[2*k-1],bx:c[2*k],by:c[2*k+1],len:s[3]});}
+  SN.sort((a,b)=>b.len-a.len);}
+function streetNames(z){if(!S)return;if(!SN)prepNames();if(z<2.6)return;
+  const dk=isDark(),fs=z>6?12.5:11,boxes=[],last=new Map(),gap=z>6?260:200,tx=controls.target.x/KX*U,ty=-controls.target.z*U,R=4200/z;
+  oc.font=`600 ${fs}px -apple-system,system-ui,sans-serif`;oc.textAlign='center';oc.textBaseline='middle';oc.lineJoin='round';oc.lineWidth=3;
+  let drawn=0;for(const s of SN){if(drawn>70)break;if(Math.abs(s.x-tx)>R||Math.abs(s.y-ty)>R)continue;
+    const p=px(s.x,s.y,.6);if(p[2]>=1||p[0]<10||p[1]<10||p[0]>W-10||p[1]>H-10)continue;
+    const a=px(s.ax,s.ay,.6),b=px(s.bx,s.by,.6);let ang=Math.atan2(b[1]-a[1],b[0]-a[0]);if(ang>Math.PI/2)ang-=Math.PI;if(ang<-Math.PI/2)ang+=Math.PI;
+    const segPx=Math.hypot(b[0]-a[0],b[1]-a[1]),w=oc.measureText(s.n).width+8;
+    const fullPx=segPx*s.len/Math.max(1,Math.hypot((s.bx-s.ax)*KX,s.by-s.ay));if(fullPx<w*.9)continue;
+    const prev=last.get(s.n);if(prev&&prev.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<gap))continue;
+    const ca=Math.abs(Math.cos(ang)),sa=Math.abs(Math.sin(ang)),hw=(w*ca+fs*sa)/2+2,hh=(w*sa+fs*ca)/2+2;
+    if(boxes.some(q=>Math.abs(q[0]-p[0])<q[2]+hw&&Math.abs(q[1]-p[1])<q[3]+hh))continue;
+    boxes.push([p[0],p[1],hw,hh]);(prev||last.set(s.n,[]).get(s.n)).push([p[0],p[1]]);drawn++;
+    oc.save();oc.translate(p[0],p[1]);oc.rotate(ang);oc.strokeStyle=dk?'rgba(20,28,36,.85)':'rgba(255,255,255,.92)';oc.fillStyle=dk?'#e8edf2':'#3b3227';
+    oc.strokeText(s.n,0,0);oc.fillText(s.n,0,0);oc.restore();}
+  oc.textBaseline='alphabetic';}
+
+// ---------- loop ----------
+const clock=new THREE.Clock();
+function size(){const r=gl.getBoundingClientRect();W=r.width;H=r.height;renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.setSize(W,H,false);
+  ov.width=W*devicePixelRatio;ov.height=H*devicePixelRatio;camera.aspect=W/H;camera.updateProjectionMatrix();}
+new ResizeObserver(size).observe(gl);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(){uni.uTime.value=still?0:clock.getElapsedTime();
+  if(anim){anim.p=Math.min(S.walks.length,(performance.now()-anim.t)/2600);paintMask(anim.p);paintGlow(anim.p);if(anim.p>=S.walks.length){anim=null;paintMask();paintGlow();}}
+  controls.update();renderer.render(scene,camera);overlay();requestAnimationFrame(frame);}
+
+// ---------- interaction ----------
+let down=null;
+gl.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+gl.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const r=gl.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top);}down=null;});
+function redraw(){paintTargets();paintColor();paintMask(anim?anim.p:undefined);paintGlow(anim?anim.p:undefined);}
+function drawMask(p){paintMask(p);paintGlow(p);}
+
+function pick(x,y){let best=null,bd=14*14;
+ if(layers.stairs&&ST)for(const s of ST){const [a,b]=px((s.lon+122.52)*1e5,(s.lat-37.70)*1e5);const d=(a-x)**2+(b-y)**2;if(d<bd){bd=d;best={k:'s',v:s};}}
+ if(layers.wc&&WC)for(const w of WC){const [a,b]=px((w.lon+122.52)*1e5,(w.lat-37.70)*1e5);const d=(a-x)**2+(b-y)**2;if(d<bd){bd=d;best={k:'w',v:w};}}
+ if(layers.story&&SS)for(const st of SS)for(const q of st.pts){const [a,b]=px((q[0]+122.52)*1e5,(q[1]-37.70)*1e5);const d=(a-x)**2+(b-y)**2;if(d<bd){bd=d;best={k:'t',v:st};}}
+ if(layers.photos&&P)for(const p of P){const [a,b]=px((p[1]+122.52)*1e5,(p[0]-37.70)*1e5);const d=(a-x)**2+(b-y)**2;if(d<bd){bd=d;best={k:'p',v:p};}}
+ if(!best)return;let h='';
+ if(best.k==='s'){const s=best.v;h=`<h3>${esc(s.name)}</h3><p class="note">${esc(s.hood)} · ${s.flights} flight${s.flights>1?'s':''}${s.steps?` · ${s.steps} steps`:''}</p><p>Stairway quest: climb it on foot to tick it off.</p>`;}
+ else if(best.k==='t'){const st=best.v;h=`<h3>${esc(st.title)}</h3><p class="note">Street Story · ${st.kind==='hood'?'plays as you enter the neighborhood':'plays as you walk this street'}</p><p>${esc(st.text)}</p><p><button class="chip go" id="say">Listen</button> <a href="${esc(st.url)}">Source: Wikipedia</a></p>`;}
+ else if(best.k==='w'){const w=best.v;h=`<h3>${esc(w.name)}</h3><p class="note">Public restroom${w.hours?' · '+esc(w.hours):''}${w.wheelchair==='yes'?' · wheelchair accessible':''}${w.fee==='yes'?' · fee':''}</p><p>Shown on any route that passes within a block.</p>`;}
+ else{const p=best.v;const photos=p[3];
+  h=`<h3>${esc(photos[0][2]||'Historical photo')}</h3>
+  <p class="note">${esc(photos[0][1])} · San Francisco Public Library</p>${photos.length>1?`<p>${photos.length} photos taken here:</p><ul>${photos.slice(0,12).map(q=>`<li>${esc(q[2]||q[0])} <span class="note">${esc(q[1])}</span></li>`).join('')}</ul>`:''}
+  <a href="https://www.oldsf.org/#ll:${p[0].toFixed(6)}|${p[1].toFixed(6)}">See them all on OldSF</a>`;}
+ $('pbody').innerHTML=h;$('pop').classList.add('on');const sb=$('say');if(sb)sb.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(best.v.title+'. '+best.v.text);u.rate=1;speechSynthesis.speak(u);}catch(e){sb.textContent='Audio not available here';}};}
+$('px').onclick=()=>$('pop').classList.remove('on');
+
+function tog(id,key){const b=$(id);b.onclick=()=>{layers[key]=!layers[key];b.setAttribute('aria-pressed',layers[key]);};}
+tog('tPhotos','photos');tog('tStairs','stairs');tog('tTargets','targets');tog('tWC','wc');tog('tStory','story');
+
+function setWing(b){bike=b;$('wFoot').setAttribute('aria-pressed',!b);$('wBike').setAttribute('aria-pressed',b);stats();redraw();}
+$('wFoot').onclick=()=>setWing(false);$('wBike').onclick=()=>setWing(true);
+
+function inPoly(x,y,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
+function stats(){let t=0,w=0;for(const s of S.segs){t+=s[3];if(s[0])w+=s[3];}
+ const pct=bike?0:100*w/t;$('pct').innerHTML=`${pct.toFixed(1)}<small>%</small>`;
+ $('sub').textContent=bike?'of city streets by bike':'of city streets on foot';
+ $('sub2').textContent=bike?'No rides loaded yet. Bike rides get their own fog, leaderboard and crowns.':`${(w/1609.34).toFixed(0)} of ${(t/1609.34).toFixed(0)} miles walked`;
+ // zones
+ const zones={};const add=(z,s,rec)=>{const o=zones[z]=zones[z]||{t:0,w:0,r:0};o.t+=s[3];if(s[0])o.w+=s[3];if(rec)o.r+=s[3];};
+ const nopa=FG.nopa.map(([lo,la])=>[(lo+122.52)*1e5,(la-37.70)*1e5]);
+ for(const s of S.segs){const c=s[5],m=Math.floor(c.length/4)*2;add(S.hoods[s[1]],s,s[2]>=0);if(inPoly(c[m],c[m+1],nopa))add('NoPa',s,s[2]>=0);}
+ const skip=new Set(['Golden Gate Park','Presidio','Lincoln Park','McLaren Park']);
+ const figs=Object.fromEntries(FG.figures.map(f=>[f.zone,f]));
+ const list=Object.entries(zones).filter(([z])=>!skip.has(z)).map(([z,o])=>({z,...o,f:figs[z]})).sort((a,b)=>(!!b.f-!!a.f)||(b.r/b.t-a.r/a.t)||(b.w/b.t-a.w/a.t));
+ let held=0;
+ $('crowns').innerHTML=list.map(o=>{const all=bike?0:100*o.w/o.t,m=bike?0:100*o.r/o.t;const h=m>0&&o.f;if(h)held++;
+  return `<button class="crown" data-z="${esc(o.z)}"><b>${o.f?'The '+esc(o.f.name.replace(/^Curtis "CB" /,'CB ')):'Title open'}</b><span>${esc(o.z)}</span>
+  <div class="bar"><i style="width:${all}%"></i></div><span>All-time ${all.toFixed(0)}%</span>
+  <div class="bar"><i class="d" style="width:${m}%"></i></div><span>Last 30 days ${m.toFixed(1)}%</span>${h?'<div class="held">You hold this crown</div>':''}</button>`;}).join('');
+ document.querySelectorAll('.crown').forEach(b=>b.onclick=()=>{const f=figs[b.dataset.z];$('pbody').innerHTML=f?`<h3>The ${esc(f.name)}</h3><p class="note">${esc(b.dataset.z)}</p><p>${esc(f.tie||'')}</p><p>${esc(f.bio||'')}</p>${f.url?`<a href="${esc(f.url)}">Read more</a>`:''}`:`<h3>${esc(b.dataset.z)}</h3><p>This crown's namesake is still being researched.</p>`;$('pop').classList.add('on');$('stage').scrollIntoView({behavior:'smooth'});});
+ $('lb').innerHTML=`<tr><td>1</td><td>You</td><td>${pct.toFixed(1)}%</td><td>${held}</td></tr>`;
+ const done=list.filter(o=>o.w/o.t>=.999).length,near=list.filter(o=>o.w/o.t>=.95&&o.w/o.t<.999).map(o=>o.z);
+ const B=[['10% of the city',pct>=10,'First patches of sun'],['25% of the city',pct>=25,'A quarter clear'],['50% of the city',pct>=50,'More sun than fog'],['75% of the city',pct>=75,'Fog on the run'],['Every street',pct>=99.99,'Hall of Fame'],
+  ['Key to the Neighborhood',done>0,done?`${done} finished`:`Closest: ${near.join(', ')||'none yet'}`],['Stairway quests',false,`${ST.length} stairways to climb`],['Steepest of the Day',false,'Climb the steepest block of the day']];
+ $('badges').innerHTML=B.map(([n,ok,d])=>`<div class="badge${ok?'':' no'}"><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('');}
+
+try{const f=$('freq');const v=localStorage.getItem('freq');if(v!==null)f.value=v;f.oninput=()=>{try{localStorage.setItem('freq',f.value)}catch(e){}};}catch(e){}
+
+
+$('tTargets').addEventListener('click',()=>paintTargets());
+{let cur='auto';try{cur=localStorage.getItem('theme')||'auto'}catch(e){}
+ document.querySelectorAll('#themeSeg button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.t===cur);b.onclick=()=>{try{localStorage.setItem('theme',b.dataset.t)}catch(e){}location.reload();};});}
+
+try{const f=$('freq');const v=localStorage.getItem('freq');if(v!==null)f.value=v;f.oninput=()=>{try{localStorage.setItem('freq',f.value)}catch(e){}};}catch(e){}
+function applyProgress(paint=true){S=ES.Progress.streetsFor(BASE);BL=ES.Progress.clearedBlocks(ALLB,S.segs);
+  const n=ES.Progress.allWalks().length,t=ES.Progress.totals(S.segs);
+  $('wcount').textContent=n?`${n} walk${n==1?'':'s'} saved in this browser.`:'No walks yet, so the whole city starts in fog. Add your past walks below.';
+  $('wreset').hidden=!n;$('h1').textContent=n?`You've cleared ${t.pct<10?t.pct.toFixed(1):Math.round(t.pct)}% of San Francisco's fog`:'Walk every street in San Francisco';
+  if(paint){stats();paintColor();paintMask();}}
+async function addFiles(files){const m=$('wmsg');let found=0,added=0;
+  try{for(const f of files){m.textContent='Reading '+f.name+'…';
+    const list=await ES.importFile(new ES.File(f),f.name,(d,t)=>{m.textContent=t>1?`Reading walks: ${d} of ${t}`:'Reading '+f.name+'…';});
+    found+=list.length;m.textContent='Matching to streets…';await new Promise(r=>setTimeout(r,30));added+=ES.Progress.add(list);}
+   m.textContent=!found?'No walks or runs found in that file.':!added?'Those walks were already added, or were outside San Francisco.':`Added ${added} walk${added==1?'':'s'} in San Francisco.`;
+   if(added){applyProgress();$('stage').scrollIntoView({behavior:'smooth'});}}
+  catch(e){m.textContent=e.message||'Could not read that file.';}}
+$('pickf').onchange=e=>{addFiles([...e.target.files]);e.target.value='';};
+{const d=$('drop');d.ondragover=e=>{e.preventDefault();d.classList.add('over');};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');addFiles([...e.dataTransfer.files]);};}
+$('wreset').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){delete b.dataset.sure;b.textContent='Remove all walks from this browser';ES.Progress.reset();applyProgress();$('wmsg').textContent='All walks removed.';}else{b.dataset.sure=1;b.textContent='Click again to remove them all';}};
+async function getJSON(u){const r=await fetch(u);const rd=r.body.getReader();let n=0,ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('lp').textContent=Math.round(n/1024)+' KB';}return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));}
+function loadDEM(){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const c=canvas(1024),g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,1024,1024).data;
+  DEM=new Float32Array(1024*1024);for(let i=0;i<DEM.length;i++)DEM[i]=((d[4*i]<<16)|(d[4*i+1]<<8)|d[4*i+2])/100-20;ok();};im.onerror=no;im.src='dem.png';});}
+(async()=>{try{
+  [FG,ST,L]=await Promise.all([fetch('figures.json').then(r=>r.json()),fetch('stairways.json').then(r=>r.json()),fetch('land.json').then(r=>r.json()),loadDEM()]);
+  ALLB=await fetch('blocks.json').then(r=>r.json());
+  BASE=await getJSON('streets.json');await ES.ready();ES.Progress.load(BASE.segs);applyProgress(false);
+  size();redraw();scene.add(terrain(),water());
+  stats();$('load').remove();frame();
+  WC=await fetch('restrooms.json').then(r=>r.json());
+  SS=await fetch('stories.json').then(r=>r.ok?r.json():[]).catch(()=>[]);
+  P=await fetch('photos.json').then(r=>r.json());
+}catch(e){const l=$('load');if(l)l.textContent='Could not load the map: '+e.message;console.error(e);}})();
+
+</script>
+</body>
+</html>

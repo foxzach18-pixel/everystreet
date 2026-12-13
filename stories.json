@@ -1,0 +1,1382 @@
+[
+{
+"kind": "street",
+"title": "Park Presidio Boulevard",
+"text": "The land for this boulevard was bought in 1903 for $360,000 to extend Golden Gate Park. In 1964 there were plans to turn it into a freeway. Today it carries Highway 1 between rows of trees.",
+"pts": [
+[
+-122.4726,
+37.7845
+]
+],
+"url": "https://en.wikipedia.org/wiki/Park_Presidio_Boulevard",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Embarcadero",
+"text": "The name comes from Spanish and means \"the place to embark,\" based on a verb meaning to set out by ship. For about thirty years, the Embarcadero Freeway cut the waterfront off from downtown and the Ferry Building until the 1989 Loma Prieta earthquake badly damaged it. The freeway was torn down in 1991, and the area was rebuilt into a palm-lined boulevard with restored plazas.",
+"pts": [
+[
+-122.39081,
+37.79143
+]
+],
+"url": "https://en.wikipedia.org/wiki/Embarcadero_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "22nd Street",
+"text": "The street has several disconnected sections, and below the elevated Interstate 280 sits Caltrain's only station beneath ground level. One block between Vicksburg and Church Streets drops about 79 feet, an average grade of just over 31%, nearly as steep as the steepest block of Filbert Street.",
+"pts": [
+[
+-122.42829,
+37.75486
+],
+[
+-122.41174,
+37.75586
+],
+[
+-122.39069,
+37.7578
+]
+],
+"url": "https://en.wikipedia.org/wiki/22nd_Street_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Filbert Street",
+"text": "The Filbert Steps climb Telegraph Hill over 400 steps, and the Malloch Building at their Montgomery Street crossing appeared in the 1947 film noir Dark Passage. Nearby, the Old Vedanta Society Temple at Filbert and Webster is listed as the oldest Hindu temple in the United States.",
+"pts": [
+[
+-122.4365,
+37.79792
+],
+[
+-122.41695,
+37.80042
+],
+[
+-122.40795,
+37.80155
+]
+],
+"url": "https://en.wikipedia.org/wiki/Filbert_Street_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Belden Place",
+"text": "Belden Place is named after Josiah Belden, an early California pioneer, San Jose's first mayor, and real estate businessman. The area was home to San Francisco's first French settlers, with roughly 3,000 arriving near the end of the Gold Rush in 1851, sponsored by the French government. Today the alley is the hub of the city's small French American community, and it hosts the nation's largest Bastille Day celebration each year.",
+"pts": [
+[
+-122.40377,
+37.79127
+]
+],
+"url": "https://en.wikipedia.org/wiki/Belden_Place",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Fillmore Street",
+"text": "Fillmore Street is named after U.S. President Millard Fillmore. Streetcars began running on it in 1895, and the next month a counterbalance was installed to climb the steep grade of Pacific Heights. After the 1906 earthquake, the street was left largely intact, and several theaters and department stores moved onto it.",
+"pts": [
+[
+-122.4367,
+37.80313
+],
+[
+-122.43393,
+37.78937
+],
+[
+-122.43111,
+37.77537
+]
+],
+"url": "https://en.wikipedia.org/wiki/Fillmore_Street",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "California Street",
+"text": "California Street was the final major leg of the 1928 Lincoln Highway, the first road across America, running west from Van Ness Avenue to its western end in Lincoln Park. It also gave two novels their titles, Niven Busch's 1959 California Street and Donna Levin's 1990 California Street.",
+"pts": [
+[
+-122.47804,
+37.7842
+],
+[
+-122.44763,
+37.78716
+],
+[
+-122.40861,
+37.79211
+]
+],
+"url": "https://en.wikipedia.org/wiki/California_Street_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Broadway",
+"text": "Historically, the neon-lined stretch through North Beach was the city's red-light district, with strip clubs, adult businesses, and many nightclubs and bars. The street has also been featured in several films and television shows.",
+"pts": [
+[
+-122.43574,
+37.79416
+],
+[
+-122.41701,
+37.79658
+],
+[
+-122.40508,
+37.79807
+]
+],
+"url": "https://en.wikipedia.org/wiki/Broadway_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Columbus Avenue",
+"text": "Columbus Avenue runs diagonally through North Beach and Chinatown, from the Transamerica Pyramid down to Beach Street near Fisherman's Wharf. It was built in the 1870s as Montgomery Avenue and was not renamed Columbus Avenue until 1909. Along the way you'll pass Jack Kerouac Alley and the City Lights Bookstore.",
+"pts": [
+[
+-122.41702,
+37.80503
+],
+[
+-122.41117,
+37.80098
+],
+[
+-122.4054,
+37.79699
+]
+],
+"url": "https://en.wikipedia.org/wiki/Columbus_Avenue_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Balmy Alley",
+"text": "Balmy Alley is a one-block alley in the Mission that holds the city's most concentrated collection of murals. In 1984, Ray Patlan led the PLACA project, which culminated in twenty-seven murals added in the summer of 1985. That project went on to inspire the La Lucha Continua Art Park in New York City the following year.",
+"pts": [
+[
+-122.41239,
+37.7518
+]
+],
+"url": "https://en.wikipedia.org/wiki/Balmy_Alley",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Clarion Alley",
+"text": "The alley was first called Cedar Lane before its name changed around the turn of the twentieth century. The warehouse at 47 Clarion was once an IWW meeting hall where Tom Mooney tried to organize railway workers, and later it housed artists and musicians. Since 1992, the alley's walls have been covered in murals by the Clarion Alley Mural Project.",
+"pts": [
+[
+-122.42059,
+37.76298
+]
+],
+"url": "https://en.wikipedia.org/wiki/Clarion_Alley",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Commercial Street",
+"text": "Commercial Street's eastern end was once waterfront before it was filled in. The original San Francisco Mint stood here, and the surviving front of the later Sub-Treasury building now houses the San Francisco Historical Society. Emperor Norton lived in a rooming house on this street until his death in 1880, and in 2023 the city added the name \"Emperor Norton Place\" to the 600 block.",
+"pts": [
+[
+-122.40266,
+37.79427
+]
+],
+"url": "https://en.wikipedia.org/wiki/Commercial_Street_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Folsom Street",
+"text": "The street is named after Joseph Libbey Folsom, a U.S. Army officer. Since the mid-1960s it has been the center of San Francisco's leather community, and the Folsom Street Fair has been held here since 1984. In 1981, a fire burned down 27 buildings, the largest fire in the city since the 1906 earthquake.",
+"pts": [
+[
+-122.41446,
+37.7565
+],
+[
+-122.4132,
+37.74162
+],
+[
+-122.39965,
+37.78321
+]
+],
+"url": "https://en.wikipedia.org/wiki/Folsom_Street",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Cesar Chavez Street",
+"text": "Cesar Chavez Street is named after the labor leader and civil rights activist, and it was renamed in 1995 from Army Street. Around 1900, Precita Creek, which ran alongside it, was channeled underground and the street was paved over it. The chase scene in the 1968 Steve McQueen film Bullitt started on what was then Army Street.",
+"pts": [
+[
+-122.42194,
+37.74799
+],
+[
+-122.41009,
+37.74828
+],
+[
+-122.39286,
+37.74997
+]
+],
+"url": "https://en.wikipedia.org/wiki/Cesar_Chavez_Street",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Divisadero Street",
+"text": "Divisadero was first spelled \"Devisadero,\" and it was officially renamed in 1909. When the Western Addition was planned in the 1850s, this street marked the city's western edge, and cable cars helped build a busy commercial strip from the 1870s on. In the 1960s, urban renewal largely displaced the African American community that had grown up around it.",
+"pts": [
+[
+-122.442,
+37.79579
+],
+[
+-122.43954,
+37.78382
+],
+[
+-122.43766,
+37.77454
+]
+],
+"url": "https://en.wikipedia.org/wiki/Divisadero_Street",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Fulton Street",
+"text": "Fulton Street is named after Robert Fulton, the inventor of the steamship. The rock band Jefferson Airplane lived on this street, and named their album 2400 Fulton Street after the house's address.",
+"pts": [
+[
+-122.49651,
+37.77201
+],
+[
+-122.46963,
+37.77323
+],
+[
+-122.43901,
+37.77675
+]
+],
+"url": "https://en.wikipedia.org/wiki/Fulton_Street_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Lombard Street",
+"text": "Surveyor Jasper O'Farrell named the street after Lombard Street in Philadelphia. The famous crooked block was built in 1922 to tame the hill's 27 percent grade, too steep for most vehicles. Its eight sharp turns have starred in chase scenes from The Love Bug to Ant-Man and the Wasp.",
+"pts": [
+[
+-122.42208,
+37.80166
+],
+[
+-122.41379,
+37.80273
+],
+[
+-122.40798,
+37.80345
+]
+],
+"url": "https://en.wikipedia.org/wiki/Lombard_Street_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Haight Street",
+"text": "Haight Street is named after Weltha Haight, who spent decades helping run the San Francisco Protestant Orphan Asylum. In 2016, local resident Reed Martin proposed turning it into a pedestrian promenade, an idea that has come back in the city's plans to end pedestrian deaths.",
+"pts": [
+[
+-122.44993,
+37.76963
+],
+[
+-122.43953,
+37.77095
+],
+[
+-122.42633,
+37.77263
+]
+],
+"url": "https://en.wikipedia.org/wiki/Haight_Street",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Mission Street",
+"text": "The street and the Mission District are named for Mission Dolores, a few blocks from here. In 1850 the Mission Plank Road, a three-and-a-quarter-mile toll road, was built along this route, crossing a swamp at Mission and Seventh on a floating bridge. A parallel plank road on Folsom was destroyed in 1854 when a high tide floated its planks away.",
+"pts": [
+[
+-122.44029,
+37.71748
+],
+[
+-122.42334,
+37.74026
+],
+[
+-122.40982,
+37.78009
+]
+],
+"url": "https://en.wikipedia.org/wiki/Mission_Street",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Geary Boulevard",
+"text": "Geary Boulevard is named after John W. Geary, the first mayor of San Francisco after California became a state. It began as a dirt carriage track to the Cliff House and Ocean Beach, and cable cars ran along it from 1880 to 1912. Today the 38 Geary is the city's busiest bus line, carrying over 50,000 riders a day.",
+"pts": [
+[
+-122.49492,
+37.77968
+],
+[
+-122.46909,
+37.78073
+],
+[
+-122.4436,
+37.7827
+]
+],
+"url": "https://en.wikipedia.org/wiki/Geary_Boulevard",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Montgomery Street",
+"text": "Montgomery Street is named after Captain John B. Montgomery, who landed Navy sailors nearby in 1846 and raised the American flag at Yerba Buena plaza. During the Gold Rush, builders filled in the shallows and leveled sandy bluffs, and the waterfront moved out about four blocks between 1849 and 1852.",
+"pts": [
+[
+-122.40465,
+37.80245
+],
+[
+-122.40374,
+37.7976
+],
+[
+-122.40267,
+37.79237
+]
+],
+"url": "https://en.wikipedia.org/wiki/Montgomery_Street",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Kearny Street",
+"text": "Kearny Street is generally believed to be named after Stephen Watts Kearny, the first military governor of California under U.S. rule. From the early 1900s until 1977, the blocks around Kearny and Jackson were Manilatown, home to a large Filipino community. After the International Hotel's tenants were evicted in 1977, a two-block stretch of Kearny was officially declared Manilatown in 2004.",
+"pts": [
+[
+-122.40669,
+37.80482
+],
+[
+-122.40505,
+37.79577
+],
+[
+-122.40379,
+37.7896
+]
+],
+"url": "https://en.wikipedia.org/wiki/Kearny_Street",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Macondray Lane",
+"text": "Macondray Lane is a small wooded pedestrian lane on the southeast side of Russian Hill. It joined the National Register of Historic Places in 1988. Author Armistead Maupin has confirmed it inspired Barbary Lane in Tales of the City.",
+"pts": [
+[
+-122.41485,
+37.79926
+]
+],
+"url": "https://en.wikipedia.org/wiki/Macondray_Lane",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Market Street",
+"text": "Market Street runs about three miles, from the Embarcadero to Twin Peaks. Jasper O'Farrell laid it out in 1847, so wide that angry property owners threatened to lynch him. Sand from the dunes that once blocked its path was used to fill Yerba Buena Cove.",
+"pts": [
+[
+-122.44215,
+37.75419
+],
+[
+-122.42242,
+37.77272
+],
+[
+-122.40312,
+37.78782
+]
+],
+"url": "https://en.wikipedia.org/wiki/Market_Street_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Jack Kerouac Alley",
+"text": "This alley is named after Jack Kerouac, the Beat writer who used to frequent the bar and bookstore beside it. It was once a dumping ground and a shortcut for trucks. Poet Lawrence Ferlinghetti proposed turning it into a walkway in 1988, and it reopened to people on foot in 2007.",
+"pts": [
+[
+-122.40659,
+37.79751
+]
+],
+"url": "https://en.wikipedia.org/wiki/Jack_Kerouac_Alley",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Grant Avenue",
+"text": "Grant Avenue is named after President Ulysses S. Grant. It was first called Dupont Street, after a naval admiral, and became home to many Chinese stores. When the city rebuilt after the 1906 earthquake, it was renamed Grant Avenue.",
+"pts": [
+[
+-122.40811,
+37.80326
+],
+[
+-122.40698,
+37.79765
+],
+[
+-122.40537,
+37.78947
+]
+],
+"url": "https://en.wikipedia.org/wiki/Grant_Avenue",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Maiden Lane",
+"text": "A jeweler renamed this street to evoke the Maiden Lanes of London and New York. Before the 1906 earthquake it was Morton Street, the heart of the red-light district, with about one murder a week. Today it's a two-block pedestrian lane of boutiques and galleries, with the city's only Frank Lloyd Wright building.",
+"pts": [
+[
+-122.40436,
+37.78833
+]
+],
+"url": "https://en.wikipedia.org/wiki/Maiden_Lane_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Howard Street",
+"text": "Howard Street is named after William D. M. Howard, a Yerba Buena merchant who arrived from Boston in 1839 as a cabin boy. In 1845 he co-founded the trading firm Mellus and Howard, which bought the Hudson's Bay Company property the next year. Just before the Gold Rush, he was known as the first citizen of San Francisco.",
+"pts": [
+[
+-122.41386,
+37.77445
+],
+[
+-122.40798,
+37.77909
+],
+[
+-122.39698,
+37.78779
+]
+],
+"url": "https://en.wikipedia.org/wiki/Howard_Street_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Jackson Street",
+"text": "In 1863, the Mohave chief Irataba caused a stir walking down Jackson Street in a European suit. The Hotaling whiskey warehouse here survived 1906 because the Army feared that blowing it up would ignite its barrels. William Tecumseh Sherman, later the Civil War general, opened a bank on this street in 1854.",
+"pts": [
+[
+-122.44199,
+37.79152
+],
+[
+-122.41212,
+37.79534
+],
+[
+-122.40478,
+37.79626
+]
+],
+"url": "https://en.wikipedia.org/wiki/Jackson_Street_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Octavia Boulevard",
+"text": "Octavia is named after Octavia Gough, sister of Charles Gough, a contractor who paved many of the city's streets. The boulevard replaced the earthquake-damaged Central Freeway after neighbors chose a tree-lined street over rebuilding it. Voters backed the boulevard in 1999, and the freeway north of Market was gone by 2003.",
+"pts": [
+[
+-122.42422,
+37.77596
+],
+[
+-122.42383,
+37.7741
+],
+[
+-122.4237,
+37.77187
+]
+],
+"url": "https://en.wikipedia.org/wiki/Octavia_Boulevard",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Vermont Street",
+"text": "Some call this block the crookedest street in the world, with seven sharp turns between 20th and 22nd Streets. It also starred in a chase scene in the 1973 Clint Eastwood film Magnum Force.",
+"pts": [
+[
+-122.40469,
+37.76661
+],
+[
+-122.40407,
+37.7602
+],
+[
+-122.40358,
+37.75509
+]
+],
+"url": "https://en.wikipedia.org/wiki/Vermont_Street_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Van Ness Avenue",
+"text": "Van Ness Avenue is named after James Van Ness, the city's sixth mayor. Before 1906 it was lined with grand Victorian mansions and churches. After the earthquake, the Army dynamited almost every building on its eastern side to make a firebreak that helped stop the fire from spreading west.",
+"pts": [
+[
+-122.42491,
+37.80369
+],
+[
+-122.42015,
+37.77915
+],
+[
+-122.41954,
+37.77614
+]
+],
+"url": "https://en.wikipedia.org/wiki/Van_Ness_Avenue",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Stockton Street",
+"text": "Stockton Street is named after Robert F. Stockton. After immigration laws eased in the mid-1960s, many Chinatown stores moved here from Grant Avenue, drawn by lower rents and the 30 Stockton bus. The Chronicle once called the stretch between Sacramento and Broadway San Francisco's most interesting street.",
+"pts": [
+[
+-122.40989,
+37.80395
+],
+[
+-122.40849,
+37.79702
+],
+[
+-122.40682,
+37.78874
+]
+],
+"url": "https://en.wikipedia.org/wiki/Stockton_Street_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Union Street",
+"text": "Union Street runs from the Embarcadero to the Presidio, over Telegraph Hill, North Beach and Russian Hill. It's the only east-west street that carries two-way traffic over Russian Hill. At Gough Street stands the McElroy Octagon House, one of the city's odd eight-sided homes.",
+"pts": [
+[
+-122.43467,
+37.79719
+],
+[
+-122.41613,
+37.79957
+],
+[
+-122.40637,
+37.80079
+]
+],
+"url": "https://en.wikipedia.org/wiki/Union_Street_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Third Street",
+"text": "Third Street runs from downtown through Mission Bay, Dogpatch and Bayview, and becomes Kearny north of Market. In the 1960s its downtown blocks were the city's skid row. In A View to a Kill, James Bond escapes police in a fire engine by jumping the rising Lefty O'Doul Bridge here.",
+"pts": [
+[
+-122.39529,
+37.78088
+],
+[
+-122.39022,
+37.73597
+],
+[
+-122.38828,
+37.74148
+]
+],
+"url": "https://en.wikipedia.org/wiki/Third_Street_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Polk Street",
+"text": "Polk Street is named after President James K. Polk. It was once the main shopping street for German immigrants, who called it Polkstrasse. From the 1950s into the early 1980s it was the city's main gay neighborhood, and in 1972 it hosted the first official San Francisco Pride parade.",
+"pts": [
+[
+-122.42262,
+37.80016
+],
+[
+-122.42035,
+37.78893
+],
+[
+-122.41895,
+37.78194
+]
+],
+"url": "https://en.wikipedia.org/wiki/Polk_Street",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Powell Street",
+"text": "Powell Street is named after Dr. William J. Powell, surgeon on the sloop of war Warren during the American conquest of California. The Powell cable car lines start at Market Street and climb toward the bay.",
+"pts": [
+[
+-122.41167,
+37.80443
+],
+[
+-122.41012,
+37.79671
+],
+[
+-122.40875,
+37.79001
+]
+],
+"url": "https://en.wikipedia.org/wiki/Powell_Street",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Ross Alley",
+"text": "Ross Alley is named after Charles L. Ross, a pioneer merchant whose house stood nearby. In the early 1900s it was notorious for gambling dens, and the Siberia Club here was raided several times in 1912. Today it's home to the Golden Gate Fortune Cookie Company, and it was filmed for Indiana Jones and the Temple of Doom.",
+"pts": [
+[
+-122.40735,
+37.79549
+]
+],
+"url": "https://en.wikipedia.org/wiki/Ross_Alley",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Stanyan Street",
+"text": "Stanyan Street is named after Charles H. Stanyan, a city supervisor in the 1860s who helped choose the site for Golden Gate Park. It runs along the park's eastern edge. It's inspired art too, from Rod McKuen's 1966 poems to a 2016 song by Nick Waterhouse.",
+"pts": [
+[
+-122.45481,
+37.77561
+],
+[
+-122.45363,
+37.76963
+],
+[
+-122.45232,
+37.76326
+]
+],
+"url": "https://en.wikipedia.org/wiki/Stanyan_Street",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Valencia Street",
+"text": "Valencia Street is named after the Valencia family, early Mexican settlers in California. Cable cars ran here from 1883, and the roadway was badly damaged in the 1906 earthquake. Streetcar service ended in 1949 and was never replaced by buses.",
+"pts": [
+[
+-122.42223,
+37.76845
+],
+[
+-122.4215,
+37.7609
+],
+[
+-122.42059,
+37.75131
+]
+],
+"url": "https://en.wikipedia.org/wiki/Valencia_Street",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Alemany Boulevard",
+"text": "Alemany Boulevard is named for Joseph Sadoc Alemany, who became San Francisco's first archbishop in 1853. Before it was a street, this corridor carried the Ocean Shore Railroad, a short-lived line south toward Tunitas.",
+"pts": [
+[
+-122.46341,
+37.71152
+],
+[
+-122.44322,
+37.71722
+],
+[
+-122.43428,
+37.72906
+]
+],
+"url": "https://en.wikipedia.org/wiki/Alemany_Boulevard",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "19th Avenue",
+"text": "After years of debate, 19th Avenue became a double-fine zone on January 1, 2009, doubling penalties for speeding and other violations. Governor Schwarzenegger had vetoed earlier versions before State Senator Leland Yee got it passed.",
+"pts": [
+[
+-122.47851,
+37.78324
+],
+[
+-122.47797,
+37.77566
+],
+[
+-122.47059,
+37.71509
+]
+],
+"url": "https://en.wikipedia.org/wiki/19th_Avenue_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Junipero Serra Boulevard",
+"text": "Junipero Serra Boulevard is named after the Franciscan friar Jun\u00edpero Serra; the Board of Supervisors chose the name in 1908. It began as an automobile boulevard the city built between 1899 and 1915, and part of it was later absorbed into Interstate 280.",
+"pts": [
+[
+-122.47246,
+37.7175
+],
+[
+-122.47211,
+37.7278
+],
+[
+-122.47154,
+37.73285
+]
+],
+"url": "https://en.wikipedia.org/wiki/Junipero_Serra_Boulevard",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Lincoln Way",
+"text": "Lincoln Way is named after Abraham Lincoln. Before 1909 it was called H Street, and a railroad once ran down its median. That railroad was one of the first routes out to the Outer Sunset.",
+"pts": [
+[
+-122.50244,
+37.76437
+],
+[
+-122.48422,
+37.76511
+],
+[
+-122.46698,
+37.76595
+]
+],
+"url": "https://en.wikipedia.org/wiki/Lincoln_Way_(San_Francisco)",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Great Highway",
+"text": "The Great Highway was built in 1929 and runs about three and a half miles along Ocean Beach. In the 1950s and 60s, hot rodders made it a favorite spot for rolling drag races. In 2025 voters approved Measure K, and the upper roadway closed to cars for good to become Sunset Dunes park.",
+"pts": [
+[
+-122.51124,
+37.77214
+],
+[
+-122.50901,
+37.75748
+],
+[
+-122.50681,
+37.74076
+]
+],
+"url": "https://en.wikipedia.org/wiki/Great_Highway",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "New Montgomery Street",
+"text": "New Montgomery was once called Montgomery Street South, an extension of downtown's main street. Banker William Ralston backed it, but his plan to push it to the waterfront failed when two Rincon Hill owners refused to sell their mansions.",
+"pts": [
+[
+-122.40066,
+37.78757
+]
+],
+"url": "https://en.wikipedia.org/wiki/New_Montgomery_Street",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Rescue Row",
+"text": "This block of Alabama Street, between 15th and 16th, is Rescue Row. It's home to the San Francisco SPCA, founded in 1868, and other animal welfare groups that followed. The city officially named it Rescue Row in May 2014.",
+"pts": [
+[
+-122.41235,
+37.76484
+]
+],
+"url": "https://en.wikipedia.org/wiki/Rescue_Row",
+"radius": 60
+},
+{
+"kind": "street",
+"title": "Upper Market Street",
+"text": "In 1854, businessman John M. Horner bought most of Rancho San Miguel for $70,000 and laid out streets here. In 1972 Harvey Milk opened a camera shop at 575 Castro Street, and he went on to become the first openly gay person elected to public office in California. In 2019 the city established the Castro LGBTQ Cultural District.",
+"pts": [
+[
+-122.44273,
+37.75729
+],
+[
+-122.44062,
+37.76104
+],
+[
+-122.43211,
+37.7651
+]
+],
+"url": "https://en.wikipedia.org/wiki/Upper_Market_Street",
+"radius": 60
+},
+{
+"kind": "hood",
+"title": "North Beach",
+"text": "Long ago this was a real beach, filled in during the late 1800s for docks and warehouses. In the 1950s its cafes and bars were the center of the Beat Generation, where Jack Kerouac and Allen Ginsberg lived and gathered. Today it's San Francisco's Little Italy. This neighborhood's crown is The Joe DiMaggio. Joe DiMaggio grew up in North Beach, a fisherman's son; the neighborhood playground carries his name.",
+"pts": [
+[
+-122.4104,
+37.80415
+]
+],
+"url": "https://en.wikipedia.org/wiki/North_Beach,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Richmond District",
+"text": "The Richmond got its name from art dealer George Turner Marsh, who called his home the Richmond House after a suburb of Melbourne. It was rolling sand dunes, part of the Outside Lands, until the late 1800s. Out by the beach, Playland started as food stands in the 1880s and added the Big Dipper roller coaster in 1923. This neighborhood's crown is The Adolph Sutro. Adolph Sutro built Sutro Baths and Sutro Heights above Ocean Beach; later mayor.",
+"pts": [
+[
+-122.49336,
+37.77857
+]
+],
+"url": "https://en.wikipedia.org/wiki/Richmond_District,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Sunset District",
+"text": "One account credits developer Aurelius Buckingham with coining the name Sunset in 1886. Before the houses, this was a vast stretch of sand dunes in the Outside Lands. Squatters once lived here in old cable cars and horsecars dumped in the dunes, a settlement called Carville. This neighborhood's crown is The Henry Doelger. Henry Doelger built thousands of the Sunset's row houses in the 1930s and 40s.",
+"pts": [
+[
+-122.49279,
+37.74713
+]
+],
+"url": "https://en.wikipedia.org/wiki/Sunset_District,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Noe Valley",
+"text": "Noe Valley is named after Jos\u00e9 de Jes\u00fas No\u00e9, the last Mexican mayor of what is now San Francisco, who owned this land as part of his ranch. Two quarries operated here until 1914, and many of its row houses went up after the 1906 earthquake. Locals sometimes call it Stroller Valley. This neighborhood's crown is The Ruth Asawa. Ruth Asawa lived and worked in Noe Valley; her fountains are all over the city.",
+"pts": [
+[
+-122.43433,
+37.74896
+]
+],
+"url": "https://en.wikipedia.org/wiki/Noe_Valley,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Haight-Ashbury",
+"text": "The neighborhood takes its name from the corner of Haight and Ashbury Streets. In the 1960s it became a center of the hippie movement, and the 1967 Summer of Love brought it national attention. Local bands like the Grateful Dead and Jefferson Airplane rose to stardom here. This neighborhood's crown is The Chet Helms. Chet Helms ran the Family Dog and the Avalon Ballroom during the Summer of Love.",
+"pts": [
+[
+-122.44674,
+37.76753
+]
+],
+"url": "https://en.wikipedia.org/wiki/Haight-Ashbury",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Bayview\u2013Hunters Point",
+"text": "Hunters Point is named after the Hunter brothers, who built homes and a dairy farm here. After an 1868 city ban pushed slaughterhouses out of town, eighteen of them set up here, and the area became known as Butchertown. During World War II, parts of the atomic bomb Little Boy were loaded at the Hunters Point shipyard.",
+"pts": [
+[
+-122.38296,
+37.73078
+]
+],
+"url": "https://en.wikipedia.org/wiki/Bayview%E2%80%93Hunters_Point,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Chinatown",
+"text": "Early settlers from Guangdong called the shops on Sacramento Street Tang people street, and the settlement became Tang people town. This is the oldest Chinatown in North America; the 1906 earthquake and fire wiped it out, and residents rebuilt it by about 1908. Tin How Temple on Waverly Place is the oldest Chinese temple in the United States. This neighborhood's crown is The Him Mark Lai. Him Mark Lai chronicled Chinese American history from San Francisco's Chinatown.",
+"pts": [
+[
+-122.40874,
+37.79712
+]
+],
+"url": "https://en.wikipedia.org/wiki/Chinatown,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Mission District",
+"text": "The Mission takes its name from Mission San Francisco de As\u00eds, founded by Spanish missionaries in 1776. In 1906 one working fire hydrant, now painted gold, helped save the neighborhood from the fire. It's also where the Mission burrito took off in the 1960s. This neighborhood's crown is The Ren\u00e9 Ya\u00f1ez. Ren\u00e9 Ya\u00f1ez co-founded Galer\u00eda de la Raza and helped bring D\u00eda de los Muertos to the Mission.",
+"pts": [
+[
+-122.41605,
+37.76175
+]
+],
+"url": "https://en.wikipedia.org/wiki/Mission_District,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Japantown",
+"text": "Japantown, or Nihonmachi, picked up the nickname Little Osaka after San Francisco became Osaka's sister city in 1957. By 1940 it was one of the largest Japanese communities outside Japan, with more than 5,000 residents and 200 businesses. In 1942, a federal order forced Japanese Americans from here into internment camps.",
+"pts": [
+[
+-122.43515,
+37.78499
+]
+],
+"url": "https://en.wikipedia.org/wiki/Japantown,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Bernal Heights",
+"text": "Bernal Heights was part of a Mexican land grant given to Jos\u00e9 Cornelio Bernal in 1839. Many of its streets honor military men, laid out during the Civil War era. During the Vietnam War, activists moved in among working families, and the hill earned the nickname Red Hill. This neighborhood's crown is The Susan Cervantes. Susan Cervantes founded Precita Eyes Muralists on Precita Avenue.",
+"pts": [
+[
+-122.41553,
+37.74048
+]
+],
+"url": "https://en.wikipedia.org/wiki/Bernal_Heights,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Hayes Valley",
+"text": "Hayes Valley is named after Hayes Street, which honors Thomas Hayes, a county clerk in the 1850s. A freeway once ran through here until the 1989 Loma Prieta earthquake damaged it and neighbors fought to tear it down. In the early 2020s, AI startups and hacker houses earned it the nickname Cerebral Valley.",
+"pts": [
+[
+-122.43044,
+37.77485
+]
+],
+"url": "https://en.wikipedia.org/wiki/Hayes_Valley,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Glen Park",
+"text": "Realtor Archibald Baldwin named Glen Park in 1897, when he started a company to run a zoo and pleasure grounds here. The Mission Zoo opened in 1898 and drew thousands every weekend with vaudeville, daredevil balloon shows and animals. Islais Creek still runs above ground through Glen Canyon, one of only two San Francisco creeks that do.",
+"pts": [
+[
+-122.43376,
+37.73989
+]
+],
+"url": "https://en.wikipedia.org/wiki/Glen_Park,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Financial District",
+"text": "The first settlers arrived on the shore of Yerba Buena Cove in 1835, right around here. The Gold Rush made this the financial capital of the West Coast. The 1906 earthquake and fire nearly destroyed it, and a skyscraper revolt in the 1980s led to strict height limits across the city. This neighborhood's crown is The Harry Bridges. Harry Bridges led the 1934 waterfront strike; the plaza at the Ferry Building is named for him.",
+"pts": [
+[
+-122.39841,
+37.7924
+]
+],
+"url": "https://en.wikipedia.org/wiki/Financial_District,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Excelsior District",
+"text": "The Excelsior takes its name from the Excelsior Homestead, filed at City Hall in 1869. Its streets are named after world capitals and countries; Excelsior Avenue itself was once called China, renamed amid the anti-Asian sentiment of the 1880s. Jerry Garcia grew up here, and fans gather every August for Jerry Day in McLaren Park. This neighborhood's crown is The Jerry Garcia. Jerry Garcia grew up in the Excelsior; the amphitheater in McLaren Park is named for him.",
+"pts": [
+[
+-122.43188,
+37.72016
+]
+],
+"url": "https://en.wikipedia.org/wiki/Excelsior_District,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Mission Bay",
+"text": "This was once a huge salt marsh and lagoon full of waterbirds. From the mid-1800s it was filled with construction rubble and earthquake debris, and became shipyards, canneries and a sugar refinery. Since the late 1990s it's been rebuilt as a hub for biotech, sports and offices.",
+"pts": [
+[
+-122.39077,
+37.77388
+]
+],
+"url": "https://en.wikipedia.org/wiki/Mission_Bay,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Marina District",
+"text": "The Marina takes its name from the boat marina beside Marina Green. After 1906, this land hosted the 1915 Panama-Pacific Exposition, and only the Palace of Fine Arts was left standing. Built largely on bay fill, it suffered liquefaction in the 1989 earthquake, and firefighters pumped water straight from the bay. This neighborhood's crown is The Bernard Maybeck. Bernard Maybeck designed the Palace of Fine Arts for the 1915 exposition.",
+"pts": [
+[
+-122.43703,
+37.80223
+]
+],
+"url": "https://en.wikipedia.org/wiki/Marina_District,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Castro District",
+"text": "The Castro is named after Jos\u00e9 Castro, a Mexican general who briefly led Alta California in the 1830s. Its gay community grew from the late 1960s, with many moving in from the Haight and Polk Gulch. Harvey Milk opened Castro Camera here and became the neighborhood's most famous voice. This neighborhood's crown is The Gilbert Baker. Gilbert Baker sewed the first rainbow flags in 1978 for San Francisco's Pride parade.",
+"pts": [
+[
+-122.43582,
+37.76249
+]
+],
+"url": "https://en.wikipedia.org/wiki/Castro_District,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Nob Hill",
+"text": "Nob Hill was once called California Hill, renamed after the railroad barons nicknamed the Nobs. The 1906 fire destroyed nearly everything up here, but granite walls from the old mansions survived, and you can still see the smoke scars. Huntington Park sits where Collis Huntington's mansion stood; his widow gave the land to the city in 1915. This neighborhood's crown is The Tony Bennett. Tony Bennett first sang \"I Left My Heart in San Francisco\" at the Fairmont.",
+"pts": [
+[
+-122.41322,
+37.79289
+]
+],
+"url": "https://en.wikipedia.org/wiki/Nob_Hill,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "South of Market",
+"text": "SoMa lies south of Market Street, and old-timers called it South of the Slot, after the cable car slots in Market. The 1906 earthquake destroyed it. From 1962 to 1982 the gay leather community thrived here, and went on to found the Folsom Street Fair in 1984. This neighborhood's crown is The Jack London. Jack London born in 1876 at Third and Brannan.",
+"pts": [
+[
+-122.40541,
+37.77748
+]
+],
+"url": "https://en.wikipedia.org/wiki/South_of_Market,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Russian Hill",
+"text": "Russian Hill got its name from a small Russian cemetery that Gold Rush settlers found at the top, a trace of Russian sailors who visited in the 1800s. The cemetery is gone but the name stayed. It's one of the city's original seven hills. This neighborhood's crown is The Jack Kerouac. Jack Kerouac stayed with Neal Cassady on Russell Street, an alley off Hyde.",
+"pts": [
+[
+-122.41865,
+37.80125
+]
+],
+"url": "https://en.wikipedia.org/wiki/Russian_Hill,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Western Addition",
+"text": "The Western Addition got its name because it extended the city west, its 1850s plat running from Larkin Street out to Divisadero. After World War II it became the heart of San Francisco's Black community, partly because homes opened up after Japanese Americans were interned. Urban renewal later tore through it, and the Central Freeway that cut across it came down after the 1989 earthquake. This neighborhood's crown is The Charles Sullivan. Charles Sullivan ran dances at the Fillmore Auditorium before Bill Graham, at the heart of the Harlem of the West.",
+"pts": [
+[
+-122.43007,
+37.78342
+]
+],
+"url": "https://en.wikipedia.org/wiki/Western_Addition,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Twin Peaks",
+"text": "Spanish settlers called these hills Los Pechos de la Chola and grazed cattle here; the name Twin Peaks came after the Americans took over. The peaks still split the city's weather: the west slopes catch the summer fog and wind, and the east side gets the sun.",
+"pts": [
+[
+-122.44945,
+37.75223
+]
+],
+"url": "https://en.wikipedia.org/wiki/Twin_Peaks_(San_Francisco)",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Pacific Heights",
+"text": "Pacific Heights sits on a ridge about 370 feet up, looking out at the Golden Gate and the bay. Its oldest building, the Leale House, dates to 1853, but most of it went up after 1906. During World War II the Whittier Mansion here served as the German Reich's West Coast headquarters.",
+"pts": [
+[
+-122.43429,
+37.79074
+]
+],
+"url": "https://en.wikipedia.org/wiki/Pacific_Heights,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Potrero Hill",
+"text": "Potrero comes from the Spanish potrero nuevo, new pasture, where missionaries grazed cattle in the late 1700s. The Long Bridge, built in 1865, turned this once-remote hill into a central hub. It went from a working-class neighborhood of immigrants and factories to one of the city's wealthiest.",
+"pts": [
+[
+-122.3933,
+37.75843
+]
+],
+"url": "https://en.wikipedia.org/wiki/Potrero_Hill",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Dogpatch",
+"text": "Some say Dogpatch is named for the dog fennel that grows here; others point to packs of dogs scavenging near Islais Creek. The 1865 Long Bridge tied it to downtown. Nearby Irish Hill, a working-class neighborhood, was leveled for landfill in 1918.",
+"pts": [
+[
+-122.3893,
+37.759
+]
+],
+"url": "https://en.wikipedia.org/wiki/Dogpatch,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Visitacion Valley",
+"text": "Visitacion Valley is named for a 1777 Spanish stop on the Catholic feast of the Visitation. Before the Spanish, two Yelamu settlements stood here, and in the 1800s it was known as the Valley of the Windmills. The Geneva Towers, built in the 1960s, fell into disrepair and were demolished in 1998.",
+"pts": [
+[
+-122.40781,
+37.71414
+]
+],
+"url": "https://en.wikipedia.org/wiki/Visitacion_Valley,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Tenderloin",
+"text": "The name comes from a New York neighborhood, after a police captain who joked his transfer there meant he could afford tenderloin steak instead of chuck. The 1906 fire destroyed it and it was quickly rebuilt. In 1966 it saw the Compton's Cafeteria riot, a transgender uprising three years before Stonewall. This neighborhood's crown is The Cecil Williams. Cecil Williams led Glide Memorial Church, feeding and sheltering the Tenderloin for decades.",
+"pts": [
+[
+-122.41587,
+37.78167
+]
+],
+"url": "https://en.wikipedia.org/wiki/Tenderloin,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Sea Cliff",
+"text": "The Spanish called this area Coyote Gulch, after the creek that runs from Mountain Lake to Baker Beach. Sea Cliff is one of nine planned residence parks in the city, laid out by landscape architect Mark Daniels. Today it's known for big houses and ocean views. This neighborhood's crown is The Robin Williams. Robin Williams made his home in Sea Cliff.",
+"pts": [
+[
+-122.48746,
+37.78717
+]
+],
+"url": "https://en.wikipedia.org/wiki/Sea_Cliff,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Portola",
+"text": "The Portola is named after the old Portola School, itself named for the explorer Gaspar de Portol\u00e0. Known as the Garden District, it once had more than 20 working farms and greenhouses. After 1906 it became home to many Maltese immigrants, and even had a Maltese consulate.",
+"pts": [
+[
+-122.4089,
+37.72708
+]
+],
+"url": "https://en.wikipedia.org/wiki/Portola,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Outer Mission",
+"text": "The Outer Mission took shape in the 1910s on farms that grew Swiss chard and potatoes. Many of the first residents were Irish and Italian. Latino and Asian families have since made it home.",
+"pts": [
+[
+-122.44257,
+37.72179
+]
+],
+"url": "https://en.wikipedia.org/wiki/Outer_Mission,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Parkside",
+"text": "Parkside is named for the trees around Laguna Puerca, now Pine Lake, not Golden Gate Park. In 1905 a syndicate led by William Crocker quietly bought land from Adolph Sutro's estate for a million-dollar development. Many of its near-identical stucco houses went up in the 1920s and 30s, as assembly-line methods reached home building.",
+"pts": [
+[
+-122.4855,
+37.7395
+]
+],
+"url": "https://en.wikipedia.org/wiki/Parkside,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Oceanview",
+"text": "Long before houses filled these hills, a creek spread out between Niagara and Geneva Avenues into Lake Geneva. After World War II, Oceanview was one of the few places in the city where Black families could buy homes. Local activists like Minnie Ward helped drive violent crime down sharply by the early 2000s.",
+"pts": [
+[
+-122.46079,
+37.71672
+]
+],
+"url": "https://en.wikipedia.org/wiki/Oceanview,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Treasure Island",
+"text": "Treasure Island is named after the novel. It was built up from the bay's shoals in the late 1930s to host the 1939 Golden Gate International Exposition. In 1942 the Navy took it over and ran a base here for decades.",
+"pts": [
+[
+-122.36926,
+37.82017
+]
+],
+"url": "https://en.wikipedia.org/wiki/Treasure_Island,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Lone Mountain",
+"text": "The Spanish called this hill El Divisadero, a place to look far out, which is where Divisadero Street gets its name. The Lone Mountain Cemetery opened here in 1854, and most of its graves were later moved to Colma. Lone Mountain College, founded in 1898, joined the University of San Francisco in 1978.",
+"pts": [
+[
+-122.45018,
+37.77769
+]
+],
+"url": "https://en.wikipedia.org/wiki/Lone_Mountain_(California)",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "Inner Sunset",
+"text": "Before the Twin Peaks Tunnel opened in 1917, this was a vast stretch of sand dunes, the Outside Lands, where squatters lived in abandoned cable cars. After the 1906 earthquake, small homes were built right into the dunes. The Sunset is now the most populous neighborhood in the city.",
+"pts": [
+[
+-122.46522,
+37.75751
+]
+],
+"url": "https://en.wikipedia.org/wiki/Inner_Sunset,_San_Francisco",
+"radius": 250
+},
+{
+"kind": "hood",
+"title": "NoPa",
+"text": "You're in NoPa, north of the Panhandle. Its crown is The CB Bryant, after Curtis Bryant, known as the Mayor of Divisadero. A Laguna Honda nurse and Army medic, he lived on this street from 1973 and was known for his bold style, small gifts and catchphrases. His mural is on Madrone Art Bar.",
+"pts": [
+[
+-122.4377,
+37.7747
+]
+],
+"url": "https://www.sfgate.com/characters/article/mayor-of-divisadero-curtis-cb-bryant-sf-16021961.php",
+"radius": 120
+}
+]
