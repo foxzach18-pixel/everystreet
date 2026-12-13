@@ -61,6 +61,7 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .badge.no{opacity:.5}
 .note{font-size:13px;color:var(--mute)}
 .drop{border:2px dashed var(--line);border-radius:16px;padding:20px;background:var(--panel);text-align:center;display:grid;gap:4px;justify-items:center}.drop.over{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 12%,var(--panel))}
+.acct{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px;margin:0 0 16px;display:grid;gap:8px;max-width:560px}.acct input{font:16px Archivo,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}.acct .row{display:flex;gap:8px;flex-wrap:wrap}.acct .row input{flex:1}
 .steps{padding-left:22px;margin:8px 0}.steps li{margin-bottom:6px}
 header #tag{margin:4px 0 0;color:var(--mute)}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:#cfd5db;font:600 16px Archivo,sans-serif}
@@ -90,6 +91,7 @@ header #tag{margin:4px 0 0;color:var(--mute)}
  <section id="yours">
   <h2>Your walks</h2>
   <p id="wcount" class="note"></p>
+  <div class="acct" id="acct"></div>
   <div class="drop" id="drop"><b>Drop a Strava archive, GPX, TCX or FIT file here</b><span class="note">Only walks, runs and hikes inside San Francisco count. Your files are read here in your browser and never uploaded.</span>
    <label class="chip go" style="display:inline-block;margin-top:10px">Choose files<input type="file" id="pickf" multiple accept=".zip,.gpx,.tcx,.fit,.gz" hidden></label>
    <p id="wmsg" aria-live="polite" style="margin:10px 0 0;font-weight:600"></p></div>
@@ -115,7 +117,7 @@ header #tag{margin:4px 0 0;color:var(--mute)}
  </section>
  <div class="cols">
   <section><h2>Leaderboard</h2><table><thead><tr><th>#</th><th>Walker</th><th>On foot</th><th>Crowns</th></tr></thead><tbody id="lb"></tbody></table>
-   <p class="note">Just you for now. Other walkers join when sign-up opens.</p>
+   <p class="note">Everyone signed in to Every Street. Sign in under Your walks to join.</p>
    <h3 style="margin-top:22px">Hall of Fame</h3><p class="note">Nobody has walked every city street yet.</p></section>
   <section><h2>Badges</h2><div class="badges" id="badges"></div>
    <h3 style="margin-top:26px">Street Stories while you walk</h3>
@@ -133,7 +135,9 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S,P,ST,FG,WC,L,SS,DEM,BL,BASE,ALLB;
+let S,P,ST,FG,WC,L,SS,DEM,BL,BASE,ALLB,ROWS=null;
+// crown holder for a neighborhood: top last-30-days share on the shared leaderboard, else you if you walked it
+function HOLD(z,mine){let best=null,bm=0;for(const r of ROWS||[]){const v=(r.hoods||{})[z];if(v&&v[1]>bm){bm=v[1];best=r.name;}}if(best)return best;return mine>0?'You':null;}
 let layers={photos:true,stairs:true,targets:false,wc:true,story:true},anim=null,bike=false;
 
 // ---------- geography: data units are (lon+122.52)*1e5, (lat-37.70)*1e5 ----------
@@ -357,12 +361,12 @@ function stats(){let t=0,w=0;for(const s of S.segs){t+=s[3];if(s[0])w+=s[3];}
  const figs=Object.fromEntries(FG.figures.map(f=>[f.zone,f]));
  const list=Object.entries(zones).filter(([z])=>!skip.has(z)).map(([z,o])=>({z,...o,f:figs[z]})).sort((a,b)=>(!!b.f-!!a.f)||(b.r/b.t-a.r/a.t)||(b.w/b.t-a.w/a.t));
  let held=0;
- $('crowns').innerHTML=list.map(o=>{const all=bike?0:100*o.w/o.t,m=bike?0:100*o.r/o.t;const h=m>0&&o.f;if(h)held++;
+ $('crowns').innerHTML=list.map(o=>{const all=bike?0:100*o.w/o.t,m=bike?0:100*o.r/o.t;const hd=HOLD(o.z,m),h=hd&&o.f;if(h&&hd==='You')held++;
   return `<button class="crown" data-z="${esc(o.z)}"><b>${o.f?'The '+esc(o.f.name.replace(/^Curtis "CB" /,'CB ')):'Title open'}</b><span>${esc(o.z)}</span>
   <div class="bar"><i style="width:${all}%"></i></div><span>All-time ${all.toFixed(0)}%</span>
-  <div class="bar"><i class="d" style="width:${m}%"></i></div><span>Last 30 days ${m.toFixed(1)}%</span>${h?'<div class="held">You hold this crown</div>':''}</button>`;}).join('');
+  <div class="bar"><i class="d" style="width:${m}%"></i></div><span>Last 30 days ${m.toFixed(1)}%</span>${h?`<div class="held">${hd==='You'?'You hold this crown':'Held by '+esc(hd)}</div>`:''}</button>`;}).join('');
  document.querySelectorAll('.crown').forEach(b=>b.onclick=()=>{const f=figs[b.dataset.z];$('pbody').innerHTML=f?`<h3>The ${esc(f.name)}</h3><p class="note">${esc(b.dataset.z)}</p><p>${esc(f.tie||'')}</p><p>${esc(f.bio||'')}</p>${f.url?`<a href="${esc(f.url)}">Read more</a>`:''}`:`<h3>${esc(b.dataset.z)}</h3><p>This crown's namesake is still being researched.</p>`;$('pop').classList.add('on');$('stage').scrollIntoView({behavior:'smooth'});});
- $('lb').innerHTML=`<tr><td>1</td><td>You</td><td>${pct.toFixed(1)}%</td><td>${held}</td></tr>`;
+ $('lb').innerHTML=ROWS&&ROWS.length?ROWS.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${(+r.pct).toFixed(1)}%</td><td>${list.filter(o=>o.f&&HOLD(o.z,-1)===r.name).length}</td></tr>`).join(''):`<tr><td>1</td><td>You</td><td>${pct.toFixed(1)}%</td><td>${held}</td></tr>`;
  const done=list.filter(o=>o.w/o.t>=.999).length,near=list.filter(o=>o.w/o.t>=.95&&o.w/o.t<.999).map(o=>o.z);
  const B=[['10% of the city',pct>=10,'First patches of sun'],['25% of the city',pct>=25,'A quarter clear'],['50% of the city',pct>=50,'More sun than fog'],['75% of the city',pct>=75,'Fog on the run'],['Every street',pct>=99.99,'Hall of Fame'],
   ['Key to the Neighborhood',done>0,done?`${done} finished`:`Closest: ${near.join(', ')||'none yet'}`],['Stairway quests',false,`${ST.length} stairways to climb`],['Steepest of the Day',false,'Climb the steepest block of the day']];
@@ -386,18 +390,38 @@ async function addFiles(files){const m=$('wmsg');let found=0,added=0;
     const list=await ES.importFile(new ES.File(f),f.name,(d,t)=>{m.textContent=t>1?`Reading walks: ${d} of ${t}`:'Reading '+f.name+'…';});
     found+=list.length;m.textContent='Matching to streets…';await new Promise(r=>setTimeout(r,30));added+=ES.Progress.add(list);}
    m.textContent=!found?'No walks or runs found in that file.':!added?'Those walks were already added, or were outside San Francisco.':`Added ${added} walk${added==1?'':'s'} in San Francisco.`;
-   if(added){applyProgress();$('stage').scrollIntoView({behavior:'smooth'});}}
+   if(added){applyProgress();$('stage').scrollIntoView({behavior:'smooth'});cloudSync();}}
   catch(e){m.textContent=e.message||'Could not read that file.';}}
 $('pickf').onchange=e=>{addFiles([...e.target.files]);e.target.value='';};
 {const d=$('drop');d.ondragover=e=>{e.preventDefault();d.classList.add('over');};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');addFiles([...e.dataTransfer.files]);};}
-$('wreset').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){delete b.dataset.sure;b.textContent='Remove all walks from this browser';ES.Progress.reset();applyProgress();$('wmsg').textContent='All walks removed.';}else{b.dataset.sure=1;b.textContent='Click again to remove them all';}};
+$('wreset').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){delete b.dataset.sure;b.textContent='Remove all walks from this browser';ES.Progress.reset();if(ES.Cloud.signedIn())ES.Cloud.deleteAllWalks().then(cloudSync).catch(()=>{});applyProgress();$('wmsg').textContent='All walks removed.';}else{b.dataset.sure=1;b.textContent='Click again to remove them all';}};
+// ---------- account: sign in with an emailed code; walks sync with the phone app ----------
+async function cloudSync(){if(!ES.Cloud.signedIn())return '';try{const r=await ES.Cloud.syncAll(BASE,FG&&FG.nopa);if(r.pulled)applyProgress();await loadRows();return r.pulled||r.pushed?`Synced: ${r.pulled} walk${r.pulled==1?'':'s'} down, ${r.pushed} up.`:'All synced.';}catch(e){return e.message;}}
+async function loadRows(){try{ROWS=await ES.Cloud.leaderboard();}catch(e){ROWS=null;}if(S)stats();}
+let SENT=false;
+function acct(msg=''){const a=$('acct'),C=ES.Cloud;
+ if(!C.signedIn()){a.innerHTML=`<b>Sign in to sync</b><span class="note">Keeps your walks here and in the Every Street phone app in step, and puts you on the leaderboard. No password: we email you a code.</span>
+  <div class="row"><input id="aE" type="email" autocomplete="email" placeholder="you@example.com" ${SENT?'disabled':''}>${SENT?'':'<button class="chip go" id="aS">Email me a code</button>'}</div>
+  ${SENT?'<div class="row"><input id="aC" inputmode="numeric" autocomplete="one-time-code" placeholder="Code from the email"><button class="chip go" id="aV">Sign in</button></div><button class="chip" id="aX">Use a different email</button>':''}<span id="aM" style="font-weight:600"></span>`;
+  const e=$('aE');try{e.value=sessionStorage.getItem('acctEmail')||'';}catch(_){}
+  if($('aS'))$('aS').onclick=async()=>{const v=e.value.trim();if(!/\S+@\S+\.\S+/.test(v)){$('aM').textContent='Enter your email address.';return;}$('aM').textContent='Sending…';try{await C.sendCode(v);try{sessionStorage.setItem('acctEmail',v)}catch(_){}SENT=true;acct('Check your email for the code.');}catch(x){$('aM').textContent=x.message;}};
+  if($('aV'))$('aV').onclick=async()=>{$('aM').textContent='Signing in…';try{await C.verify(e.value,$('aC').value);SENT=false;acct('Signed in. Syncing…');acct(await cloudSync());}catch(x){$('aM').textContent=x.message;}};
+  if($('aX'))$('aX').onclick=()=>{SENT=false;acct();};}
+ else{a.innerHTML=`<b>Your account</b><span class="note">${esc(C.email())}</span>
+  <label class="note" for="aN">Name on the leaderboard</label><div class="row"><input id="aN" maxlength="40" placeholder="Walker"><button class="chip" id="aSv">Save</button></div>
+  <div class="row"><button class="chip go" id="aY">Sync now</button><button class="chip" id="aO">Sign out</button></div><span id="aM" style="font-weight:600"></span>`;
+  C.profile().then(p=>{$('aN').value=p.name}).catch(()=>{});
+  $('aSv').onclick=async()=>{try{await C.setName($('aN').value);$('aM').textContent='Name saved.';loadRows();}catch(x){$('aM').textContent=x.message;}};
+  $('aY').onclick=async()=>{$('aM').textContent='Syncing…';$('aM').textContent=await cloudSync();};
+  $('aO').onclick=()=>{C.signOut();acct('Signed out. Your walks stay in this browser.');};}
+ if(msg)$('aM').textContent=msg;}
 async function getJSON(u){const r=await fetch(u);const rd=r.body.getReader();let n=0,ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('lp').textContent=Math.round(n/1024)+' KB';}return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));}
 function loadDEM(){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const c=canvas(1024),g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,1024,1024).data;
   DEM=new Float32Array(1024*1024);for(let i=0;i<DEM.length;i++)DEM[i]=((d[4*i]<<16)|(d[4*i+1]<<8)|d[4*i+2])/100-20;ok();};im.onerror=no;im.src='dem.png';});}
 (async()=>{try{
   [FG,ST,L]=await Promise.all([fetch('figures.json').then(r=>r.json()),fetch('stairways.json').then(r=>r.json()),fetch('land.json').then(r=>r.json()),loadDEM()]);
   ALLB=await fetch('blocks.json').then(r=>r.json());
-  BASE=await getJSON('streets.json');await ES.ready();ES.Progress.load(BASE.segs);applyProgress(false);
+  BASE=await getJSON('streets.json');await ES.ready();ES.Progress.load(BASE.segs);applyProgress(false);acct();loadRows();if(ES.Cloud.signedIn())cloudSync();
   size();redraw();scene.add(terrain(),water());
   stats();$('load').remove();frame();
   WC=await fetch('restrooms.json').then(r=>r.json());
