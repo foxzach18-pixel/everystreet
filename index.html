@@ -148,6 +148,7 @@ header #tag{margin:4px 0 0;color:var(--mute)}
    <input type="range" id="freq" min="0" max="3" step="1" value="2" aria-label="Story frequency" style="width:100%;min-height:44px">
    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute)"><span>Off</span><span>Occasional</span><span>Every ~2 min</span><span>Back-to-back</span></div></section>
  </div>
+ <p class="note"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="strava.html">How Every Street uses Strava</a></p>
  <p class="note">Street data: DataSF Streets (active, city-maintained). Walk data: your own files, kept in this browser. Historic photos: San Francisco Public Library collection, located by OldSF. Stairways and restrooms: OpenStreetMap contributors. Street Stories: adapted from Wikipedia (CC BY-SA).</p>
 </main>
 <script src="es.js"></script>
@@ -447,12 +448,13 @@ function acct(msg=''){const a=$('acct'),C=ES.Cloud,modal=!$('signModal').hidden;
   $('aSk').onclick=fin;}
  else{a.innerHTML=`<b>Your account</b><span class="note">${esc(C.email())}</span>
   <label class="note" for="aN">Name on the leaderboard</label><div class="row"><input id="aN" maxlength="40" placeholder="Walker"><button class="chip" id="aSv">Save</button></div>
-  <div class="row"><button class="chip go" id="aY">Sync now</button><button class="chip" id="aO">Sign out</button></div>${lnk('aCP','Change password')}<span id="aM" style="font-weight:600"></span>`;
+  <div class="row"><button class="chip go" id="aY">Sync now</button><button class="chip" id="aO">Sign out</button></div>${lnk('aCP','Change password')}${lnk('aDel','Delete my account')}<span id="aM" style="font-weight:600"></span>`;
   C.profile().then(p=>{$('aN').value=p.name}).catch(()=>{});
   $('aSv').onclick=async()=>{try{await C.setName($('aN').value);$('aM').textContent='Name saved.';loadRows();}catch(x){$('aM').textContent=x.message;}};
   $('aY').onclick=async()=>{$('aM').textContent='Syncing…';$('aM').textContent=await cloudSync();};
   $('aO').onclick=()=>{C.signOut();AM='password';acct('Signed out. Your walks stay in this browser.');};
-  $('aCP').onclick=()=>{ASKPW=true;acct();};}
+  $('aCP').onclick=()=>{ASKPW=true;acct();};
+  $('aDel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Click again to permanently delete your account and walks';return;}$('aM').textContent='Deleting…';try{await C.deleteAccount();applyProgress();loadRows();acct('Your account and walks were deleted.');}catch(x){$('aM').textContent=x.message;}};}
  if(msg&&$('aM'))$('aM').textContent=msg;}
 // ---------- record a walk right here (phone browser: keep the screen on) ----------
 let REC=null;
