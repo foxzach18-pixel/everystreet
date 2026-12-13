@@ -185,7 +185,7 @@ function paintColor(){const g=colC.getContext('2d'),k=[TS/DX,TS/DY],d=isDark();
   g.fillStyle=d?'#3a4a52':'#ead7b0';g.beginPath();L.land.forEach(r=>ring(g,r[0],k));g.fill(); // land, warm clay
   g.fillStyle=d?'#2f4a36':'#8fbb6c';g.beginPath();L.parks.forEach(r=>ring(g,r[0],k));g.fill(); // parks
   g.lineCap=g.lineJoin='round';
-  g.strokeStyle=d?'#55636d':'#d8c49c';g.lineWidth=TS/2600;g.beginPath();for(const s of S.segs)path(g,s[5],k);g.stroke();
+  g.strokeStyle=d?'#8a99a4':'#7a6a52';g.lineWidth=TS/2200;g.beginPath();for(const s of S.segs)path(g,s[5],k);g.stroke();
   if(!bike){g.strokeStyle=d?'#efe2c4':'#8a6a45';g.lineWidth=TS/2600;g.beginPath();for(const s of S.segs)if(s[0])path(g,s[5],k);g.stroke();}
   paintRoute(g,k,TS/900);colT.needsUpdate=true;}
 function paintMask(upto){const n=1024,g=maskC.getContext('2d'),k=[n/DX,n/DY];g.fillStyle='#000';g.fillRect(0,0,n,n);
@@ -234,7 +234,7 @@ function terrain(){const N=511,geo=new THREE.PlaneGeometry(WX,WZ,N,N);geo.rotate
      .replace('#include <dithering_fragment>',`#include <dithering_fragment>
        float clear=smoothstep(.18,.55,texture2D(uMask,vUv2).r);
        float n=fbm(vW.xz*.0012+vec2(uTime*.004,uTime*.002));
-       float fog=(1.-clear)*.80;
+       float fog=(1.-clear)*.62;
        gl_FragColor.rgb=mix(gl_FragColor.rgb,uFog*(.95+.06*n),fog);
        float tg=texture2D(uTgt,vUv2).r;gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.93,.33,.20),tg*.92);`);};
   const mesh=new THREE.Mesh(geo,m);mesh.castShadow=mesh.receiveShadow=true;return mesh;}
