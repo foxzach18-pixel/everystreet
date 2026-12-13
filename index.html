@@ -72,7 +72,7 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .mbox{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;width:min(520px,100%);max-height:90vh;overflow:auto}
 @media(max-width:700px){.hright{justify-items:stretch;width:100%}.startw{width:100%}}
 .drop{border:2px dashed var(--line);border-radius:16px;padding:20px;background:var(--panel);text-align:center;display:grid;gap:4px;justify-items:center}.drop.over{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 12%,var(--panel))}
-.acct{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px;margin:0 0 16px;display:grid;gap:8px;max-width:560px}.acct input{font:16px Archivo,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}.acct .row{display:flex;gap:8px;flex-wrap:wrap}.acct .row input{flex:1}
+.acct{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px;margin:0 0 16px;display:grid;gap:8px;max-width:560px}.acct input{font:16px Archivo,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}.acct .row{display:flex;gap:8px;flex-wrap:wrap}.lnk{background:none;border:0;color:var(--sea);font:600 14px Archivo,sans-serif;cursor:pointer;justify-self:start;padding:6px 0;min-height:32px}.acct .row input{flex:1}
 .steps{padding-left:22px;margin:8px 0}.steps li{margin-bottom:6px}
 header #tag{margin:4px 0 0;color:var(--mute)}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:#cfd5db;font:600 16px Archivo,sans-serif}
@@ -101,13 +101,13 @@ header #tag{margin:4px 0 0;color:var(--mute)}
  <div id="load">Loading the city… <span id="lp"></span></div>
  <div class="hud"><div class="big" id="pct">–<small>%</small></div><p id="sub">of city streets on foot</p><p id="sub2"></p></div>
  <div class="tools">
-  <button class="chip" id="tPhotos" aria-pressed="true">Old photos</button>
+  <button class="chip" id="tPhotos" aria-pressed="true">Historic photos</button>
   <button class="chip" id="tStairs" aria-pressed="true">Stairways</button>
   <button class="chip" id="tWC" aria-pressed="true">Restrooms</button>
   <button class="chip" id="tStory" aria-pressed="true">Street Stories</button>
   <button class="chip" id="tTargets" aria-pressed="false">Show unwalked</button>
  </div>
- <div class="legend"><span><i style="background:#f4dca2"></i>Clear: walked</span><span><i style="background:#dfe4e9;border:1px solid #aab"></i>Fog: not yet</span><span><i style="background:#9fd3ea"></i>Historical photo</span><span><i style="background:#e4572e"></i>Stairway</span><span><i style="background:#3ccb7f"></i>Public restroom</span><span><i style="background:#7b5cd6"></i>Street Story</span></div>
+ <div class="legend"><span><i style="background:#f4dca2"></i>Clear: walked</span><span><i style="background:#dfe4e9;border:1px solid #aab"></i>Fog: not yet</span><span><i style="background:#9fd3ea"></i>Historic photo</span><span><i style="background:#e4572e"></i>Stairway</span><span><i style="background:#3ccb7f"></i>Public restroom</span><span><i style="background:#7b5cd6"></i>Street Story</span></div>
  <div class="pop" id="pop" role="dialog" aria-live="polite"><button class="x" id="px" aria-label="Close">×</button><div id="pbody"></div></div>
 </div>
 <main>
@@ -148,7 +148,7 @@ header #tag{margin:4px 0 0;color:var(--mute)}
    <input type="range" id="freq" min="0" max="3" step="1" value="2" aria-label="Story frequency" style="width:100%;min-height:44px">
    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute)"><span>Off</span><span>Occasional</span><span>Every ~2 min</span><span>Back-to-back</span></div></section>
  </div>
- <p class="note">Street data: DataSF Streets (active, city-maintained). Walk data: your own files, kept in this browser. Historical photos: San Francisco Public Library collection, located by OldSF. Stairways and restrooms: OpenStreetMap contributors. Street Stories: adapted from Wikipedia (CC BY-SA).</p>
+ <p class="note">Street data: DataSF Streets (active, city-maintained). Walk data: your own files, kept in this browser. Historic photos: San Francisco Public Library collection, located by OldSF. Stairways and restrooms: OpenStreetMap contributors. Street Stories: adapted from Wikipedia (CC BY-SA).</p>
 </main>
 <script src="es.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -359,7 +359,7 @@ function pick(x,y){let best=null,bd=14*14;
  else if(best.k==='t'){const st=best.v;h=`<h3>${esc(st.title)}</h3><p class="note">Street Story · ${st.kind==='hood'?'plays as you enter the neighborhood':'plays as you walk this street'}</p><p>${esc(st.text)}</p><p><button class="chip go" id="say">Listen</button> <a href="${esc(st.url)}">Source: Wikipedia</a></p>`;}
  else if(best.k==='w'){const w=best.v;h=`<h3>${esc(w.name)}</h3><p class="note">Public restroom${w.hours?' · '+esc(w.hours):''}${w.wheelchair==='yes'?' · wheelchair accessible':''}${w.fee==='yes'?' · fee':''}</p><p>Shown on any route that passes within a block.</p>`;}
  else{const p=best.v;const photos=p[3];
-  h=`<h3>${esc(photos[0][2]||'Historical photo')}</h3>
+  h=`<h3>${esc(photos[0][2]||'Historic photo')}</h3>
   <p class="note">${esc(photos[0][1])} · San Francisco Public Library</p>${photos.length>1?`<p>${photos.length} photos taken here:</p><ul>${photos.slice(0,12).map(q=>`<li>${esc(q[2]||q[0])} <span class="note">${esc(q[1])}</span></li>`).join('')}</ul>`:''}
   <a href="https://www.oldsf.org/#ll:${p[0].toFixed(6)}|${p[1].toFixed(6)}">See them all on OldSF</a>`;}
  $('pbody').innerHTML=h;$('pop').classList.add('on');const sb=$('say');if(sb)sb.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(best.v.title+'. '+best.v.text);u.rate=1;speechSynthesis.speak(u);}catch(e){sb.textContent='Audio not available here';}};}
@@ -421,23 +421,39 @@ $('wreset').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){delete b.data
 // ---------- account: sign in with an emailed code; walks sync with the phone app ----------
 async function cloudSync(){if(!ES.Cloud.signedIn())return '';try{const r=await ES.Cloud.syncAll(BASE,FG&&FG.nopa);if(r.pulled)applyProgress();await loadRows();return r.pulled||r.pushed?`Synced: ${r.pulled} walk${r.pulled==1?'':'s'} down, ${r.pushed} up.`:'All synced.';}catch(e){return e.message;}}
 async function loadRows(){try{ROWS=await ES.Cloud.leaderboard();}catch(e){ROWS=null;}if(S)stats();}
-let SENT=false;
-function acct(msg=''){const a=$('acct'),C=ES.Cloud;
- if(!C.signedIn()){a.innerHTML=`<b>Sign in to sync</b><span class="note">Keeps your walks here and in the Every Street phone app in step, and puts you on the leaderboard. No password: we email you a code.</span>
-  <div class="row"><input id="aE" type="email" autocomplete="email" placeholder="you@example.com" ${SENT?'disabled':''}>${SENT?'':'<button class="chip go" id="aS">Email me a code</button>'}</div>
-  ${SENT?'<div class="row"><input id="aC" inputmode="numeric" autocomplete="one-time-code" placeholder="Code from the email"><button class="chip go" id="aV">Sign in</button></div><button class="chip" id="aX">Use a different email</button>':''}<span id="aM" style="font-weight:600"></span>`;
-  const e=$('aE');try{e.value=sessionStorage.getItem('acctEmail')||'';}catch(_){}
-  if($('aS'))$('aS').onclick=async()=>{const v=e.value.trim();if(!/\S+@\S+\.\S+/.test(v)){$('aM').textContent='Enter your email address.';return;}$('aM').textContent='Sending…';try{await C.sendCode(v);try{sessionStorage.setItem('acctEmail',v)}catch(_){}SENT=true;acct('Check your email for the code.');}catch(x){$('aM').textContent=x.message;}};
-  if($('aV'))$('aV').onclick=async()=>{$('aM').textContent='Signing in…';try{await C.verify(e.value,$('aC').value);SENT=false;acct('Signed in. Syncing…');if(window.onSignedIn){window.onSignedIn();cloudSync();return;}acct(await cloudSync());}catch(x){$('aM').textContent=x.message;}};
+let AM='password',SENT=false,ASKPW=false;
+function acct(msg=''){const a=$('acct'),C=ES.Cloud,modal=!$('signModal').hidden;
+ const lnk=(id,t)=>`<button class="lnk" id="${id}">${t}</button>`,em=()=>$('aE').value.trim(),okEm=()=>/\S+@\S+\.\S+/.test(em());
+ if(!C.signedIn()){
+  a.innerHTML=`${modal?'':'<b>Sign in to sync</b><span class="note">Keeps your walks here and in the Every Street phone app in step, and puts you on the leaderboard.</span>'}
+  <input id="aE" type="email" autocomplete="username" placeholder="you@example.com" ${SENT?'disabled':''}>
+  ${AM==='password'?`<input id="aP" type="password" autocomplete="current-password" placeholder="Password"><button class="chip go" id="aIn">Sign in</button>${lnk('aNew','New here? Create an account')}${lnk('aFg','Forgot password? Email me a code')}`
+   :`${SENT?'<input id="aC" inputmode="numeric" autocomplete="one-time-code" placeholder="Code from the email"><button class="chip go" id="aV">Continue</button>'+lnk('aX','Use a different email'):'<button class="chip go" id="aS">Email me a code</button>'}${lnk('aPw','Have a password? Sign in')}`}
+  <span id="aM" style="font-weight:600"></span>`;
+  try{$('aE').value=sessionStorage.getItem('acctEmail')||'';}catch(_){}
+  const remember=()=>{try{sessionStorage.setItem('acctEmail',em())}catch(_){}};
+  const after=async(viaCode)=>{SENT=false;remember();ASKPW=viaCode;if(window.onSignedIn&&!viaCode){window.onSignedIn();cloudSync();return;}acct('Signed in. Syncing…');const r=await cloudSync();if($('aM'))$('aM').textContent=r;};
+  if($('aIn'))$('aIn').onclick=async()=>{if(!okEm())return void($('aM').textContent='Enter your email address.');$('aM').textContent='Signing in…';try{await C.signInPassword(em(),$('aP').value);await after(false);}catch(x){$('aM').textContent=x.message;}};
+  if($('aP'))$('aP').onkeydown=e=>{if(e.key==='Enter')$('aIn').click();};
+  for(const id of ['aNew','aFg'])if($(id))$(id).onclick=()=>{remember();AM='code';acct();};
+  if($('aPw'))$('aPw').onclick=()=>{AM='password';SENT=false;acct();};
+  if($('aS'))$('aS').onclick=async()=>{if(!okEm())return void($('aM').textContent='Enter your email address.');$('aM').textContent='Sending…';try{await C.sendCode(em());remember();SENT=true;acct('Check your email for the code.');}catch(x){$('aM').textContent=x.message;}};
+  if($('aV'))$('aV').onclick=async()=>{$('aM').textContent='Signing in…';try{await C.verify(em(),$('aC').value);await after(true);}catch(x){$('aM').textContent=x.message;}};
   if($('aX'))$('aX').onclick=()=>{SENT=false;acct();};}
+ else if(ASKPW){
+  a.innerHTML=`<b>Set a password for next time</b><input id="aNP" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button class="chip go" id="aSP">Save password</button>${lnk('aSk',window.onSignedIn?'Skip and start walking':'Skip for now')}<span id="aM" style="font-weight:600"></span>`;
+  const fin=()=>{ASKPW=false;if(window.onSignedIn)window.onSignedIn();else acct();};
+  $('aSP').onclick=async()=>{try{await C.setPassword($('aNP').value);fin();if(!window.onSignedIn&&$('aM'))$('aM').textContent='Password saved.';}catch(x){$('aM').textContent=x.message;}};
+  $('aSk').onclick=fin;}
  else{a.innerHTML=`<b>Your account</b><span class="note">${esc(C.email())}</span>
   <label class="note" for="aN">Name on the leaderboard</label><div class="row"><input id="aN" maxlength="40" placeholder="Walker"><button class="chip" id="aSv">Save</button></div>
-  <div class="row"><button class="chip go" id="aY">Sync now</button><button class="chip" id="aO">Sign out</button></div><span id="aM" style="font-weight:600"></span>`;
+  <div class="row"><button class="chip go" id="aY">Sync now</button><button class="chip" id="aO">Sign out</button></div>${lnk('aCP','Change password')}<span id="aM" style="font-weight:600"></span>`;
   C.profile().then(p=>{$('aN').value=p.name}).catch(()=>{});
   $('aSv').onclick=async()=>{try{await C.setName($('aN').value);$('aM').textContent='Name saved.';loadRows();}catch(x){$('aM').textContent=x.message;}};
   $('aY').onclick=async()=>{$('aM').textContent='Syncing…';$('aM').textContent=await cloudSync();};
-  $('aO').onclick=()=>{C.signOut();acct('Signed out. Your walks stay in this browser.');};}
- if(msg)$('aM').textContent=msg;}
+  $('aO').onclick=()=>{C.signOut();AM='password';acct('Signed out. Your walks stay in this browser.');};
+  $('aCP').onclick=()=>{ASKPW=true;acct();};}
+ if(msg&&$('aM'))$('aM').textContent=msg;}
 // ---------- record a walk right here (phone browser: keep the screen on) ----------
 let REC=null;
 const fmtMi=m=>(m/1609.34).toFixed(2)+' mi';
@@ -466,8 +482,8 @@ $('recEnd').onclick=stopRec;
 document.querySelectorAll('.store[data-soon]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 document.addEventListener('visibilitychange',async()=>{if(REC&&document.visibilityState==='visible'){try{REC.lock=await navigator.wakeLock.request('screen');}catch(e){}}});
 // sign in (or create an account) before recording
-function openSign(){const m=$('signModal');$('smSlot').appendChild($('acct'));m.hidden=false;window.onSignedIn=()=>{closeSign();startRec();};}
-function closeSign(){$('signModal').hidden=true;window.onSignedIn=null;const y=$('yours');y.insertBefore($('acct'),y.children[2]||null);}
+function openSign(){const m=$('signModal');$('smSlot').appendChild($('acct'));m.hidden=false;window.onSignedIn=()=>{closeSign();startRec();};acct();}
+function closeSign(){$('signModal').hidden=true;window.onSignedIn=null;const y=$('yours');y.insertBefore($('acct'),y.children[2]||null);acct();}
 $('smSkip').onclick=()=>{closeSign();startRec();};$('smClose').onclick=closeSign;
 $('startWalk').onclick=()=>{if(REC)return stopRec();if(!ES.Cloud.signedIn())return openSign();startRec();};
 async function getJSON(u){const r=await fetch(u);const rd=r.body.getReader();let n=0,ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('lp').textContent=Math.round(n/1024)+' KB';}return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));}
