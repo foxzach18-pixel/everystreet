@@ -67,6 +67,14 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .store{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;min-height:44px;position:relative}
 .store svg{width:22px;height:22px}.store span{display:grid;line-height:1.1;font:700 15px Archivo,sans-serif}.store small{font:500 11px Archivo,sans-serif;opacity:.75}
 .store[data-soon]{opacity:.55}.store[data-soon]::after{content:"Coming soon";position:absolute;top:-8px;right:-6px;font:700 10px Archivo,sans-serif;background:var(--sun);color:#1d2228;border-radius:999px;padding:2px 7px}
+.plan{position:absolute;inset:0;z-index:4;pointer-events:none}.plan[hidden]{display:none}
+.plan .pbar{pointer-events:auto;position:absolute;left:16px;right:16px;top:16px;display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);box-shadow:0 6px 24px #0002}
+.plan .pbar b{font:800 18px "Archivo Narrow",Archivo,sans-serif;margin-right:auto}
+.plan label{display:flex;gap:8px;align-items:center;font:600 14px Archivo,sans-serif}.plan input[type=range]{width:160px;accent-color:#2f8fe0}
+.plan .chip.go{background:var(--sun);color:#1d2228;border-color:transparent}
+.pbox{position:absolute;border:2px dashed #2f8fe0;background:#2f8fe022;border-radius:6px;pointer-events:none}.pbox[hidden]{display:none}
+body.planning #gl{cursor:crosshair}body.planning .pop,body.planning .tools,body.planning .hud{display:none}
+.sr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}.sr:first-of-type{border-top:0}.sr span{margin-right:auto}.sr .note{display:block}
 .recbar{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px max(16px,calc(50% - 620px));background:var(--ink);color:var(--bg)}.recbar .chip{margin-left:auto}
 .modal{position:fixed;inset:0;z-index:20;background:#0008;display:grid;place-items:center;padding:16px}.modal[hidden],.recbar[hidden]{display:none}
 .mbox{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;width:min(520px,100%);max-height:90vh;overflow:auto}
@@ -120,6 +128,10 @@ header #tag{margin:4px 0 0;color:var(--mute)}
   <div class="abot"><div class="astats"><div><b id="aDist">0.00</b><span>miles</span></div><div><b id="aNew">0.00</b><span>new miles</span></div><div><b id="aPace">–</b><span>per mile</span></div></div>
    <div class="abtns"><button id="aPause">Pause</button><button id="aEnd" class="end">End</button></div></div>
  </div>
+ <div class="plan" id="plan" hidden><div class="pbox" id="pbox" hidden></div>
+  <div class="pbar"><b id="plT">Drag across the map to pick the area you want to walk</b>
+   <label for="plD">Distance <input type="range" id="plD" min="1" max="10" step="0.5" value="3"> <span id="plDv">3 mi</span></label>
+   <button class="chip go" id="plSave" hidden>Save route</button><button class="chip" id="plGo" hidden>Download GPX</button><button class="chip" id="plRe" hidden>Pick a new area</button><button class="chip" id="plX">Close</button></div></div>
  <canvas id="gl" aria-label="3D fog map of San Francisco city streets"></canvas><canvas id="ov" aria-hidden="true"></canvas><div class="vig"></div>
  <div id="load">Loading the city… <span id="lp"></span></div>
  <div class="hud"><div class="big" id="pct">–<small>%</small></div><p id="sub">of city streets on foot</p><p id="sub2"></p></div>
@@ -138,6 +150,7 @@ header #tag{margin:4px 0 0;color:var(--mute)}
   <h2>Your walks</h2>
   <p id="wcount" class="note"></p>
   <div class="acct" id="acct"></div>
+  <div class="acct" id="savedR"></div>
   <div class="drop" id="drop"><b>Drop a Strava archive, GPX, TCX or FIT file here</b><span class="note">Only walks, runs and hikes inside San Francisco count. Your files are read here in your browser and never uploaded.</span>
    <label class="chip go" style="display:inline-block;margin-top:10px">Choose files<input type="file" id="pickf" multiple accept=".zip,.gpx,.tcx,.fit,.gz" hidden></label>
    <p id="wmsg" aria-live="polite" style="margin:10px 0 0;font-weight:600"></p></div>
@@ -364,12 +377,12 @@ new ResizeObserver(size).observe(gl);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(){uni.uTime.value=still?0:clock.getElapsedTime();
   if(anim){anim.p=Math.min(S.walks.length,(performance.now()-anim.t)/2600);paintMask(anim.p);paintGlow(anim.p);if(anim.p>=S.walks.length){anim=null;paintMask();paintGlow();}}
-  controls.update();renderer.render(scene,camera);overlay();requestAnimationFrame(frame);}
+  controls.update();renderer.render(scene,camera);overlay();planOverlay();requestAnimationFrame(frame);}
 
 // ---------- interaction ----------
 let down=null;
-gl.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
-gl.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const r=gl.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top);}down=null;});
+gl.addEventListener('pointerdown',e=>{if(PLAN)return planDown(e);down=[e.clientX,e.clientY];});
+gl.addEventListener('pointerup',e=>{if(PLAN)return planUp(e);if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const r=gl.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top);}down=null;});
 function redraw(){paintTargets();paintColor();paintMask(anim?anim.p:undefined);paintGlow(anim?anim.p:undefined);}
 function drawMask(p){paintMask(p);paintGlow(p);}
 
@@ -387,6 +400,66 @@ function pick(x,y){let best=null,bd=14*14;
   <p class="note">${esc(photos[0][1])} · San Francisco Public Library</p>${photos.length>1?`<p>${photos.length} photos taken here:</p><ul>${photos.slice(0,12).map(q=>`<li>${esc(q[2]||q[0])} <span class="note">${esc(q[1])}</span></li>`).join('')}</ul>`:''}
   <a href="https://www.oldsf.org/#ll:${p[0].toFixed(6)}|${p[1].toFixed(6)}">See them all on OldSF</a>`;}
  $('pbody').innerHTML=h;$('pop').classList.add('on');const sb=$('say');if(sb)sb.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(best.v.title+'. '+best.v.text);u.rate=1;speechSynthesis.speak(u);}catch(e){sb.textContent='Audio not available here';}};}
+// ---------- plan a route (desktop) ----------
+let PLAN=false,PL=null,TER=null,pd=null;const ray=new THREE.Raycaster(),gnd=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+function toData(sx,sy){ray.setFromCamera(new THREE.Vector2(sx/W*2-1,-(sy/H)*2+1),camera);const h=TER&&ray.intersectObject(TER,false)[0];
+  const p=h?h.point:ray.ray.intersectPlane(gnd,new THREE.Vector3());return p?[p.x*U/KX,-p.z*U]:null;}
+function openPlan(){PLAN=true;PL=null;document.body.classList.add('planning');$('plan').hidden=false;controls.enabled=false;
+  $('plT').textContent='Drag across the map to pick the area you want to walk';$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=true;
+  $('stage').scrollIntoView({behavior:'smooth',block:'center'});}
+function closePlan(){PLAN=false;PL=null;document.body.classList.remove('planning');$('plan').hidden=true;$('pbox').hidden=true;controls.enabled=true;window.EveryStreet.setRoute(null);}
+function planDown(e){if(PL&&PL.plan)return;const r=gl.getBoundingClientRect();pd=[e.clientX-r.left,e.clientY-r.top];gl.setPointerCapture(e.pointerId);
+  const b=$('pbox');b.hidden=false;Object.assign(b.style,{left:pd[0]+'px',top:pd[1]+'px',width:0,height:0});}
+gl.addEventListener('pointermove',e=>{if(!PLAN||!pd)return;const r=gl.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  Object.assign($('pbox').style,{left:Math.min(x,pd[0])+'px',top:Math.min(y,pd[1])+'px',width:Math.abs(x-pd[0])+'px',height:Math.abs(y-pd[1])+'px'});});
+function planUp(e){if(!pd)return;const r=gl.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,a=pd;pd=null;$('pbox').hidden=true;
+  if(Math.abs(x-a[0])<20||Math.abs(y-a[1])<20)return;
+  const poly=[[a[0],a[1]],[x,a[1]],[x,y],[a[0],y]].map(q=>toData(q[0],q[1]));if(poly.some(q=>!q))return;PL={poly};runPlan();}
+function runPlan(){if(!PL)return;const poly=PL.poly,segs=S.segs,inA=new Uint8Array(segs.length);let open=0,cx=0,cy=0;
+  poly.forEach(q=>{cx+=q[0]/4;cy+=q[1]/4;});
+  segs.forEach((s,i)=>{const c=s[5],m=(c.length>>2)<<1;if(inPoly(c[m],c[m+1],poly)){inA[i]=1;if(!s[0])open++;}});
+  if(!open){window.EveryStreet.setRoute(null);PL.plan=null;$('plT').textContent=inA.some(v=>v)?'You\u2019ve walked every street in that area. Try another spot.':'No city streets there. Try another spot.';$('plGo').hidden=true;$('plRe').hidden=true;return;}
+  ES.Planner.buildGraph(segs);const st=ES.Planner.nearestNode(cx,cy),mi=+$('plD').value;
+  const pl=ES.Planner.plan(st,st,mi*1609.34,i=>!!inA[i]);PL.plan=pl;PL.start=pl.p.slice(0,2);window.EveryStreet.setRoute(pl.p);controls.enabled=true;
+  if(!PL.framed){PL.framed=1;const xs=poly.map(q=>q[0]*KX),ys=poly.map(q=>q[1]),span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));window.EveryStreet.focus(cx,cy,Math.max(120,span/U*1.5),0.75);}
+  $('plT').textContent=`${(pl.total/1609.34).toFixed(1)} mi loop \u00b7 ${(pl.fresh/1609.34).toFixed(1)} mi of new streets`;$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=false;$('plSave').textContent='Save route';$('plSave').disabled=false;}
+function planOverlay(){if(!PLAN||!PL||!PL.poly)return;const g=oc;g.save();g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  const q=PL.poly.map(p=>px(p[0],p[1],0));g.strokeStyle='#2f8fe0';g.lineWidth=2;g.setLineDash([8,6]);g.fillStyle='#2f8fe014';g.beginPath();q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();g.stroke();g.setLineDash([]);
+  if(PL.plan){const p=PL.plan.p;g.lineCap=g.lineJoin='round';g.beginPath();for(let i=0;i<p.length;i+=2){const [x,y]=px(p[i],p[i+1]);i?g.lineTo(x,y):g.moveTo(x,y);}
+   g.strokeStyle='#ffffffcc';g.lineWidth=7;g.stroke();g.strokeStyle='#2f8fe0';g.lineWidth=4;g.stroke();}
+  if(PL.start){const [sx,sy]=px(PL.start[0],PL.start[1]);g.fillStyle='#2fb36b';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(sx,sy,9,0,7);g.fill();g.stroke();
+   g.font='700 13px Archivo,sans-serif';g.fillStyle=isDark()?'#fff':'#1d2228';g.fillText('Start & finish',sx+14,sy+4);}g.restore();}
+$('plD').oninput=()=>{$('plDv').textContent=$('plD').value+' mi';};$('plD').onchange=runPlan;
+$('plRe').onclick=()=>{PL=null;controls.enabled=false;window.EveryStreet.setRoute(null);$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=true;$('plT').textContent='Drag across the map to pick the area you want to walk';};
+$('plX').onclick=closePlan;
+$('plGo').onclick=()=>{if(PL&&PL.plan)gpxDownload(PL.plan.p,`Every Street ${$('plD').value} mi loop`);};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&PLAN)closePlan();});
+// ---------- saved routes ----------
+let SAVED=null,WALKR=null;
+function routeObj(pl){const w=[];if(WC)for(const r of WC){const x=(r.lon+122.52)*1e5,y=(r.lat-37.70)*1e5;for(let i=0;i<pl.p.length;i+=6)if(Math.hypot((x-pl.p[i])*KX,y-pl.p[i+1])<120){w.push(x,y);break;}}
+  return {p:pl.p,c:pl.c,w,mi:Math.round(pl.total/160.934)/10,new:Math.round(pl.fresh/160.934)/10};}
+function streetAt(x,y){let best='',bd=Infinity;for(const s of S.segs){const c=s[5];const d=Math.hypot((c[0]-x)*KX,c[1]-y)+Math.hypot((c[c.length-2]-x)*KX,c[c.length-1]-y);if(d<bd){bd=d;best=s[4]||'';}}
+  return best.split(' ').map(w=>w&&(/^\d/.test(w)?w.replace(/^0/,'').toLowerCase():w[0]+w.slice(1).toLowerCase())).join(' ')||'here';}
+async function savePlan(){if(!PL||!PL.plan)return;if(!ES.Cloud.signedIn())return openSign(savePlan,'Sign in to save routes');
+  const b=$('plSave');b.disabled=true;b.textContent='Saving…';
+  try{const r=routeObj(PL.plan),name=`${r.mi} mi loop from ${streetAt(PL.start[0],PL.start[1])}`;
+   const saved=await ES.Cloud.saveRoute(name,r);SAVED=[saved,...(SAVED||[])];b.textContent='Saved';renderSaved();}
+  catch(x){b.disabled=false;b.textContent='Save route';$('plT').textContent=x.message;}}
+function renderSaved(){const el=$('savedR');if(!el||!S)return;const C=ES.Cloud;
+  if(!C.signedIn()){el.innerHTML=`<b>Saved routes</b><span class="note">Sign in above to save routes${DESK?' you plan with Plan route':''} and walk them later on your phone.</span>`;return;}
+  if(SAVED===null){el.innerHTML='<b>Saved routes</b><span class="note">Loading…</span>';C.listRoutes().then(r=>{SAVED=r;renderSaved();}).catch(()=>{SAVED=[];renderSaved();});return;}
+  el.innerHTML=`<b>Saved routes</b>`+(SAVED.length?SAVED.map((r,i)=>{const nw=ES.Progress.newMetres(r.route.p,S.segs)/1609.34;return `<div class="sr"><span>${esc(r.name)}<small class="note">${r.route.mi} mi · ${nw.toFixed(1)} mi new now · ${r.route.w.length/2} restrooms</small></span>
+    <button class="chip" data-s="${i}">Show</button>${DESK?'':`<button class="chip go" data-w="${i}">Walk it</button>`}<button class="chip" data-g="${i}">GPX</button><button class="chip" data-d="${i}" aria-label="Delete ${esc(r.name)}">Delete</button></div>`;}).join('')
+   :`<span class="note">${DESK?'Use Plan route at the top to pick an area, then Save route.':'Plan a route on everystreet.city from a computer, or in the app, then save it.'}</span>`);
+  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const r=SAVED[+b.dataset.s].route;window.EveryStreet.setRoute(r.p);window.EveryStreet.focus(r.p[0],r.p[1],400,0.8);$('stage').scrollIntoView({behavior:'smooth',block:'center'});});
+  el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{WALKR=SAVED[+b.dataset.w].route;window.EveryStreet.setRoute(WALKR.p);if(!ES.Cloud.signedIn())return openSign();startRec();});
+  el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>gpxDownload(SAVED[+b.dataset.g].route.p,SAVED[+b.dataset.g].name));
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';return;}const r=SAVED[+b.dataset.d];SAVED=SAVED.filter(x=>x!==r);renderSaved();try{await ES.Cloud.deleteRoute(r.id);}catch(e){}});}
+function gpxDownload(p,name){let t='';for(let i=0;i<p.length;i+=2)t+=`<trkpt lat="${(p[i+1]/1e5+37.70).toFixed(6)}" lon="${(p[i]/1e5-122.52).toFixed(6)}"/>`;
+  const gpx=`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Every Street" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${esc(name)}</name><trkseg>${t}</trkseg></trk></gpx>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gpx],{type:'application/gpx+xml'}));a.download=name.replace(/[^A-Za-z0-9 ._-]/g,'').replace(/ +/g,'-').toLowerCase()+'.gpx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+$('plSave').onclick=savePlan;
+{const a0=acct;acct=(m)=>{a0(m);if(!ES.Cloud.signedIn())SAVED=null;renderSaved();};}
 $('px').onclick=()=>$('pop').classList.remove('on');
 
 function tog(id,key){const b=$(id);b.onclick=()=>{layers[key]=!layers[key];b.setAttribute('aria-pressed',layers[key]);};}
@@ -522,10 +595,11 @@ $('recEnd').onclick=stopRec;
 document.querySelectorAll('.store[data-soon]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 document.addEventListener('visibilitychange',async()=>{if(REC&&document.visibilityState==='visible'){try{REC.lock=await navigator.wakeLock.request('screen');}catch(e){}}});
 // sign in (or create an account) before recording
-function openSign(){const m=$('signModal');$('smSlot').appendChild($('acct'));m.hidden=false;window.onSignedIn=()=>{closeSign();startRec();};acct();}
+function openSign(cb,title){const m=$('signModal');$('smT').textContent=title||'Sign in to record';$('smSkip').hidden=!!cb;$('smSlot').appendChild($('acct'));m.hidden=false;window.onSignedIn=()=>{closeSign();(cb||startRec)();};acct();}
 function closeSign(){$('signModal').hidden=true;window.onSignedIn=null;const y=$('yours');y.insertBefore($('acct'),y.children[2]||null);acct();}
 $('smSkip').onclick=()=>{closeSign();startRec();};$('smClose').onclick=closeSign;
-$('startWalk').onclick=()=>{if(REC){document.body.classList.add('rec');$('act').hidden=false;return;}if(!ES.Cloud.signedIn())return openSign();startRec();};
+const DESK=matchMedia('(pointer:fine) and (min-width:900px)').matches;if(DESK)$('startWalk').textContent='Plan route';
+$('startWalk').onclick=()=>{if(DESK&&!REC)return openPlan();if(REC){document.body.classList.add('rec');$('act').hidden=false;return;}if(!ES.Cloud.signedIn())return openSign();startRec();};
 async function getJSON(u){const r=await fetch(u);const rd=r.body.getReader();let n=0,ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('lp').textContent=Math.round(n/1024)+' KB';}return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));}
 function loadDEM(){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const c=canvas(1024),g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,1024,1024).data;
   DEM=new Float32Array(1024*1024);for(let i=0;i<DEM.length;i++)DEM[i]=((d[4*i]<<16)|(d[4*i+1]<<8)|d[4*i+2])/100-20;ok();};im.onerror=no;im.src='dem.png';});}
@@ -533,7 +607,7 @@ function loadDEM(){return new Promise((ok,no)=>{const im=new Image();im.onload=(
   [FG,ST,L]=await Promise.all([fetch('figures.json').then(r=>r.json()),fetch('stairways.json').then(r=>r.json()),fetch('land.json').then(r=>r.json()),loadDEM()]);
   ALLB=await fetch('blocks.json').then(r=>r.json());
   BASE=await getJSON('streets.json');await ES.ready();ES.Progress.load(BASE.segs);applyProgress(false);acct();loadRows();if(ES.Cloud.signedIn())cloudSync();
-  size();redraw();scene.add(terrain(),water());
+  size();redraw();TER=terrain();scene.add(TER,water());
   stats();$('load').remove();frame();
   WC=await fetch('restrooms.json').then(r=>r.json());
   SS=await fetch('stories.json').then(r=>r.ok?r.json():[]).catch(()=>[]);
