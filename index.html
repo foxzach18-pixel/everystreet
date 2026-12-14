@@ -70,6 +70,23 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .recbar{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px max(16px,calc(50% - 620px));background:var(--ink);color:var(--bg)}.recbar .chip{margin-left:auto}
 .modal{position:fixed;inset:0;z-index:20;background:#0008;display:grid;place-items:center;padding:16px}.modal[hidden],.recbar[hidden]{display:none}
 .mbox{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;width:min(520px,100%);max-height:90vh;overflow:auto}
+
+body.rec{overflow:hidden}body.rec .stage{position:fixed;inset:0;height:100dvh;z-index:40;border:0}
+body.rec .stage>*:not(canvas):not(#act){display:none!important}
+.act{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}.act[hidden]{display:none}
+.act .atop,.act .abot{pointer-events:auto;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:14px max(16px,env(safe-area-inset-left)) 16px}
+.act .atop{text-align:center;padding-top:max(14px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+.act .kinds{display:inline-flex;gap:4px;background:var(--panel);border-radius:999px;padding:4px}
+.act .kinds button{font:700 15px Archivo,sans-serif;border:0;border-radius:999px;padding:8px 16px;min-height:40px;background:none;color:var(--ink)}
+.act .kinds button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.atime{font:700 clamp(56px,16vw,96px)/1 "Archivo Narrow",sans-serif;margin-top:8px;font-variant-numeric:tabular-nums}
+.act.paused .atime{opacity:.4}.agps{font-size:14px;color:var(--mute);min-height:20px}
+.act .abot{border-top:1px solid var(--line);padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.astats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:8px}
+.astats b{display:block;font:700 clamp(28px,8vw,44px)/1.1 "Archivo Narrow",sans-serif;font-variant-numeric:tabular-nums}.astats span{font-size:13px;color:var(--mute)}
+.abtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.abtns button{font:800 20px Archivo,sans-serif;min-height:60px;border-radius:16px;border:0;background:var(--panel);color:var(--ink)}
+.abtns .end{background:#e4572e;color:#fff}
 @media(max-width:700px){.hright{justify-items:stretch;width:100%}.startw{width:100%}}
 .drop{border:2px dashed var(--line);border-radius:16px;padding:20px;background:var(--panel);text-align:center;display:grid;gap:4px;justify-items:center}.drop.over{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 12%,var(--panel))}
 .acct{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px;margin:0 0 16px;display:grid;gap:8px;max-width:560px}.acct input{font:16px Archivo,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}.acct .row{display:flex;gap:8px;flex-wrap:wrap}.lnk{background:none;border:0;color:var(--sea);font:600 14px Archivo,sans-serif;cursor:pointer;justify-self:start;padding:6px 0;min-height:32px}.acct .row input{flex:1}
@@ -97,6 +114,12 @@ header #tag{margin:4px 0 0;color:var(--mute)}
  <div class="row" style="display:flex;gap:10px;justify-content:space-between;margin-top:10px"><button class="chip" id="smSkip">Walk without an account</button><button class="chip" id="smClose">Cancel</button></div>
 </div></div>
 <div class="stage" id="stage">
+ <div class="act" id="act" hidden>
+  <div class="atop"><div class="kinds" role="group" aria-label="Activity"><button data-k="Walk" aria-pressed="true">Walk</button><button data-k="Run" aria-pressed="false">Run</button><button data-k="Hike" aria-pressed="false">Hike</button></div>
+   <div class="atime" id="aTime">0:00</div><div class="agps" id="aGps"></div></div>
+  <div class="abot"><div class="astats"><div><b id="aDist">0.00</b><span>miles</span></div><div><b id="aNew">0.00</b><span>new miles</span></div><div><b id="aPace">–</b><span>per mile</span></div></div>
+   <div class="abtns"><button id="aPause">Pause</button><button id="aEnd" class="end">End</button></div></div>
+ </div>
  <canvas id="gl" aria-label="3D fog map of San Francisco city streets"></canvas><canvas id="ov" aria-hidden="true"></canvas><div class="vig"></div>
  <div id="load">Loading the city… <span id="lp"></span></div>
  <div class="hud"><div class="big" id="pct">–<small>%</small></div><p id="sub">of city streets on foot</p><p id="sub2"></p></div>
@@ -457,28 +480,42 @@ function acct(msg=''){const a=$('acct'),C=ES.Cloud,modal=!$('signModal').hidden;
   $('aDel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Click again to permanently delete your account and walks';return;}$('aM').textContent='Deleting…';try{await C.deleteAccount();applyProgress();loadRows();acct('Your account and walks were deleted.');}catch(x){$('aM').textContent=x.message;}};}
  if(msg&&$('aM'))$('aM').textContent=msg;}
 // ---------- record a walk right here (phone browser: keep the screen on) ----------
-let REC=null;
+let REC=null,KIND='Walk';
 const fmtMi=m=>(m/1609.34).toFixed(2)+' mi';
-function recUI(){if(!REC)return;$('recS').textContent=`${fmtMi(REC.m)} · ${Math.floor((Date.now()-REC.t0)/60000)} min · keep this screen on`;}
+const hms=ms=>{const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0');};
+function moving(){return REC?REC.acc+(REC.paused?0:Date.now()-REC.since):0;}
+function recUI(){if(!REC)return;const t=moving(),mi=REC.m/1609.34;
+ $('aTime').textContent=hms(t);$('aDist').textContent=mi.toFixed(2);
+ $('aPace').textContent=mi>0.05?hms(t/mi):'–';$('aNew').textContent=(REC.newM/1609.34).toFixed(2);}
+// "activity mode": the map fills the screen and follows you; big numbers, pause and end
 async function startRec(){
  if(!navigator.geolocation){alertBox('This browser can\'t share your location.');return;}
- REC={t0:Date.now(),c:[],m:0,lock:null,id:null,first:true,tick:null};
+ REC={t0:Date.now(),since:Date.now(),acc:0,paused:false,c:[],m:0,newM:0,lock:null,id:null,first:true,tick:null,lastFocus:0};
  try{REC.lock=await navigator.wakeLock.request('screen');}catch(e){}
- REC.id=navigator.geolocation.watchPosition(p=>{if(!REC)return;if(p.coords.accuracy>40)return;
-   const x=(p.coords.longitude+122.52)*1e5,y=(p.coords.latitude-37.70)*1e5,c=REC.c;
+ document.body.classList.add('rec');$('act').hidden=false;$('aGps').textContent='Finding you…';$('aEnd').textContent='End';$('aPause').textContent='Pause';
+ REC.id=navigator.geolocation.watchPosition(p=>{if(!REC)return;if(p.coords.accuracy>40){$('aGps').textContent='Weak GPS signal…';return;}
+   const x=(p.coords.longitude+122.52)*1e5,y=(p.coords.latitude-37.70)*1e5,c=REC.c;$('aGps').textContent='';
+   EveryStreet.setMe(x,y);
+   if(REC.first||Date.now()-REC.lastFocus>4000){REC.first=false;REC.lastFocus=Date.now();EveryStreet.focus(x,y,380,0.7,0);}
+   if(REC.paused)return;
    if(c.length){const d=Math.hypot((x-c[c.length-2])*KX,y-c[c.length-1]);if(d<4)return;if(d<400)REC.m+=d;}
-   c.push(Math.round(x),Math.round(y));EveryStreet.setMe(x,y);
-   if(REC.first){REC.first=false;EveryStreet.focus(x,y,450,0.75,0.3);$('stage').scrollIntoView({behavior:'smooth'});}recUI();},
-  e=>{$('recT').textContent=e.code===1?'Location blocked: allow it for this site in your browser settings':'Waiting for GPS…';},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
- REC.tick=setInterval(recUI,15000);
- $('recbar').hidden=false;$('recT').textContent='Recording';recUI();$('startWalk').textContent='End walk';$('startWalk').classList.add('on');}
-function stopRec(){const r=REC;REC=null;if(!r)return;navigator.geolocation.clearWatch(r.id);clearInterval(r.tick);try{r.lock&&r.lock.release();}catch(e){}
- $('recbar').hidden=true;$('startWalk').textContent='Start walk';$('startWalk').classList.remove('on');
+   c.push(Math.round(x),Math.round(y));recUI();},
+  e=>{$('aGps').textContent=e.code===1?'Location blocked: allow location for everystreet.city in your browser settings':'Finding you…';},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+ REC.tick=setInterval(()=>{recUI();},1000);
+ REC.newTick=setInterval(()=>{if(REC&&REC.c.length>=4)REC.newM=ES.Progress.newMetres(REC.c,S.segs);},10000);
+ $('startWalk').textContent='Back to walk';recUI();}
+function pauseRec(){if(!REC)return;if(REC.paused){REC.paused=false;REC.since=Date.now();$('aPause').textContent='Pause';$('act').classList.remove('paused');}
+ else{REC.acc+=Date.now()-REC.since;REC.paused=true;$('aPause').textContent='Resume';$('act').classList.add('paused');}}
+function stopRec(){const r=REC;REC=null;if(!r)return;navigator.geolocation.clearWatch(r.id);clearInterval(r.tick);clearInterval(r.newTick);try{r.lock&&r.lock.release();}catch(e){}
+ document.body.classList.remove('rec');$('act').hidden=true;$('act').classList.remove('paused');$('startWalk').textContent='Start walk';$('startWalk').classList.remove('on');
  if(r.c.length<4){alertBox('Walk ended. Not enough GPS points to save.');return;}
  const before=ES.Progress.totals(S.segs).metres,d=new Date(r.t0),date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
- ES.Progress.add([{id:'web:'+r.t0,date,name:'Every Street walk',source:'app',c:r.c}]);applyProgress();cloudSync();
+ ES.Progress.add([{id:'web:'+r.t0,date,name:KIND,source:'app',c:r.c}]);applyProgress();cloudSync();
  const gain=Math.max(0,ES.Progress.totals(S.segs).metres-before);
- alertBox(`Nice walk: ${fmtMi(r.m)}, ${fmtMi(gain)} of new streets.`);}
+ alertBox(`Nice ${KIND.toLowerCase()}: ${fmtMi(r.m)} in ${hms(r.acc+(r.paused?0:Date.now()-r.since))}, ${fmtMi(gain)} of new streets.`);}
+$('aPause').onclick=pauseRec;
+$('aEnd').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){delete b.dataset.sure;stopRec();}else{b.dataset.sure=1;b.textContent='Tap again to end';setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent='End';}},3000);}};
+document.querySelectorAll('#act .kinds button').forEach(b=>b.onclick=()=>{KIND=b.dataset.k;document.querySelectorAll('#act .kinds button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
 function alertBox(t){$('recbar').hidden=false;$('recT').textContent=t;$('recS').textContent='';$('recEnd').textContent='OK';$('recEnd').onclick=()=>{$('recbar').hidden=true;$('recEnd').textContent='End walk';$('recEnd').onclick=stopRec;};}
 $('recEnd').onclick=stopRec;
 document.querySelectorAll('.store[data-soon]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
@@ -487,7 +524,7 @@ document.addEventListener('visibilitychange',async()=>{if(REC&&document.visibili
 function openSign(){const m=$('signModal');$('smSlot').appendChild($('acct'));m.hidden=false;window.onSignedIn=()=>{closeSign();startRec();};acct();}
 function closeSign(){$('signModal').hidden=true;window.onSignedIn=null;const y=$('yours');y.insertBefore($('acct'),y.children[2]||null);acct();}
 $('smSkip').onclick=()=>{closeSign();startRec();};$('smClose').onclick=closeSign;
-$('startWalk').onclick=()=>{if(REC)return stopRec();if(!ES.Cloud.signedIn())return openSign();startRec();};
+$('startWalk').onclick=()=>{if(REC){document.body.classList.add('rec');$('act').hidden=false;return;}if(!ES.Cloud.signedIn())return openSign();startRec();};
 async function getJSON(u){const r=await fetch(u);const rd=r.body.getReader();let n=0,ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('lp').textContent=Math.round(n/1024)+' KB';}return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));}
 function loadDEM(){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const c=canvas(1024),g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,1024,1024).data;
   DEM=new Float32Array(1024*1024);for(let i=0;i<DEM.length;i++)DEM[i]=((d[4*i]<<16)|(d[4*i+1]<<8)|d[4*i+2])/100-20;ok();};im.onerror=no;im.src='dem.png';});}
