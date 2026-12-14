@@ -471,12 +471,13 @@ function acct(msg=''){const a=$('acct'),C=ES.Cloud,modal=!$('signModal').hidden;
   $('aSk').onclick=fin;}
  else{a.innerHTML=`<b>Your account</b><span class="note">${esc(C.email())}</span>
   <label class="note" for="aN">Name on the leaderboard</label><div class="row"><input id="aN" maxlength="40" placeholder="Walker"><button class="chip" id="aSv">Save</button></div>
-  <div class="row"><button class="chip go" id="aY">Sync now</button><button class="chip" id="aO">Sign out</button></div>${lnk('aCP','Change password')}${lnk('aDel','Delete my account')}<span id="aM" style="font-weight:600"></span>`;
+  <div class="row"><button class="chip go" id="aY">Sync now</button><button class="chip" id="aO">Sign out</button></div><b style="margin-top:8px">Garmin watch</b><div id="aW"><button class="chip" id="aWb">Link a Garmin watch</button></div>${lnk('aCP','Change password')}${lnk('aDel','Delete my account')}<span id="aM" style="font-weight:600"></span>`;
   C.profile().then(p=>{$('aN').value=p.name}).catch(()=>{});
   $('aSv').onclick=async()=>{try{await C.setName($('aN').value);$('aM').textContent='Name saved.';loadRows();}catch(x){$('aM').textContent=x.message;}};
   $('aY').onclick=async()=>{$('aM').textContent='Syncing…';$('aM').textContent=await cloudSync();};
   $('aO').onclick=()=>{C.signOut();AM='password';acct('Signed out. Your walks stay in this browser.');};
   $('aCP').onclick=()=>{ASKPW=true;acct();};
+  $('aWb').onclick=async()=>{try{const c=await C.watchCode();$('aW').innerHTML=`<span>Your code: <b style="font-size:20px;letter-spacing:2px">${esc(c)}</b></span><span class="note">In the Garmin Connect app, open your watch, then Activities &amp; Apps, Every Street SF, Settings, and enter this code. The watch then shows your latest map.</span>`;}catch(x){$('aM').textContent=x.message;}};
   $('aDel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Click again to permanently delete your account and walks';return;}$('aM').textContent='Deleting…';try{await C.deleteAccount();applyProgress();loadRows();acct('Your account and walks were deleted.');}catch(x){$('aM').textContent=x.message;}};}
  if(msg&&$('aM'))$('aM').textContent=msg;}
 // ---------- record a walk right here (phone browser: keep the screen on) ----------
