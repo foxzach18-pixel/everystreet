@@ -1,9 +1,9 @@
 {
   "$schema": "./node_modules/@mentra/miniapp-cli/schema/miniapp.schema.json",
   "packageName": "com.everystreet.glasses",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "Every Street",
-  "description": "Walk every street in San Francisco. Turn-by-turn through your glasses, new-street alerts and walk photos.",
+  "description": "Explore your neighborhood one street at a time. Turn-by-turn through your glasses, new-street alerts and walk photos.",
   "icon": "icon.png",
   "type": "standard",
   "minHostVersion": "1.42.0",
@@ -49,10 +49,15 @@
   ],
   "minApiLevel": 2,
   "bundle": {
-    "url": "com.everystreet.glasses-1.0.1-ebce4754.zip",
-    "sha256": "ebce47548deb2feff041a3d8c0188579d2ba1c00d076306327d48098bac63989"
+    "url": "com.everystreet.glasses-1.0.2-a69b402b.zip",
+    "sha256": "a69b402bdad67ee1e74b121da6a7fc06b1cf7e82023e0301ced23e9f6aab9412"
   },
   "versions": [
+    {
+      "version": "1.0.2",
+      "url": "com.everystreet.glasses-1.0.2-a69b402b.zip",
+      "sha256": "a69b402bdad67ee1e74b121da6a7fc06b1cf7e82023e0301ced23e9f6aab9412"
+    },
     {
       "version": "1.0.1",
       "url": "com.everystreet.glasses-1.0.1-ebce4754.zip",

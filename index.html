@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <script>try{const t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Every Street</title>
-<meta name="claude:search" content="Every Street: walk every city street in San Francisco. A 3D fog map that clears as you walk, built from your own Strava, Garmin or GPX walks, with neighborhood crowns, badges, stairways, restrooms and street history.">
+<title>Every Street · Explore your neighborhood</title>
+<meta name="description" content="Every Street: explore your neighborhood one street at a time. A fog map that clears as you walk, with neighborhood crowns, leaderboards, badges, street stories and historic photos. Starting in San Francisco.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -114,7 +114,7 @@ header #tag{margin:4px 0 0;color:var(--mute)}
 </head>
 <body>
 <header>
- <div><h1 id="h1">Walk every street in San Francisco</h1><p id="tag">Every Street: the fog clears where you've walked.</p>
+ <div><h1 id="h1">Explore your neighborhood</h1><p id="tag">Every Street: clear the fog street by street and take your neighborhood's crown.</p>
   <div class="stores" aria-label="Get the app">
    <a class="store" href="https://play.google.com/store/apps/details?id=com.everystreet.sf" target="_blank" rel="noopener" data-soon="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l10 9-10 9z" fill="currentColor"/><path d="M14 12l3-3 3.5 2a1 1 0 010 2L17 15z" fill="currentColor" opacity=".6"/></svg><span><small>Android</small>Google Play</span></a>
    <a class="store" href="https://apps.garmin.com/en-US/apps/a7f9e4b1-732c-42ac-bcf5-0500bb245482" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 2h6M9 22h6" stroke="currentColor" stroke-width="2.2"/><path d="M12 8v4l2.5 1.5" stroke="currentColor" stroke-width="2" fill="none"/></svg><span><small>Watch</small>Garmin Connect IQ</span></a>
@@ -180,7 +180,8 @@ header #tag{margin:4px 0 0;color:var(--mute)}
     <li>Use <b>Start walk</b> in the Every Street phone app. It clears your fog when you finish.</li>
     <li>Want it on Strava too? Until Strava approves Every Street, start a Walk in the Strava app at the same time, or upload the app's GPX at <a href="https://www.strava.com/upload/select" target="_blank" rel="noopener">strava.com/upload/select</a>.</li></ol></div>
   </div>
-  <button class="chip" id="wreset" style="margin-top:14px" hidden>Remove all walks from this browser</button>
+  <label class="note" style="display:flex;gap:8px;align-items:center;margin-top:14px">Your neighborhood <select id="homeSel" style="font:inherit;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></select></label>
+ <button class="chip" id="wreset" style="margin-top:14px" hidden>Remove all walks from this browser</button>
  </section>
  <section>
   <h2>Neighborhood crowns</h2>
@@ -556,6 +557,14 @@ function stats(){let t=0,w=0;for(const s of S.segs){t+=s[3];if(s[0])w+=s[3];}
  const skip=new Set(['Golden Gate Park','Presidio','Lincoln Park','McLaren Park']);
  const figs=Object.fromEntries(FG.figures.map(f=>[f.zone,f]));
  const list=Object.entries(zones).filter(([z])=>!skip.has(z)).map(([z,o])=>({z,...o,f:figs[z]})).sort((a,b)=>(!!b.f-!!a.f)||(b.r/b.t-a.r/a.t)||(b.w/b.t-a.w/a.t));
+ // headline: your neighborhood (where you've walked the most), its crown, and the city as a whole
+ {const fp=v=>v<1?v.toFixed(2):v<10?v.toFixed(1):Math.round(v);const home=bike?null:Object.entries(zones).filter(([z])=>!skip.has(z)).sort((a,b)=>b[1].w-a[1].w)[0];
+  let pick=null;try{pick=localStorage.getItem('home');}catch(e){}
+  const chosen=!bike&&pick&&zones[pick]?[pick,zones[pick]]:home;
+  const sel=$('homeSel');if(sel&&!sel.options.length){sel.innerHTML='<option value="">Where I walk most</option>'+Object.keys(zones).filter(z=>!skip.has(z)).sort().map(z=>`<option>${esc(z)}</option>`).join('');sel.value=pick||'';sel.onchange=()=>{try{localStorage.setItem('home',sel.value)}catch(e){}stats();};}
+  if(chosen&&(chosen[1].w>0||pick)){const [z,o]=chosen,hd=HOLD(z,100*o.r/o.t);
+   $('h1').textContent=`You've explored ${fp(100*o.w/o.t)}% of ${z}`;
+   $('tag').textContent=(hd==='You'?`You hold the ${z} crown`:hd?`${hd} leads ${z} this month`:`Nobody holds the ${z} crown yet`)+` \u00b7 ${fp(pct)}% of San Francisco`;}}
  let held=0;
  $('crowns').innerHTML=list.map(o=>{const all=bike?0:100*o.w/o.t,m=bike?0:100*o.r/o.t;const hd=HOLD(o.z,m),h=hd&&o.f;if(h&&hd==='You')held++;
   return `<button class="crown" data-z="${esc(o.z)}"><b>${o.f?'The '+esc(o.f.name.replace(/^Curtis "CB" /,'CB ')):'Title open'}</b><span>${esc(o.z)}</span>
@@ -579,7 +588,7 @@ try{const f=$('freq');const v=localStorage.getItem('freq');if(v!==null)f.value=v
 function applyProgress(paint=true){S=ES.Progress.streetsFor(BASE);BL=ES.Progress.clearedBlocks(ALLB,S.segs);
   const n=ES.Progress.allWalks().length,t=ES.Progress.totals(S.segs);
   $('wcount').textContent=n?`${n} walk${n==1?'':'s'} saved in this browser.`:'No walks yet, so the whole city starts in fog. Add your past walks below.';
-  $('wreset').hidden=!n;$('h1').textContent=n?`You've cleared ${t.pct<10?t.pct.toFixed(1):Math.round(t.pct)}% of San Francisco's fog`:'Walk every street in San Francisco';
+  $('wreset').hidden=!n;if(!n){$('h1').textContent='Explore your neighborhood';$('tag').textContent='Every Street: clear the fog street by street and take your neighborhood\u2019s crown.';}
   if(paint){stats();paintColor();paintMask();}}
 async function addFiles(files){const m=$('wmsg');let found=0,added=0;
   try{for(const f of files){m.textContent='Reading '+f.name+'…';
