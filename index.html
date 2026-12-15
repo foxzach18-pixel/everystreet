@@ -357,7 +357,7 @@ function overlay(){oc.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);oc
   if(layers.photos&&P&&z>4)for(const p of P)at((p[1]+122.52)*1e5,(p[0]-37.70)*1e5,(a,b)=>pin(a,b,z>7?5:3.5,'#5aa9cf'));
   if(layers.stairs&&ST&&z>1.4)for(const s of ST)at((s.lon+122.52)*1e5,(s.lat-37.70)*1e5,(a,b)=>pin(a,b,z>3?5.5:4,'#e4572e','tri'));
   if(layers.wc&&WC&&z>1.4)for(const w of WC)at((w.lon+122.52)*1e5,(w.lat-37.70)*1e5,(a,b)=>pin(a,b,z>3?5.5:4,'#2fb36f','sq'));
-  if(layers.story&&SS&&z>1.1)for(const st of SS)for(const q of st.pts)at((q[0]+122.52)*1e5,(q[1]-37.70)*1e5,(a,b)=>pin(a,b,st.kind==='hood'?7:(z>2?5.5:4),'#7b5cd6'));
+  if(layers.story&&SS&&z>1.1)for(const st of SS)if(st.kind!=='name')for(const q of st.pts)at((q[0]+122.52)*1e5,(q[1]-37.70)*1e5,(a,b)=>pin(a,b,st.kind==='hood'?7:(z>2?5.5:4),'#7b5cd6'));
   if(L&&z>1.2){oc.font=`600 ${z>3?14:12}px Archivo,sans-serif`;oc.textAlign='center';oc.lineWidth=3.5;oc.lineJoin='round';
     for(const [n,lx,ly] of L.labels)at(lx,ly,(a,b)=>{oc.strokeStyle='rgba(255,255,255,.9)';oc.fillStyle='#1d2228';oc.strokeText(n,a,b-10);oc.fillText(n,a,b-10);});}
   streetNames(z);
@@ -418,7 +418,7 @@ function drawMask(p){paintMask(p);paintGlow(p);}
 function pick(x,y){let best=null,bd=14*14;
  if(layers.stairs&&ST)for(const s of ST){const [a,b]=px((s.lon+122.52)*1e5,(s.lat-37.70)*1e5);const d=(a-x)**2+(b-y)**2;if(d<bd){bd=d;best={k:'s',v:s};}}
  if(layers.wc&&WC)for(const w of WC){const [a,b]=px((w.lon+122.52)*1e5,(w.lat-37.70)*1e5);const d=(a-x)**2+(b-y)**2;if(d<bd){bd=d;best={k:'w',v:w};}}
- if(layers.story&&SS)for(const st of SS)for(const q of st.pts){const [a,b]=px((q[0]+122.52)*1e5,(q[1]-37.70)*1e5);const d=(a-x)**2+(b-y)**2;if(d<bd){bd=d;best={k:'t',v:st};}}
+ if(layers.story&&SS)for(const st of SS)if(st.kind!=='name')for(const q of st.pts){const [a,b]=px((q[0]+122.52)*1e5,(q[1]-37.70)*1e5);const d=(a-x)**2+(b-y)**2;if(d<bd){bd=d;best={k:'t',v:st};}}
  if(layers.photos&&P)for(const p of P){const [a,b]=px((p[1]+122.52)*1e5,(p[0]-37.70)*1e5);const d=(a-x)**2+(b-y)**2;if(d<bd){bd=d;best={k:'p',v:p};}}
  if(!best)return;let h='';
  if(best.k==='s'){const s=best.v;h=`<h3>${esc(s.name)}</h3><p class="note">${esc(s.hood)} · ${s.flights} flight${s.flights>1?'s':''}${s.steps?` · ${s.steps} steps`:''}</p><p>Stairway quest: climb it on foot to tick it off.</p>`;}
