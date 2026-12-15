@@ -1,0 +1,62 @@
+{
+  "$schema": "./node_modules/@mentra/miniapp-cli/schema/miniapp.schema.json",
+  "packageName": "com.everystreet.glasses",
+  "version": "1.0.0",
+  "name": "Every Street",
+  "description": "Walk every street in San Francisco. Turn-by-turn through your glasses, new-street alerts, walk photos, and ask about what you see.",
+  "icon": "icon.png",
+  "type": "standard",
+  "minHostVersion": "1.42.0",
+  "entry": {
+    "background": "background/index.js",
+    "ui": "ui/index.html"
+  },
+  "permissions": [
+    {
+      "type": "LOCATION",
+      "description": "Find the street you're on and guide you to new ones"
+    },
+    {
+      "type": "BACKGROUND_LOCATION",
+      "description": "Keep guiding you with the phone in your pocket"
+    },
+    {
+      "type": "MICROPHONE",
+      "description": "Hear 'take a photo' and 'Hey Lens' questions"
+    },
+    {
+      "type": "CAMERA",
+      "description": "Take walk photos and see what you ask about"
+    }
+  ],
+  "hardwareRequirements": [
+    {
+      "type": "SPEAKER",
+      "level": "REQUIRED"
+    },
+    {
+      "type": "MICROPHONE",
+      "level": "REQUIRED"
+    },
+    {
+      "type": "BUTTON",
+      "level": "OPTIONAL"
+    },
+    {
+      "type": "CAMERA",
+      "level": "OPTIONAL"
+    }
+  ],
+  "minApiLevel": 2,
+  "bundle": {
+    "url": "com.everystreet.glasses-1.0.0-d81697fd.zip",
+    "sha256": "d81697fd66847ea94417a77903da0bb6311cf12d2690a3ff99218b765b7583bd"
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "url": "com.everystreet.glasses-1.0.0-d81697fd.zip",
+      "sha256": "d81697fd66847ea94417a77903da0bb6311cf12d2690a3ff99218b765b7583bd"
+    }
+  ]
+}
