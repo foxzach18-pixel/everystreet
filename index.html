@@ -83,7 +83,10 @@ body.planning #gl{cursor:crosshair}body.planning .pop,body.planning .tools,body.
 body.rec{overflow:hidden}body.rec .stage{position:fixed;inset:0;height:100dvh;z-index:40;border:0}
 body.rec .stage>*:not(canvas):not(#act){display:none!important}
 .act{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}.act[hidden]{display:none}
-.act .amid{flex:1;display:flex;align-items:flex-end;justify-content:flex-end;padding:12px}
+.act .amid{flex:1;display:flex;align-items:flex-end;justify-content:space-between;padding:12px}
+.pockb{pointer-events:auto;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Archivo,sans-serif;box-shadow:0 3px 12px #0003}
+#pocket{position:fixed;inset:0;z-index:9999;background:#000;color:#3a3a3a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:600 16px Archivo,sans-serif;touch-action:none;user-select:none}
+#pocket[hidden]{display:none}#pocket b{font:700 44px "Archivo Narrow",Archivo,sans-serif;color:#4a4a4a}
 .locb{pointer-events:auto;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;box-shadow:0 3px 12px #0003;cursor:pointer}
 .locb.on{background:#2f8fe0;color:#fff;border-color:#2f8fe0}
 .stage>#locBtn{position:absolute;right:14px;bottom:110px;z-index:4}body.planning #locBtn{display:none}
@@ -130,10 +133,11 @@ header #tag{margin:4px 0 0;color:var(--mute)}
  <div class="act" id="act" hidden>
   <div class="atop"><div class="kinds" role="group" aria-label="Activity"><button data-k="Walk" aria-pressed="true">Walk</button><button data-k="Run" aria-pressed="false">Run</button><button data-k="Hike" aria-pressed="false">Hike</button></div>
    <div class="atime" id="aTime">0:00</div><div class="agps" id="aGps"></div></div>
-  <div class="amid"><button class="locb" id="aLoc" aria-label="Center on my location"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21 3 3 10.5l7.2 2.3L12.5 20z"/></svg></button></div>
+  <div class="amid"><button class="pockb" id="aPocket">Pocket mode</button><button class="locb" id="aLoc" aria-label="Center on my location"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21 3 3 10.5l7.2 2.3L12.5 20z"/></svg></button></div>
   <div class="abot"><div class="astats"><div><b id="aDist">0.00</b><span>miles</span></div><div><b id="aNew">0.00</b><span>new miles</span></div><div><b id="aPace">–</b><span>per mile</span></div></div>
    <div class="abtns"><button id="aPause">Pause</button><button id="aEnd" class="end">End</button></div></div>
  </div>
+ <div id="pocket" hidden role="button" aria-label="Tap to wake the screen"><span>Recording</span><b id="pkMi">0.00 mi</b><span id="pkNew"></span><span style="margin-top:28px">Tap to wake</span></div>
  <button class="locb" id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21 3 3 10.5l7.2 2.3L12.5 20z"/></svg></button>
  <div class="plan" id="plan" hidden><div class="pbox" id="pbox" hidden></div>
   <div class="pbar"><b id="plT">Drag across the map to pick the area you want to walk</b>
@@ -278,6 +282,7 @@ window.EveryStreet={
   setRoute(p,at){ROUTE=p?{p,at:at||0}:null;paintColor();paintGlow(anim?anim.p:undefined);},
   setMe(x,y,heading){ME=[x,y,heading||0];DIRTY=true;},
   lowPower(on){LOWP=!!on;DIRTY=true;},
+  pause(on){PAUSED=!!on;DIRTY=true;},
   pan(x,y){PANTO=new THREE.Vector3(wx(x),hy(x,y),wz(y));},
   live(segs,c,bl){LIVE={segs:segs||[],c:c||[]};if(bl)BL=bl;paintMask();},
   focus(x,y,dist,tilt,az){const t=new THREE.Vector3(wx(x),hy(x,y),wz(y));controls.target.copy(t);const d=dist||300,tl=tilt??0.9,a=az??0;
@@ -392,10 +397,10 @@ new ResizeObserver(size).observe(gl);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let PANTO=null,DRAG=false,FOLLOW=false;
 function panStep(){if(!PANTO||DRAG)return;const d=PANTO.clone().sub(controls.target);if(d.length()<0.05){PANTO=null;return;}d.multiplyScalar(.18);controls.target.add(d);camera.position.add(d);}
-let DIRTY=true,lastR=0,LOWP=false;
+let DIRTY=true,lastR=0,LOWP=false,PAUSED=false;
 // Draw only when something changed. Idle: ~30 fps for the drifting fog; on a walk (low power) the fog
 // holds still and the map redraws when you move, pan or the dot updates, and at most once a second otherwise.
-function frame(t){requestAnimationFrame(frame);t=t||performance.now();panStep();
+function frame(t){requestAnimationFrame(frame);if(PAUSED)return;t=t||performance.now();panStep();
   const moved=controls.update(),busy=DIRTY||moved||anim||PANTO||DRAG;
   if(!busy&&t-lastR<(LOWP?1000:33))return;lastR=t;DIRTY=false;
   if(!LOWP)uni.uTime.value=still?0:clock.getElapsedTime();
@@ -629,7 +634,7 @@ let REC=null,KIND='Walk';
 const fmtMi=m=>(m/1609.34).toFixed(2)+' mi';
 const hms=ms=>{const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0');};
 function moving(){return REC?REC.acc+(REC.paused?0:Date.now()-REC.since):0;}
-function recUI(){if(!REC)return;const t=moving(),mi=REC.m/1609.34;
+function recUI(){if(!REC)return;if(POCKET){if(Date.now()-(REC.pkAt||0)>10000){REC.pkAt=Date.now();$('pkMi').textContent=(REC.m/1609.34).toFixed(2)+' mi';$('pkNew').textContent=(Math.min(REC.newM||0,REC.m)/1609.34).toFixed(2)+' new';}return;}const t=moving(),mi=REC.m/1609.34;
  $('aTime').textContent=hms(t);$('aDist').textContent=mi.toFixed(2);
  $('aPace').textContent=mi>0.05?hms(t/mi):'–';$('aNew').textContent=(Math.min(REC.newM,REC.m)/1609.34).toFixed(2);}
 // "activity mode": the map fills the screen and follows you; big numbers, pause and end
@@ -667,16 +672,21 @@ function locate(){if(!navigator.geolocation)return alertBox('This browser can\'t
 $('locBtn').onclick=locate;$('aLoc').onclick=()=>{if(LAST)EveryStreet.pan(LAST[0],LAST[1]);setFollow(true);};
 // show where you are right away if location is already allowed
 try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted'&&LOCW===null)LOCW=navigator.geolocation.watchPosition(onFix,()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:30000});}).catch(()=>{});}catch(e){}
+// ---------- pocket mode: black screen, walk keeps recording, map stops drawing ----------
+let POCKET=false;
+function pocket(on){POCKET=on;$('pocket').hidden=!on;EveryStreet.pause(on);if(on&&REC){REC.pkAt=0;recUI();}if(!on&&REC){REC.lastLive=0;REC.nSegs=-1;liveFog();recUI();if(FOLLOW&&LAST)EveryStreet.pan(LAST[0],LAST[1]);}}
+document.body.appendChild($('pocket'));$('aPocket').onclick=()=>pocket(true);$('pocket').onclick=()=>pocket(false);
 function liveFog(){if(!REC||REC.c.length<4||Date.now()-(REC.lastLive||0)<2500)return;REC.lastLive=Date.now();
  const lt=REC.lt||(REC.lt=ES.Progress.liveTracker(S.segs));lt.add(REC.c.slice(REC.fed||0));REC.fed=REC.c.length;
  const segs=lt.segs();REC.newM=Math.min(REC.m,lt.metres());recUI();
+ if(POCKET)return; // nothing to see; catch up when the screen wakes
  // repaint the fog only when a street clears or the trail has grown ~25 m
  if(segs.length!==REC.nSegs){REC.nSegs=segs.length;BL=ES.Progress.clearedBlocksWith(ALLB,S.segs,new Set(segs));}
  else if(REC.m-(REC.paintedM||0)<25)return;
  REC.paintedM=REC.m;EveryStreet.live(segs,REC.c);}
 function pauseRec(){if(!REC)return;if(REC.paused){REC.paused=false;REC.since=Date.now();$('aPause').textContent='Pause';$('act').classList.remove('paused');}
  else{REC.acc+=Date.now()-REC.since;REC.paused=true;$('aPause').textContent='Resume';$('act').classList.add('paused');}}
-function stopRec(){const r=REC;REC=null;if(!r)return;EveryStreet.lowPower(false);EveryStreet.live([],[]);navigator.geolocation.clearWatch(r.id);clearInterval(r.tick);clearInterval(r.newTick);try{r.lock&&r.lock.release();}catch(e){}
+function stopRec(){if(POCKET)pocket(false);const r=REC;REC=null;if(!r)return;EveryStreet.lowPower(false);EveryStreet.live([],[]);navigator.geolocation.clearWatch(r.id);clearInterval(r.tick);clearInterval(r.newTick);try{r.lock&&r.lock.release();}catch(e){}
  document.body.classList.remove('rec');$('act').hidden=true;$('act').classList.remove('paused');$('startWalk').textContent='Start walk';$('startWalk').classList.remove('on');
  if(r.c.length<4){alertBox('Walk ended. Not enough GPS points to save.');return;}
  const before=ES.Progress.totals(S.segs).metres,d=new Date(r.t0),date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
