@@ -255,7 +255,7 @@ function paintColor(){const g=colC.getContext('2d'),k=[TS/DX,TS/DY],d=isDark();
   g.lineCap=g.lineJoin='round';
   g.strokeStyle=d?'#8a99a4':'#7a6a52';g.lineWidth=TS/2200;g.beginPath();for(const s of S.segs)path(g,s[5],k);g.stroke();
   if(!bike){g.strokeStyle=d?'#efe2c4':'#8a6a45';g.lineWidth=TS/2600;g.beginPath();for(const s of S.segs)if(s[0])path(g,s[5],k);g.stroke();}
-  paintRoute(g,k,TS/900);colT.needsUpdate=true;}
+  paintRoute(g,k,TS/900);colT.needsUpdate=true;DIRTY=true;}
 let LIVE={segs:[],c:[]};
 function paintMask(upto){const n=1024,g=maskC.getContext('2d'),k=[n/DX,n/DY];g.fillStyle='#000';g.fillRect(0,0,n,n);
   g.filter='blur(3px)';g.strokeStyle='#fff';g.lineCap=g.lineJoin='round';g.lineWidth=5;g.beginPath();
@@ -263,20 +263,21 @@ function paintMask(upto){const n=1024,g=maskC.getContext('2d'),k=[n/DX,n/DY];g.f
   if(!bike&&LIVE.c.length>3){g.beginPath();for(const i of LIVE.segs)S.segs[i]&&path(g,S.segs[i][5],k);g.stroke();g.beginPath();g.moveTo(LIVE.c[0]*k[0],(DY-LIVE.c[1])*k[1]);for(let i=2;i<LIVE.c.length;i+=2)g.lineTo(LIVE.c[i]*k[0],(DY-LIVE.c[i+1])*k[1]);g.stroke();}
   if(!bike&&BL){g.fillStyle='#fff';g.beginPath();for(const r of BL){g.moveTo(r[0]*k[0],(DY-r[1])*k[1]);for(let i=2;i<r.length;i+=2)g.lineTo(r[i]*k[0],(DY-r[i+1])*k[1]);g.closePath();}g.fill();}
   if(!bike&&upto!==undefined)walks(g,upto,k);g.filter='none';
-  if(L&&L.parks){g.fillStyle='#fff';g.beginPath();L.parks.forEach(r=>ring(g,r[0],k));g.fill();}maskT.needsUpdate=true;}
+  if(L&&L.parks){g.fillStyle='#fff';g.beginPath();L.parks.forEach(r=>ring(g,r[0],k));g.fill();}maskT.needsUpdate=true;DIRTY=true;}
 function paintGlow(upto){const n=TS/2,g=emC.getContext('2d'),k=[n/DX,n/DY];g.clearRect(0,0,n,n);g.fillStyle='#000';g.fillRect(0,0,n,n);
   if(bike)return void(emT.needsUpdate=true);
   g.lineCap=g.lineJoin='round';g.strokeStyle='#ffb22e';g.lineWidth=n/1100;g.shadowColor='#ffcf6b';g.shadowBlur=n/300;
-  g.shadowBlur=0;if(ROUTE){g.globalAlpha=.55;paintRoute(g,k,n/1300);g.globalAlpha=1;}emT.needsUpdate=true;}
+  g.shadowBlur=0;if(ROUTE){g.globalAlpha=.55;paintRoute(g,k,n/1300);g.globalAlpha=1;}emT.needsUpdate=true;DIRTY=true;}
 let ROUTE=null,ME=null;
 function paintRoute(g,k,w){if(!ROUTE)return;const c=ROUTE.p,pr=ROUTE.at||0;g.lineCap=g.lineJoin='round';
   g.strokeStyle='#ffb22e';g.lineWidth=w*1.1;g.beginPath();g.moveTo(c[0]*k[0],(DY-c[1])*k[1]);for(let i=1;i<=pr;i++)g.lineTo(c[2*i]*k[0],(DY-c[2*i+1])*k[1]);g.stroke();
   g.strokeStyle='#2f8fe0';g.lineWidth=w*1.4;g.beginPath();g.moveTo(c[2*pr]*k[0],(DY-c[2*pr+1])*k[1]);for(let i=pr+1;i<c.length/2;i++)g.lineTo(c[2*i]*k[0],(DY-c[2*i+1])*k[1]);g.stroke();}
 window.EveryStreet={
   setRoute(p,at){ROUTE=p?{p,at:at||0}:null;paintColor();paintGlow(anim?anim.p:undefined);},
-  setMe(x,y,heading){ME=[x,y,heading||0];},
+  setMe(x,y,heading){ME=[x,y,heading||0];DIRTY=true;},
+  lowPower(on){LOWP=!!on;DIRTY=true;},
   pan(x,y){PANTO=new THREE.Vector3(wx(x),hy(x,y),wz(y));},
-  live(segs,c){LIVE={segs:segs||[],c:c||[]};paintMask();},
+  live(segs,c,bl){LIVE={segs:segs||[],c:c||[]};if(bl)BL=bl;paintMask();},
   focus(x,y,dist,tilt,az){const t=new THREE.Vector3(wx(x),hy(x,y),wz(y));controls.target.copy(t);const d=dist||300,tl=tilt??0.9,a=az??0;
     camera.position.set(t.x+d*Math.sin(tl)*Math.sin(a),t.y+d*Math.cos(tl),t.z+d*Math.sin(tl)*Math.cos(a));controls.update();},
   setTheme(t){document.documentElement.dataset.theme=t;location.reload();}};
@@ -387,11 +388,17 @@ function size(){const r=gl.getBoundingClientRect();W=r.width;H=r.height;renderer
   ov.width=W*devicePixelRatio;ov.height=H*devicePixelRatio;camera.aspect=W/H;camera.updateProjectionMatrix();}
 new ResizeObserver(size).observe(gl);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let PANTO=null;
-function panStep(){if(!PANTO)return;const d=PANTO.clone().sub(controls.target);if(d.length()<0.05){PANTO=null;return;}d.multiplyScalar(.18);controls.target.add(d);camera.position.add(d);}
-function frame(){panStep();uni.uTime.value=still?0:clock.getElapsedTime();
+let PANTO=null,DRAG=false,FOLLOW=false;
+function panStep(){if(!PANTO||DRAG)return;const d=PANTO.clone().sub(controls.target);if(d.length()<0.05){PANTO=null;return;}d.multiplyScalar(.18);controls.target.add(d);camera.position.add(d);}
+let DIRTY=true,lastR=0,LOWP=false;
+// Draw only when something changed. Idle: ~30 fps for the drifting fog; on a walk (low power) the fog
+// holds still and the map redraws when you move, pan or the dot updates, and at most once a second otherwise.
+function frame(t){requestAnimationFrame(frame);t=t||performance.now();panStep();
+  const moved=controls.update(),busy=DIRTY||moved||anim||PANTO||DRAG;
+  if(!busy&&t-lastR<(LOWP?1000:33))return;lastR=t;DIRTY=false;
+  if(!LOWP)uni.uTime.value=still?0:clock.getElapsedTime();
   if(anim){anim.p=Math.min(S.walks.length,(performance.now()-anim.t)/2600);paintMask(anim.p);paintGlow(anim.p);if(anim.p>=S.walks.length){anim=null;paintMask();paintGlow();}}
-  controls.update();renderer.render(scene,camera);overlay();planOverlay();requestAnimationFrame(frame);}
+  renderer.render(scene,camera);overlay();planOverlay();}
 
 // ---------- interaction ----------
 let down=null;
@@ -626,7 +633,7 @@ function recUI(){if(!REC)return;const t=moving(),mi=REC.m/1609.34;
 // "activity mode": the map fills the screen and follows you; big numbers, pause and end
 async function startRec(){
  if(!navigator.geolocation){alertBox('This browser can\'t share your location.');return;}
- REC={ll:[],t0:Date.now(),since:Date.now(),acc:0,paused:false,c:[],m:0,newM:0,lock:null,id:null,first:true,tick:null,lastFocus:0};
+ EveryStreet.lowPower(true);REC={ll:[],t0:Date.now(),since:Date.now(),acc:0,paused:false,c:[],m:0,newM:0,lock:null,id:null,first:true,tick:null,lastFocus:0};
  try{REC.lock=await navigator.wakeLock.request('screen');}catch(e){}
  document.body.classList.add('rec');$('act').hidden=false;$('aGps').textContent='Finding you…';$('aEnd').textContent='End';$('aPause').textContent='Pause';
  REC.id=navigator.geolocation.watchPosition(p=>{if(!REC)return;if(p.coords.accuracy>40){$('aGps').textContent='Weak GPS signal…';return;}
@@ -641,11 +648,13 @@ async function startRec(){
  REC.newTick=setInterval(liveFog,5000);
  $('startWalk').textContent='Back to walk';recUI();}
 // ---------- follow my location ----------
-let FOLLOW=false,LOCW=null,LAST=null,panFrom=null;
+let LOCW=null,LAST=null,panFrom=null;
 function camDist(){return camera.position.distanceTo(controls.target);}
 function setFollow(on){FOLLOW=on;$('locBtn').classList.toggle('on',on);$('aLoc').classList.toggle('on',on);}
-controls.addEventListener('start',()=>{panFrom=controls.target.clone();});
-controls.addEventListener('end',()=>{if(panFrom&&!PANTO&&panFrom.distanceTo(controls.target)>2)setFollow(false);panFrom=null;});
+// a finger or mouse on the map wins: dragging stops following until you tap the locate button
+controls.addEventListener('start',()=>{DRAG=true;panFrom=controls.target.clone();});
+controls.addEventListener('change',()=>{if(DRAG&&FOLLOW&&panFrom&&panFrom.distanceTo(controls.target)>1){setFollow(false);PANTO=null;}});
+controls.addEventListener('end',()=>{DRAG=false;panFrom=null;});
 function onFix(p){if(p.coords.accuracy>60)return;const x=(p.coords.longitude+122.52)*1e5,y=(p.coords.latitude-37.70)*1e5;LAST=[x,y];EveryStreet.setMe(x,y);
   if(FOLLOW&&!REC)EveryStreet.pan(x,y);}
 function locate(){if(!navigator.geolocation)return alertBox('This browser can\'t share your location.');
@@ -657,10 +666,15 @@ $('locBtn').onclick=locate;$('aLoc').onclick=()=>{if(LAST)EveryStreet.pan(LAST[0
 // show where you are right away if location is already allowed
 try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted'&&LOCW===null)LOCW=navigator.geolocation.watchPosition(onFix,()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:30000});}).catch(()=>{});}catch(e){}
 function liveFog(){if(!REC||REC.c.length<4||Date.now()-(REC.lastLive||0)<2500)return;REC.lastLive=Date.now();
- const segs=ES.Progress.newSegs(REC.c,S.segs);REC.newM=Math.min(REC.m,ES.Progress.liveNewMetres(REC.c,S.segs));EveryStreet.live(segs,REC.c);recUI();}
+ const lt=REC.lt||(REC.lt=ES.Progress.liveTracker(S.segs));lt.add(REC.c.slice(REC.fed||0));REC.fed=REC.c.length;
+ const segs=lt.segs();REC.newM=Math.min(REC.m,lt.metres());recUI();
+ // repaint the fog only when a street clears or the trail has grown ~25 m
+ if(segs.length!==REC.nSegs){REC.nSegs=segs.length;BL=ES.Progress.clearedBlocksWith(ALLB,S.segs,new Set(segs));}
+ else if(REC.m-(REC.paintedM||0)<25)return;
+ REC.paintedM=REC.m;EveryStreet.live(segs,REC.c);}
 function pauseRec(){if(!REC)return;if(REC.paused){REC.paused=false;REC.since=Date.now();$('aPause').textContent='Pause';$('act').classList.remove('paused');}
  else{REC.acc+=Date.now()-REC.since;REC.paused=true;$('aPause').textContent='Resume';$('act').classList.add('paused');}}
-function stopRec(){const r=REC;REC=null;if(!r)return;EveryStreet.live([],[]);navigator.geolocation.clearWatch(r.id);clearInterval(r.tick);clearInterval(r.newTick);try{r.lock&&r.lock.release();}catch(e){}
+function stopRec(){const r=REC;REC=null;if(!r)return;EveryStreet.lowPower(false);EveryStreet.live([],[]);navigator.geolocation.clearWatch(r.id);clearInterval(r.tick);clearInterval(r.newTick);try{r.lock&&r.lock.release();}catch(e){}
  document.body.classList.remove('rec');$('act').hidden=true;$('act').classList.remove('paused');$('startWalk').textContent='Start walk';$('startWalk').classList.remove('on');
  if(r.c.length<4){alertBox('Walk ended. Not enough GPS points to save.');return;}
  const before=ES.Progress.totals(S.segs).metres,d=new Date(r.t0),date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
