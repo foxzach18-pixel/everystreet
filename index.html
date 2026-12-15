@@ -249,9 +249,11 @@ function paintColor(){const g=colC.getContext('2d'),k=[TS/DX,TS/DY],d=isDark();
   g.strokeStyle=d?'#8a99a4':'#7a6a52';g.lineWidth=TS/2200;g.beginPath();for(const s of S.segs)path(g,s[5],k);g.stroke();
   if(!bike){g.strokeStyle=d?'#efe2c4':'#8a6a45';g.lineWidth=TS/2600;g.beginPath();for(const s of S.segs)if(s[0])path(g,s[5],k);g.stroke();}
   paintRoute(g,k,TS/900);colT.needsUpdate=true;}
+let LIVE={segs:[],c:[]};
 function paintMask(upto){const n=1024,g=maskC.getContext('2d'),k=[n/DX,n/DY];g.fillStyle='#000';g.fillRect(0,0,n,n);
   g.filter='blur(3px)';g.strokeStyle='#fff';g.lineCap=g.lineJoin='round';g.lineWidth=5;g.beginPath();
   if(!bike)for(const s of S.segs)if(s[0]&&(s[2]<0||upto===undefined))path(g,s[5],k);g.stroke();
+  if(!bike&&LIVE.c.length>3){g.beginPath();for(const i of LIVE.segs)S.segs[i]&&path(g,S.segs[i][5],k);g.stroke();g.beginPath();g.moveTo(LIVE.c[0]*k[0],(DY-LIVE.c[1])*k[1]);for(let i=2;i<LIVE.c.length;i+=2)g.lineTo(LIVE.c[i]*k[0],(DY-LIVE.c[i+1])*k[1]);g.stroke();}
   if(!bike&&BL){g.fillStyle='#fff';g.beginPath();for(const r of BL){g.moveTo(r[0]*k[0],(DY-r[1])*k[1]);for(let i=2;i<r.length;i+=2)g.lineTo(r[i]*k[0],(DY-r[i+1])*k[1]);g.closePath();}g.fill();}
   if(!bike&&upto!==undefined)walks(g,upto,k);g.filter='none';
   if(L&&L.parks){g.fillStyle='#fff';g.beginPath();L.parks.forEach(r=>ring(g,r[0],k));g.fill();}maskT.needsUpdate=true;}
@@ -266,6 +268,7 @@ function paintRoute(g,k,w){if(!ROUTE)return;const c=ROUTE.p,pr=ROUTE.at||0;g.lin
 window.EveryStreet={
   setRoute(p,at){ROUTE=p?{p,at:at||0}:null;paintColor();paintGlow(anim?anim.p:undefined);},
   setMe(x,y,heading){ME=[x,y,heading||0];},
+  live(segs,c){LIVE={segs:segs||[],c:c||[]};paintMask();},
   focus(x,y,dist,tilt,az){const t=new THREE.Vector3(wx(x),hy(x,y),wz(y));controls.target.copy(t);const d=dist||300,tl=tilt??0.9,a=az??0;
     camera.position.set(t.x+d*Math.sin(tl)*Math.sin(a),t.y+d*Math.cos(tl),t.z+d*Math.sin(tl)*Math.cos(a));controls.update();},
   setTheme(t){document.documentElement.dataset.theme=t;location.reload();}};
@@ -589,14 +592,16 @@ async function startRec(){
    if(REC.first||Date.now()-REC.lastFocus>4000){REC.first=false;REC.lastFocus=Date.now();EveryStreet.focus(x,y,380,0.7,0);}
    if(REC.paused)return;
    if(c.length){const d=Math.hypot((x-c[c.length-2])*KX,y-c[c.length-1]);if(d<4)return;if(d<400)REC.m+=d;}
-   c.push(Math.round(x),Math.round(y));recUI();},
+   c.push(Math.round(x),Math.round(y));recUI();liveFog();},
   e=>{$('aGps').textContent=e.code===1?'Location blocked: allow location for everystreet.city in your browser settings':'Finding you…';},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
  REC.tick=setInterval(()=>{recUI();},1000);
- REC.newTick=setInterval(()=>{if(REC&&REC.c.length>=4)REC.newM=ES.Progress.newMetres(REC.c,S.segs);},10000);
+ REC.newTick=setInterval(liveFog,5000);
  $('startWalk').textContent='Back to walk';recUI();}
+function liveFog(){if(!REC||REC.c.length<4||Date.now()-(REC.lastLive||0)<2500)return;REC.lastLive=Date.now();
+ const segs=ES.Progress.newSegs(REC.c,S.segs);let m=0;for(const i of segs)m+=S.segs[i][3];REC.newM=m;EveryStreet.live(segs,REC.c);recUI();}
 function pauseRec(){if(!REC)return;if(REC.paused){REC.paused=false;REC.since=Date.now();$('aPause').textContent='Pause';$('act').classList.remove('paused');}
  else{REC.acc+=Date.now()-REC.since;REC.paused=true;$('aPause').textContent='Resume';$('act').classList.add('paused');}}
-function stopRec(){const r=REC;REC=null;if(!r)return;navigator.geolocation.clearWatch(r.id);clearInterval(r.tick);clearInterval(r.newTick);try{r.lock&&r.lock.release();}catch(e){}
+function stopRec(){const r=REC;REC=null;if(!r)return;EveryStreet.live([],[]);navigator.geolocation.clearWatch(r.id);clearInterval(r.tick);clearInterval(r.newTick);try{r.lock&&r.lock.release();}catch(e){}
  document.body.classList.remove('rec');$('act').hidden=true;$('act').classList.remove('paused');$('startWalk').textContent='Start walk';$('startWalk').classList.remove('on');
  if(r.c.length<4){alertBox('Walk ended. Not enough GPS points to save.');return;}
  const before=ES.Progress.totals(S.segs).metres,d=new Date(r.t0),date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
