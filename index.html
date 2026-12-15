@@ -82,6 +82,10 @@ body.planning #gl{cursor:crosshair}body.planning .pop,body.planning .tools,body.
 body.rec{overflow:hidden}body.rec .stage{position:fixed;inset:0;height:100dvh;z-index:40;border:0}
 body.rec .stage>*:not(canvas):not(#act){display:none!important}
 .act{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}.act[hidden]{display:none}
+.act .amid{flex:1;display:flex;align-items:flex-end;justify-content:flex-end;padding:12px}
+.locb{pointer-events:auto;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;box-shadow:0 3px 12px #0003;cursor:pointer}
+.locb.on{background:#2f8fe0;color:#fff;border-color:#2f8fe0}
+.stage>#locBtn{position:absolute;right:14px;bottom:110px;z-index:4}body.planning #locBtn{display:none}
 .act .atop,.act .abot{pointer-events:auto;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:14px max(16px,env(safe-area-inset-left)) 16px}
 .act .atop{text-align:center;padding-top:max(14px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
 .act .kinds{display:inline-flex;gap:4px;background:var(--panel);border-radius:999px;padding:4px}
@@ -125,9 +129,11 @@ header #tag{margin:4px 0 0;color:var(--mute)}
  <div class="act" id="act" hidden>
   <div class="atop"><div class="kinds" role="group" aria-label="Activity"><button data-k="Walk" aria-pressed="true">Walk</button><button data-k="Run" aria-pressed="false">Run</button><button data-k="Hike" aria-pressed="false">Hike</button></div>
    <div class="atime" id="aTime">0:00</div><div class="agps" id="aGps"></div></div>
+  <div class="amid"><button class="locb" id="aLoc" aria-label="Center on my location"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21 3 3 10.5l7.2 2.3L12.5 20z"/></svg></button></div>
   <div class="abot"><div class="astats"><div><b id="aDist">0.00</b><span>miles</span></div><div><b id="aNew">0.00</b><span>new miles</span></div><div><b id="aPace">–</b><span>per mile</span></div></div>
    <div class="abtns"><button id="aPause">Pause</button><button id="aEnd" class="end">End</button></div></div>
  </div>
+ <button class="locb" id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21 3 3 10.5l7.2 2.3L12.5 20z"/></svg></button>
  <div class="plan" id="plan" hidden><div class="pbox" id="pbox" hidden></div>
   <div class="pbar"><b id="plT">Drag across the map to pick the area you want to walk</b>
    <label for="plD">Distance <input type="range" id="plD" min="1" max="100" step="0.5" value="3"> <span id="plDv">3 mi</span></label>
@@ -152,6 +158,7 @@ header #tag{margin:4px 0 0;color:var(--mute)}
   <p id="wcount" class="note"></p>
   <div class="acct" id="acct"></div>
   <div class="acct" id="savedR"></div>
+  <div class="acct" id="stravaBox"></div>
   <div class="drop" id="drop"><b>Drop a Strava archive, GPX, TCX or FIT file here</b><span class="note">Only walks, runs and hikes inside San Francisco count. Your files are read here in your browser and never uploaded.</span>
    <label class="chip go" style="display:inline-block;margin-top:10px">Choose files<input type="file" id="pickf" multiple accept=".zip,.gpx,.tcx,.fit,.gz" hidden></label>
    <p id="wmsg" aria-live="polite" style="margin:10px 0 0;font-weight:600"></p></div>
@@ -268,6 +275,7 @@ function paintRoute(g,k,w){if(!ROUTE)return;const c=ROUTE.p,pr=ROUTE.at||0;g.lin
 window.EveryStreet={
   setRoute(p,at){ROUTE=p?{p,at:at||0}:null;paintColor();paintGlow(anim?anim.p:undefined);},
   setMe(x,y,heading){ME=[x,y,heading||0];},
+  pan(x,y){PANTO=new THREE.Vector3(wx(x),hy(x,y),wz(y));},
   live(segs,c){LIVE={segs:segs||[],c:c||[]};paintMask();},
   focus(x,y,dist,tilt,az){const t=new THREE.Vector3(wx(x),hy(x,y),wz(y));controls.target.copy(t);const d=dist||300,tl=tilt??0.9,a=az??0;
     camera.position.set(t.x+d*Math.sin(tl)*Math.sin(a),t.y+d*Math.cos(tl),t.z+d*Math.sin(tl)*Math.cos(a));controls.update();},
@@ -379,7 +387,9 @@ function size(){const r=gl.getBoundingClientRect();W=r.width;H=r.height;renderer
   ov.width=W*devicePixelRatio;ov.height=H*devicePixelRatio;camera.aspect=W/H;camera.updateProjectionMatrix();}
 new ResizeObserver(size).observe(gl);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function frame(){uni.uTime.value=still?0:clock.getElapsedTime();
+let PANTO=null;
+function panStep(){if(!PANTO)return;const d=PANTO.clone().sub(controls.target);if(d.length()<0.05){PANTO=null;return;}d.multiplyScalar(.18);controls.target.add(d);camera.position.add(d);}
+function frame(){panStep();uni.uTime.value=still?0:clock.getElapsedTime();
   if(anim){anim.p=Math.min(S.walks.length,(performance.now()-anim.t)/2600);paintMask(anim.p);paintGlow(anim.p);if(anim.p>=S.walks.length){anim=null;paintMask();paintGlow();}}
   controls.update();renderer.render(scene,camera);overlay();planOverlay();requestAnimationFrame(frame);}
 
@@ -478,7 +488,40 @@ function gpxDownload(p,name){let t='';for(let i=0;i<p.length;i+=2)t+=`<trkpt lat
   const gpx=`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Every Street" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${esc(name)}</name><trkseg>${t}</trkseg></trk></gpx>`;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gpx],{type:'application/gpx+xml'}));a.download=name.replace(/[^A-Za-z0-9 ._-]/g,'').replace(/ +/g,'-').toLowerCase()+'.gpx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 $('plSave').onclick=savePlan;
-{const a0=acct;acct=(m)=>{a0(m);if(!ES.Cloud.signedIn())SAVED=null;renderSaved();};}
+{const a0=acct;acct=(m)=>{a0(m);if(!ES.Cloud.signedIn())SAVED=null;renderSaved();renderStrava();};}
+// ---------- Strava: walks recorded here upload to your Strava ----------
+const SC='198205',SKEY='es_strava';
+function sLoad(){try{return JSON.parse(localStorage.getItem(SKEY)||'null');}catch(e){return null;}}
+function sStore(t){try{t?localStorage.setItem(SKEY,JSON.stringify(t)):localStorage.removeItem(SKEY);}catch(e){}}
+async function sToken(body){const C=ES.Cloud;const r=await fetch(C.FUNCTIONS+'/strava-token',{method:'POST',headers:{'Content-Type':'application/json',apikey:C.PUBLIC_KEY,Authorization:'Bearer '+await C.accessToken()},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||`Strava sign-in failed (${r.status})`);return j;}
+async function sAccess(){const t=sLoad();if(!t)throw new Error('Not connected to Strava');if(t.expires_at*1000>Date.now()+60000)return t.access_token;
+  const n=await sToken({refresh_token:t.refresh_token});sStore({...t,...n});return n.access_token;}
+function sConnect(){if(!ES.Cloud.signedIn())return openSign(sConnect,'Sign in to connect Strava');const st=Math.random().toString(36).slice(2);sessionStorage.setItem('es_sstate',st);
+  location.href='https://www.strava.com/oauth/authorize?'+new URLSearchParams({client_id:SC,redirect_uri:location.origin+location.pathname,response_type:'code',approval_prompt:'auto',scope:'read,activity:read_all,activity:write',state:st});}
+async function sFinish(){const q=new URLSearchParams(location.search);if(!q.has('state')||q.get('state')!==sessionStorage.getItem('es_sstate'))return;
+  history.replaceState(null,'',location.pathname);sessionStorage.removeItem('es_sstate');
+  if(q.get('error')||!q.get('code'))return alertBox('Strava wasn\u2019t connected.');
+  if(!(q.get('scope')||'').includes('activity:write'))return alertBox('To upload walks, leave \u201cUpload your activities\u201d ticked when you connect Strava.');
+  try{sStore(await sToken({code:q.get('code')}));renderStrava();alertBox('Strava connected. Walks you record here will upload to Strava.');}catch(e){alertBox(e.message);}}
+async function sDisconnect(){try{await fetch('https://www.strava.com/oauth/deauthorize',{method:'POST',headers:{Authorization:'Bearer '+await sAccess()}});}catch(e){}sStore(null);renderStrava();}
+function gpxOf(ll,kind){const x=s=>s.replace(/[<&>]/g,'');let t='';for(const [la,lo,al,ts] of ll)t+=`<trkpt lat="${la.toFixed(7)}" lon="${lo.toFixed(7)}">${al!=null?`<ele>${al.toFixed(1)}</ele>`:''}<time>${new Date(ts).toISOString()}</time></trkpt>`;
+  return `<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Every Street" xmlns="http://www.topografix.com/GPX/1/1"><metadata><time>${new Date(ll[0][3]).toISOString()}</time></metadata><trk><name>${x(kind)}</name><type>${x(kind.toLowerCase())}</type><trkseg>${t}</trkseg></trk></gpx>`;}
+async function stravaSend(r,kind,msg){if(!r.ll||r.ll.length<4)return;$('recS').textContent='Uploading to Strava…';
+  try{const f=new FormData();f.append('file',new Blob([gpxOf(r.ll,kind)],{type:'application/gpx+xml'}),'walk.gpx');f.append('data_type','gpx');
+    f.append('activity_type',{Walk:'walk',Run:'run',Hike:'hike'}[kind]||'walk');f.append('name',`${kind} \u00b7 Every Street`);f.append('external_id','everystreet-web-'+r.t0);
+    const res=await fetch('https://www.strava.com/api/v3/uploads',{method:'POST',headers:{Authorization:'Bearer '+await sAccess()},body:f});
+    if(!res.ok)throw new Error(`Strava upload failed (${res.status})`);$('recS').textContent='Uploaded to Strava. It shows up there in a minute.';}
+  catch(e){$('recS').innerHTML=`${esc(e.message)}. <a href="#" id="sRetry">Try again</a>`;$('sRetry').onclick=ev=>{ev.preventDefault();stravaSend(r,kind,msg);};}}
+function renderStrava(){const el=$('stravaBox');if(!el)return;const t=sLoad();
+  if(!ES.Cloud.signedIn()){el.innerHTML='<b>Strava</b><span class="note">Sign in above, then connect Strava so walks you record here upload there.</span>';return;}
+  if(!t){el.innerHTML='<b>Strava</b><span class="note">Walks you record here upload to Strava automatically.</span><button id="sCon" style="background:none;border:0;padding:0;cursor:pointer;justify-self:start" aria-label="Connect with Strava"><img src="strava/connect.png" width="193" height="48" alt="Connect with Strava"></button>';$('sCon').onclick=sConnect;return;}
+  const auto=localStorage.getItem('es_strava_auto')!=='off',dk=isDark();
+  el.innerHTML=`<b>Strava</b><span class="note">Connected${t.athlete&&t.athlete.firstname?' as '+esc(t.athlete.firstname):''}.</span>
+   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sAuto" ${auto?'checked':''}> Upload walks I record here to Strava</label>
+   <div class="row"><button class="chip" id="sDis">Disconnect</button></div><img src="strava/${dk?'powered_white':'powered_black'}.png" height="24" alt="Powered by Strava" style="justify-self:start;height:24px;width:auto">`;
+  $('sAuto').onchange=e=>localStorage.setItem('es_strava_auto',e.target.checked?'on':'off');
+  $('sDis').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to disconnect';return;}await sDisconnect();};}
 $('px').onclick=()=>$('pop').classList.remove('on');
 
 function tog(id,key){const b=$(id);b.onclick=()=>{layers[key]=!layers[key];b.setAttribute('aria-pressed',layers[key]);};}
@@ -583,20 +626,36 @@ function recUI(){if(!REC)return;const t=moving(),mi=REC.m/1609.34;
 // "activity mode": the map fills the screen and follows you; big numbers, pause and end
 async function startRec(){
  if(!navigator.geolocation){alertBox('This browser can\'t share your location.');return;}
- REC={t0:Date.now(),since:Date.now(),acc:0,paused:false,c:[],m:0,newM:0,lock:null,id:null,first:true,tick:null,lastFocus:0};
+ REC={ll:[],t0:Date.now(),since:Date.now(),acc:0,paused:false,c:[],m:0,newM:0,lock:null,id:null,first:true,tick:null,lastFocus:0};
  try{REC.lock=await navigator.wakeLock.request('screen');}catch(e){}
  document.body.classList.add('rec');$('act').hidden=false;$('aGps').textContent='Finding you…';$('aEnd').textContent='End';$('aPause').textContent='Pause';
  REC.id=navigator.geolocation.watchPosition(p=>{if(!REC)return;if(p.coords.accuracy>40){$('aGps').textContent='Weak GPS signal…';return;}
    const x=(p.coords.longitude+122.52)*1e5,y=(p.coords.latitude-37.70)*1e5,c=REC.c;$('aGps').textContent='';
-   EveryStreet.setMe(x,y);
-   if(REC.first||Date.now()-REC.lastFocus>4000){REC.first=false;REC.lastFocus=Date.now();EveryStreet.focus(x,y,380,0.7,0);}
+   EveryStreet.setMe(x,y);LAST=[x,y];
+   if(REC.first){REC.first=false;EveryStreet.focus(x,y,Math.min(380,camDist()),0.7,0);setFollow(true);}else if(FOLLOW)EveryStreet.pan(x,y);
    if(REC.paused)return;
    if(c.length){const d=Math.hypot((x-c[c.length-2])*KX,y-c[c.length-1]);if(d<4)return;if(d<400)REC.m+=d;}
-   c.push(Math.round(x),Math.round(y));recUI();liveFog();},
+   c.push(Math.round(x),Math.round(y));REC.ll.push([p.coords.latitude,p.coords.longitude,p.coords.altitude,p.timestamp]);recUI();liveFog();},
   e=>{$('aGps').textContent=e.code===1?'Location blocked: allow location for everystreet.city in your browser settings':'Finding you…';},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
  REC.tick=setInterval(()=>{recUI();},1000);
  REC.newTick=setInterval(liveFog,5000);
  $('startWalk').textContent='Back to walk';recUI();}
+// ---------- follow my location ----------
+let FOLLOW=false,LOCW=null,LAST=null,panFrom=null;
+function camDist(){return camera.position.distanceTo(controls.target);}
+function setFollow(on){FOLLOW=on;$('locBtn').classList.toggle('on',on);$('aLoc').classList.toggle('on',on);}
+controls.addEventListener('start',()=>{panFrom=controls.target.clone();});
+controls.addEventListener('end',()=>{if(panFrom&&!PANTO&&panFrom.distanceTo(controls.target)>2)setFollow(false);panFrom=null;});
+function onFix(p){if(p.coords.accuracy>60)return;const x=(p.coords.longitude+122.52)*1e5,y=(p.coords.latitude-37.70)*1e5;LAST=[x,y];EveryStreet.setMe(x,y);
+  if(FOLLOW&&!REC)EveryStreet.pan(x,y);}
+function locate(){if(!navigator.geolocation)return alertBox('This browser can\'t share your location.');
+  const go=()=>{const [x,y]=LAST;if(x<-1000||x>16000||y<-1000||y>12500)return alertBox('You\'re outside San Francisco right now.');
+    if(camDist()>1500)EveryStreet.focus(x,y,600,0.7,0);else EveryStreet.pan(x,y);setFollow(true);};
+  if(LOCW===null&&!REC)LOCW=navigator.geolocation.watchPosition(p=>{const first=!LAST;onFix(p);if(first&&LAST)go();},e=>{if(e.code===1)alertBox('Location blocked: allow location for everystreet.city in your browser settings');},{enableHighAccuracy:true,maximumAge:5000,timeout:30000});
+  if(LAST)go();}
+$('locBtn').onclick=locate;$('aLoc').onclick=()=>{if(LAST)EveryStreet.pan(LAST[0],LAST[1]);setFollow(true);};
+// show where you are right away if location is already allowed
+try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted'&&LOCW===null)LOCW=navigator.geolocation.watchPosition(onFix,()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:30000});}).catch(()=>{});}catch(e){}
 function liveFog(){if(!REC||REC.c.length<4||Date.now()-(REC.lastLive||0)<2500)return;REC.lastLive=Date.now();
  const segs=ES.Progress.newSegs(REC.c,S.segs);REC.newM=Math.min(REC.m,ES.Progress.liveNewMetres(REC.c,S.segs));EveryStreet.live(segs,REC.c);recUI();}
 function pauseRec(){if(!REC)return;if(REC.paused){REC.paused=false;REC.since=Date.now();$('aPause').textContent='Pause';$('act').classList.remove('paused');}
@@ -607,7 +666,8 @@ function stopRec(){const r=REC;REC=null;if(!r)return;EveryStreet.live([],[]);nav
  const before=ES.Progress.totals(S.segs).metres,d=new Date(r.t0),date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
  ES.Progress.add([{id:'web:'+r.t0,date,name:KIND,source:'app',c:r.c}]);applyProgress();cloudSync();
  const gain=Math.min(r.m,Math.max(0,ES.Progress.totals(S.segs).metres-before));
- alertBox(`Nice ${KIND.toLowerCase()}: ${fmtMi(r.m)} in ${hms(r.acc+(r.paused?0:Date.now()-r.since))}, ${fmtMi(gain)} of new streets.`);}
+ const msg=`Nice ${KIND.toLowerCase()}: ${fmtMi(r.m)} in ${hms(r.acc+(r.paused?0:Date.now()-r.since))}, ${fmtMi(gain)} of new streets.`;alertBox(msg);
+ if(sLoad()&&localStorage.getItem('es_strava_auto')!=='off')stravaSend(r,KIND,msg);}
 $('aPause').onclick=pauseRec;
 $('aEnd').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){delete b.dataset.sure;stopRec();}else{b.dataset.sure=1;b.textContent='Tap again to end';setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent='End';}},3000);}};
 document.querySelectorAll('#act .kinds button').forEach(b=>b.onclick=()=>{KIND=b.dataset.k;document.querySelectorAll('#act .kinds button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
@@ -627,7 +687,7 @@ function loadDEM(){return new Promise((ok,no)=>{const im=new Image();im.onload=(
 (async()=>{try{
   [FG,ST,L]=await Promise.all([fetch('figures.json').then(r=>r.json()),fetch('stairways.json').then(r=>r.json()),fetch('land.json').then(r=>r.json()),loadDEM()]);
   ALLB=await fetch('blocks.json').then(r=>r.json());
-  BASE=await getJSON('streets.json');await ES.ready();ES.Progress.load(BASE.segs);applyProgress(false);acct();loadRows();if(ES.Cloud.signedIn())cloudSync();
+  BASE=await getJSON('streets.json');await ES.ready();ES.Progress.load(BASE.segs);applyProgress(false);acct();sFinish();loadRows();if(ES.Cloud.signedIn())cloudSync();
   size();redraw();TER=terrain();scene.add(TER,water());
   stats();$('load').remove();frame();
   WC=await fetch('restrooms.json').then(r=>r.json());
