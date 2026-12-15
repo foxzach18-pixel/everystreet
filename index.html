@@ -579,7 +579,7 @@ const hms=ms=>{const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3
 function moving(){return REC?REC.acc+(REC.paused?0:Date.now()-REC.since):0;}
 function recUI(){if(!REC)return;const t=moving(),mi=REC.m/1609.34;
  $('aTime').textContent=hms(t);$('aDist').textContent=mi.toFixed(2);
- $('aPace').textContent=mi>0.05?hms(t/mi):'–';$('aNew').textContent=(REC.newM/1609.34).toFixed(2);}
+ $('aPace').textContent=mi>0.05?hms(t/mi):'–';$('aNew').textContent=(Math.min(REC.newM,REC.m)/1609.34).toFixed(2);}
 // "activity mode": the map fills the screen and follows you; big numbers, pause and end
 async function startRec(){
  if(!navigator.geolocation){alertBox('This browser can\'t share your location.');return;}
@@ -598,7 +598,7 @@ async function startRec(){
  REC.newTick=setInterval(liveFog,5000);
  $('startWalk').textContent='Back to walk';recUI();}
 function liveFog(){if(!REC||REC.c.length<4||Date.now()-(REC.lastLive||0)<2500)return;REC.lastLive=Date.now();
- const segs=ES.Progress.newSegs(REC.c,S.segs);let m=0;for(const i of segs)m+=S.segs[i][3];REC.newM=m;EveryStreet.live(segs,REC.c);recUI();}
+ const segs=ES.Progress.newSegs(REC.c,S.segs);REC.newM=Math.min(REC.m,ES.Progress.liveNewMetres(REC.c,S.segs));EveryStreet.live(segs,REC.c);recUI();}
 function pauseRec(){if(!REC)return;if(REC.paused){REC.paused=false;REC.since=Date.now();$('aPause').textContent='Pause';$('act').classList.remove('paused');}
  else{REC.acc+=Date.now()-REC.since;REC.paused=true;$('aPause').textContent='Resume';$('act').classList.add('paused');}}
 function stopRec(){const r=REC;REC=null;if(!r)return;EveryStreet.live([],[]);navigator.geolocation.clearWatch(r.id);clearInterval(r.tick);clearInterval(r.newTick);try{r.lock&&r.lock.release();}catch(e){}
@@ -606,7 +606,7 @@ function stopRec(){const r=REC;REC=null;if(!r)return;EveryStreet.live([],[]);nav
  if(r.c.length<4){alertBox('Walk ended. Not enough GPS points to save.');return;}
  const before=ES.Progress.totals(S.segs).metres,d=new Date(r.t0),date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
  ES.Progress.add([{id:'web:'+r.t0,date,name:KIND,source:'app',c:r.c}]);applyProgress();cloudSync();
- const gain=Math.max(0,ES.Progress.totals(S.segs).metres-before);
+ const gain=Math.min(r.m,Math.max(0,ES.Progress.totals(S.segs).metres-before));
  alertBox(`Nice ${KIND.toLowerCase()}: ${fmtMi(r.m)} in ${hms(r.acc+(r.paused?0:Date.now()-r.since))}, ${fmtMi(gain)} of new streets.`);}
 $('aPause').onclick=pauseRec;
 $('aEnd').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){delete b.dataset.sure;stopRec();}else{b.dataset.sure=1;b.textContent='Tap again to end';setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent='End';}},3000);}};
