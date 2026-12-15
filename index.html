@@ -546,6 +546,23 @@ function setWing(b){bike=b;$('wFoot').setAttribute('aria-pressed',!b);$('wBike')
 $('wFoot').onclick=()=>setWing(false);$('wBike').onclick=()=>setWing(true);
 
 function inPoly(x,y,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
+// headline follows the camera: whole city when zoomed out, the neighborhood in view when zoomed in
+let HL=null,HLz=null;
+function zoneAtCenter(){const c=toData(W/2,H/2);if(!c)return null;let bd=250*250,bz=null;
+  for(const g of S.segs){const k=g[5],m=Math.floor(k.length/4)*2,dx=k[m]-c[0],dy=k[m+1]-c[1],d=dx*dx+dy*dy;if(d<bd){bd=d;bz=g;}}
+  if(!bz)return null;const k=bz[5],m=Math.floor(k.length/4)*2;
+  if(FG&&FG.nopa&&inPoly(k[m],k[m+1],FG.nopa.map(([lo,la])=>[(lo+122.52)*1e5,(la-37.70)*1e5])))return 'NoPa';return S.hoods[bz[1]];}
+function headline(){if(!HL)return;const {zones,pct,bike,skip,w,t,home}=HL;const fp=v=>v<1?v.toFixed(2):v<10?v.toFixed(1):Math.round(v);
+  if(bike)return;
+  const near=1300/camDist()>=2.2;let z=near?zoneAtCenter():null;if(z&&(skip.has(z)||!zones[z]))z=null;
+  const key=(z||'')+'|'+fp(pct);if(key===HLz)return;HLz=key;
+  if(z){const o=zones[z],hd=HOLD(z,100*o.r/o.t);
+    $('h1').textContent=o.w>0?`You've explored ${fp(100*o.w/o.t)}% of ${z}`:`Explore ${z}`;
+    $('tag').textContent=(hd==='You'?`You hold the ${z} crown`:hd?`${hd} leads ${z} this month`:`Nobody holds the ${z} crown yet`)+` · ${fp(pct)}% of San Francisco`;}
+  else if(w>0){$('h1').textContent=`You've explored ${fp(pct)}% of San Francisco`;
+    const ho=home&&zones[home];$('tag').textContent=`${(w/1609.34).toFixed(0)} of ${(t/1609.34).toFixed(0)} miles walked`+(ho?` · ${fp(100*ho.w/ho.t)}% of ${home}`:'')+' · zoom in to see each neighborhood';}
+  else{$('h1').textContent='Explore your neighborhood';$('tag').textContent="Every Street: clear the fog street by street and take your neighborhood's crown.";}}
+let hlT=0;
 function stats(){let t=0,w=0;for(const s of S.segs){t+=s[3];if(s[0])w+=s[3];}
  const pct=bike?0:100*w/t;$('pct').innerHTML=`${pct.toFixed(1)}<small>%</small>`;
  $('sub').textContent=bike?'of city streets by bike':'of city streets on foot';
@@ -557,14 +574,11 @@ function stats(){let t=0,w=0;for(const s of S.segs){t+=s[3];if(s[0])w+=s[3];}
  const skip=new Set(['Golden Gate Park','Presidio','Lincoln Park','McLaren Park']);
  const figs=Object.fromEntries(FG.figures.map(f=>[f.zone,f]));
  const list=Object.entries(zones).filter(([z])=>!skip.has(z)).map(([z,o])=>({z,...o,f:figs[z]})).sort((a,b)=>(!!b.f-!!a.f)||(b.r/b.t-a.r/a.t)||(b.w/b.t-a.w/a.t));
- // headline: your neighborhood (where you've walked the most), its crown, and the city as a whole
- {const fp=v=>v<1?v.toFixed(2):v<10?v.toFixed(1):Math.round(v);const home=bike?null:Object.entries(zones).filter(([z])=>!skip.has(z)).sort((a,b)=>b[1].w-a[1].w)[0];
-  let pick=null;try{pick=localStorage.getItem('home');}catch(e){}
-  const chosen=!bike&&pick&&zones[pick]?[pick,zones[pick]]:home;
+ {let pick=null;try{pick=localStorage.getItem('home');}catch(e){}
   const sel=$('homeSel');if(sel&&!sel.options.length){sel.innerHTML='<option value="">Where I walk most</option>'+Object.keys(zones).filter(z=>!skip.has(z)).sort().map(z=>`<option>${esc(z)}</option>`).join('');sel.value=pick||'';sel.onchange=()=>{try{localStorage.setItem('home',sel.value)}catch(e){}stats();};}
-  if(chosen&&(chosen[1].w>0||pick)){const [z,o]=chosen,hd=HOLD(z,100*o.r/o.t);
-   $('h1').textContent=`You've explored ${fp(100*o.w/o.t)}% of ${z}`;
-   $('tag').textContent=(hd==='You'?`You hold the ${z} crown`:hd?`${hd} leads ${z} this month`:`Nobody holds the ${z} crown yet`)+` \u00b7 ${fp(pct)}% of San Francisco`;}}
+  const most=Object.entries(zones).filter(([z])=>!skip.has(z)).sort((a,b)=>b[1].w-a[1].w)[0];
+  const home=pick&&zones[pick]?pick:(most&&most[1].w>0?most[0]:null);
+  HL={zones,pct,bike,skip,w,t,home};HLz=null;headline();}
  let held=0;
  $('crowns').innerHTML=list.map(o=>{const all=bike?0:100*o.w/o.t,m=bike?0:100*o.r/o.t;const hd=HOLD(o.z,m),h=hd&&o.f;if(h&&hd==='You')held++;
   return `<button class="crown" data-z="${esc(o.z)}"><b>${o.f?'The '+esc(o.f.name.replace(/^Curtis "CB" /,'CB ')):'Title open'}</b><span>${esc(o.z)}</span>
@@ -671,6 +685,7 @@ function setFollow(on){FOLLOW=on;$('locBtn').classList.toggle('on',on);$('aLoc')
 controls.addEventListener('start',()=>{DRAG=true;panFrom=controls.target.clone();});
 controls.addEventListener('change',()=>{if(DRAG&&FOLLOW&&panFrom&&panFrom.distanceTo(controls.target)>1){setFollow(false);PANTO=null;}});
 controls.addEventListener('end',()=>{DRAG=false;panFrom=null;});
+controls.addEventListener('change',()=>{clearTimeout(hlT);hlT=setTimeout(headline,150);});
 function onFix(p){if(p.coords.accuracy>60)return;const x=(p.coords.longitude+122.52)*1e5,y=(p.coords.latitude-37.70)*1e5;LAST=[x,y];EveryStreet.setMe(x,y);
   if(FOLLOW&&!REC)EveryStreet.pan(x,y);}
 function locate(){if(!navigator.geolocation)return alertBox('This browser can\'t share your location.');
