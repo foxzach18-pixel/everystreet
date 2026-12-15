@@ -24,6 +24,7 @@ header p{margin:4px 0 0;color:var(--mute)}
 .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .seg button{font:600 15px Archivo,sans-serif;padding:10px 18px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#themeSeg button{font:inherit;color:var(--mute);background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline}#themeSeg button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:none}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .stage{position:relative;height:min(80vh,860px);background:#cfe0ea;border-block:1px solid var(--line)}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#ov{pointer-events:none}.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(20,30,40,.28))}
@@ -113,11 +114,11 @@ header #tag{margin:4px 0 0;color:var(--mute)}
  <div><h1 id="h1">Walk every street in San Francisco</h1><p id="tag">Every Street: the fog clears where you've walked.</p>
   <div class="stores" aria-label="Get the app">
    <a class="store" href="https://play.google.com/store/apps/details?id=com.everystreet.sf" target="_blank" rel="noopener" data-soon="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l10 9-10 9z" fill="currentColor"/><path d="M14 12l3-3 3.5 2a1 1 0 010 2L17 15z" fill="currentColor" opacity=".6"/></svg><span><small>Android</small>Google Play</span></a>
-   <a class="store" href="https://apps.garmin.com/" target="_blank" rel="noopener" data-soon="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 2h6M9 22h6" stroke="currentColor" stroke-width="2.2"/><path d="M12 8v4l2.5 1.5" stroke="currentColor" stroke-width="2" fill="none"/></svg><span><small>Watch</small>Garmin Connect IQ</span></a>
+   <a class="store" href="https://apps.garmin.com/en-US/apps/a7f9e4b1-732c-42ac-bcf5-0500bb245482" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 2h6M9 22h6" stroke="currentColor" stroke-width="2.2"/><path d="M12 8v4l2.5 1.5" stroke="currentColor" stroke-width="2" fill="none"/></svg><span><small>Watch</small>Garmin Connect IQ</span></a>
    <span class="store" data-soon="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 18h4" stroke="currentColor" stroke-width="2"/></svg><span><small>iPhone</small>App Store</span></span>
   </div></div>
  <div class="hright"><button class="startw" id="startWalk">Start walk</button>
- <div style="display:flex;gap:10px;flex-wrap:wrap"><div class="seg" role="group" aria-label="Appearance" id="themeSeg"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="auto">Auto</button></div><div class="seg" role="group" aria-label="Wing"><button id="wFoot" aria-pressed="true">On foot</button><button id="wBike" aria-pressed="false">Bike</button></div></div></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><div class="seg" role="group" aria-label="Wing"><button id="wFoot" aria-pressed="true">On foot</button><button id="wBike" aria-pressed="false">Bike</button></div></div></div>
 </header>
 <div class="recbar" id="recbar" hidden><b id="recT">Recording</b><span id="recS"></span><button class="chip" id="recEnd">End walk</button></div>
 <div class="modal" id="signModal" hidden role="dialog" aria-modal="true" aria-labelledby="smT"><div class="mbox">
@@ -193,6 +194,7 @@ header #tag{margin:4px 0 0;color:var(--mute)}
    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute)"><span>Off</span><span>Occasional</span><span>Every ~2 min</span><span>Back-to-back</span></div></section>
  </div>
  <p class="note"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="strava.html">How Every Street uses Strava</a></p>
+ <p class="note" id="themeSeg" role="group" aria-label="Appearance">Appearance: <button data-t="light">Light</button> · <button data-t="dark">Dark</button> · <button data-t="auto">Auto</button></p>
  <p class="note">Street data: DataSF Streets (active, city-maintained). Walk data: your own files, kept in this browser. Historic photos: San Francisco Public Library collection, located by OldSF. Stairways and restrooms: OpenStreetMap contributors. Street Stories: adapted from Wikipedia (CC BY-SA).</p>
 </main>
 <script src="es.js"></script>
