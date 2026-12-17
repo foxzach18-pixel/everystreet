@@ -500,9 +500,9 @@ function renderSaved(){const el=$('savedR');if(!el||!S)return;const C=ES.Cloud;
   el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{WALKR=SAVED[+b.dataset.w].route;window.EveryStreet.setRoute(WALKR.p);if(!ES.Cloud.signedIn())return openSign();startRec();});
   el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>gpxDownload(SAVED[+b.dataset.g].route.p,SAVED[+b.dataset.g].name));
   el.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';return;}const r=SAVED[+b.dataset.d];SAVED=SAVED.filter(x=>x!==r);renderSaved();try{await ES.Cloud.deleteRoute(r.id);}catch(e){}});}
-function gpxDownload(p,name){let t='';for(let i=0;i<p.length;i+=2)t+=`<trkpt lat="${(p[i+1]/1e5+37.70).toFixed(6)}" lon="${(p[i]/1e5-122.52).toFixed(6)}"/>`;
+function gpxDownload(p,name){const d=new Date(),iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;name=`${name} ${d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}`;let t='';for(let i=0;i<p.length;i+=2)t+=`<trkpt lat="${(p[i+1]/1e5+37.70).toFixed(6)}" lon="${(p[i]/1e5-122.52).toFixed(6)}"/>`;
   const gpx=`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Every Street" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${esc(name)}</name><trkseg>${t}</trkseg></trk></gpx>`;
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gpx],{type:'application/gpx+xml'}));a.download=name.replace(/[^A-Za-z0-9 ._-]/g,'').replace(/ +/g,'-').toLowerCase()+'.gpx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gpx],{type:'application/gpx+xml'}));a.download=name.replace(/ [A-Z][a-z]{2} \d+, \d{4}$/,'').replace(/[^A-Za-z0-9 ._-]/g,'').replace(/ +/g,'-').toLowerCase()+'-'+iso+'.gpx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 $('plSave').onclick=savePlan;
 {const a0=acct;acct=(m)=>{a0(m);if(!ES.Cloud.signedIn())SAVED=null;renderSaved();renderStrava();};}
 // ---------- Strava: walks recorded here upload to your Strava ----------
