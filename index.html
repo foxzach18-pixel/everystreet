@@ -89,7 +89,7 @@ body.rec .stage>*:not(canvas):not(#act){display:none!important}
 #pocket[hidden]{display:none}#pocket b{font:700 44px "Archivo Narrow",Archivo,sans-serif;color:#4a4a4a}
 .locb{pointer-events:auto;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;box-shadow:0 3px 12px #0003;cursor:pointer}
 .locb.on{background:#2f8fe0;color:#fff;border-color:#2f8fe0}
-.stage>#locBtn{position:absolute;right:14px;bottom:110px;z-index:4}body.planning #locBtn{display:none}
+.stage>#locBtn{position:absolute;right:14px;bottom:110px;z-index:4}.stage>#zoomBtns{position:absolute;right:14px;bottom:170px;z-index:4;display:flex;flex-direction:column;gap:8px}#zoomBtns .locb{font:600 26px/1 system-ui,sans-serif}body.planning #locBtn{display:none}
 .act .atop,.act .abot{pointer-events:auto;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:14px max(16px,env(safe-area-inset-left)) 16px}
 .act .atop{text-align:center;padding-top:max(14px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
 .act .kinds{display:inline-flex;gap:4px;background:var(--panel);border-radius:999px;padding:4px}
@@ -138,6 +138,7 @@ header #tag{margin:4px 0 0;color:var(--mute)}
    <div class="abtns"><button id="aPause">Pause</button><button id="aEnd" class="end">End</button></div></div>
  </div>
  <div id="pocket" hidden role="button" aria-label="Tap to wake the screen"><span>Recording</span><b id="pkMi">0.00 mi</b><span id="pkNew"></span><span style="margin-top:28px">Tap to wake</span></div>
+ <div id="zoomBtns"><button class="locb" id="zIn" aria-label="Zoom in">+</button><button class="locb" id="zOut" aria-label="Zoom out">&minus;</button></div>
  <button class="locb" id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21 3 3 10.5l7.2 2.3L12.5 20z"/></svg></button>
  <div class="plan" id="plan" hidden><div class="pbox" id="pbox" hidden></div>
   <div class="pbar"><b id="plT">Drag across the map to pick the area you want to walk</b>
@@ -238,7 +239,7 @@ const SKY=isDark()?0x1a2633:0xcfe0ea;
 scene.background=new THREE.Color(SKY);scene.fog=new THREE.Fog(SKY,1300,3000);
 const camera=new THREE.PerspectiveCamera(32,1,5,8000);
 const controls=new OrbitControls(camera,gl);
-controls.enableDamping=true;controls.dampingFactor=.08;controls.minPolarAngle=.45;controls.maxPolarAngle=.95;controls.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_ROTATE};controls.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.ROTATE};controls.minDistance=60;controls.maxDistance=2600;controls.screenSpacePanning=false;
+controls.enableDamping=true;controls.dampingFactor=.08;controls.minPolarAngle=.45;controls.maxPolarAngle=.95;controls.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_ROTATE};controls.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.ROTATE};controls.minDistance=60;controls.maxDistance=2600;controls.screenSpacePanning=false;controls.zoomToCursor=true;controls.zoomSpeed=1.6;
 const center=new THREE.Vector3(WX*.58,0,-WZ*.45);
 controls.target.copy(center);camera.position.set(center.x-160,760,center.z+1300);
 
@@ -693,6 +694,21 @@ function locate(){if(!navigator.geolocation)return alertBox('This browser can\'t
     if(camDist()>1500)EveryStreet.focus(x,y,600,0.7,0);else EveryStreet.pan(x,y);setFollow(true);};
   if(LOCW===null&&!REC)LOCW=navigator.geolocation.watchPosition(p=>{const first=!LAST;onFix(p);if(first&&LAST)go();},e=>{if(e.code===1)alertBox('Location blocked: allow location for everystreet.city in your browser settings');},{enableHighAccuracy:true,maximumAge:5000,timeout:30000});
   if(LAST)go();}
+// zoom: buttons, double-click / double-tap on a spot, and smooth animation
+function worldAt(sx,sy){ray.setFromCamera(new THREE.Vector2(sx/W*2-1,-(sy/H)*2+1),camera);const h=TER&&ray.intersectObject(TER,false)[0];return h?h.point.clone():ray.ray.intersectPlane(gnd,new THREE.Vector3());}
+let zAnim=0,tapZ=0;
+function zoomBy(f,pt){const d=camDist(),nd=Math.max(controls.minDistance,Math.min(controls.maxDistance,d*f));f=nd/d;
+  const t0=controls.target.clone(),p0=camera.position.clone(),off=p0.clone().sub(t0);
+  const t1=pt&&!FOLLOW?t0.clone().lerp(pt,1-f):t0.clone(),p1=t1.clone().add(off.multiplyScalar(f));
+  const id=++zAnim,st=performance.now(),dur=320;
+  const step=now=>{if(id!==zAnim)return;const k=Math.min(1,(now-st)/dur),e=1-Math.pow(1-k,3);
+    controls.target.lerpVectors(t0,t1,e);camera.position.lerpVectors(p0,p1,e);controls.update();DIRTY=true;if(k<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);}
+$('zIn').onclick=()=>zoomBy(.5);$('zOut').onclick=()=>zoomBy(2);
+gl.addEventListener('dblclick',e=>{if(PLAN||performance.now()-tapZ<600)return;const r=gl.getBoundingClientRect();zoomBy(e.shiftKey?2:.45,worldAt(e.clientX-r.left,e.clientY-r.top));});
+{let lastTap=0,lastXY=null;gl.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'||PLAN)return;const now=performance.now();
+  if(lastXY&&now-lastTap<300&&Math.hypot(e.clientX-lastXY[0],e.clientY-lastXY[1])<30){const r=gl.getBoundingClientRect();tapZ=now;zoomBy(.45,worldAt(e.clientX-r.left,e.clientY-r.top));lastTap=0;lastXY=null;}
+  else{lastTap=now;lastXY=[e.clientX,e.clientY];}});}
 $('locBtn').onclick=locate;$('aLoc').onclick=()=>{if(LAST)EveryStreet.pan(LAST[0],LAST[1]);setFollow(true);};
 // show where you are right away if location is already allowed
 try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted'&&LOCW===null)LOCW=navigator.geolocation.watchPosition(onFix,()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:30000});}).catch(()=>{});}catch(e){}
