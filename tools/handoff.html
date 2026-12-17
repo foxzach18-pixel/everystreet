@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Every Street upload helper</title><p id="s">Loading…</p>
+<script>
+(async()=>{const s=document.getElementById('s');try{
+const r=await fetch('https://raw.githubusercontent.com/foxzach18-pixel/everystreet/watch-upload/EveryStreet-1.1.iq');const b=await r.blob();
+if(window.opener){window.opener.postMessage(b,'https://apps.garmin.com');s.textContent='Sent '+b.size+' bytes. You can close this window.';setTimeout(()=>window.close(),1500);}else s.textContent='No opener';
+}catch(e){s.textContent='Error: '+e;}})();
+</script>
