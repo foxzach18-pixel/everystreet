@@ -427,7 +427,7 @@ function pick(x,y){let best=null,bd=14*14;
  else if(best.k==='w'){const w=best.v;h=`<h3>${esc(w.name)}</h3><p class="note">Public restroom${w.hours?' · '+esc(w.hours):''}${w.wheelchair==='yes'?' · wheelchair accessible':''}${w.fee==='yes'?' · fee':''}</p><p>Shown on any route that passes within a block.</p>`;}
  else{const p=best.v;const photos=p[3];
   h=`<h3>${esc(photos[0][2]||'Historic photo')}</h3>
-  <p class="note">${esc(photos[0][1])} · San Francisco Public Library</p>${photos.length>1?`<p>${photos.length} photos taken here:</p><ul>${photos.slice(0,12).map(q=>`<li>${esc(q[2]||q[0])} <span class="note">${esc(q[1])}</span></li>`).join('')}</ul>`:''}
+  <p class="note">${esc(photos[0][1])} · San Francisco Public Library</p><p>${photos.length>1?`${photos.length} photos taken here. `:''}Tap one to see it at the library:</p><ul>${photos.slice(0,12).map(q=>`<li><a href="https://digitalsf.org/search?p=${encodeURIComponent(q[0])}" target="_blank" rel="noopener">${esc(q[2]||q[0])}</a> <span class="note">${esc(q[1])}</span></li>`).join('')}</ul>
   <a href="https://www.oldsf.org/#ll:${p[0].toFixed(6)}|${p[1].toFixed(6)}">See them all on OldSF</a>`;}
  $('pbody').innerHTML=h;$('pop').classList.add('on');const sb=$('say');if(sb)sb.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(best.v.title+'. '+best.v.text);u.rate=1;speechSynthesis.speak(u);}catch(e){sb.textContent='Audio not available here';}};}
 // ---------- plan a route (desktop) ----------
