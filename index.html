@@ -522,7 +522,21 @@ async function sFinish(){const q=new URLSearchParams(location.search);if(!q.has(
   history.replaceState(null,'',location.pathname);sessionStorage.removeItem('es_sstate');
   if(q.get('error')||!q.get('code'))return alertBox('Strava wasn\u2019t connected.');
   if(!(q.get('scope')||'').includes('activity:write'))return alertBox('To upload walks, leave \u201cUpload your activities\u201d ticked when you connect Strava.');
-  try{sStore(await sToken({code:q.get('code')}));renderStrava();alertBox('Strava connected. Walks you record here will upload to Strava.');}catch(e){alertBox(e.message);}}
+  try{sStore(await sToken({code:q.get('code')}));renderStrava();alertBox('Strava connected. Your Strava walks will show up here, and walks you record here will upload to Strava.');}catch(e){alertBox(e.message);}}
+// Pull new on-foot Strava activities into the fog map: on load, when the tab comes back, and every 15 minutes.
+let sPulling=false;
+function sDecode(str){let i=0,lat=0,lng=0;const out=[];while(i<str.length){for(let k=0;k<2;k++){let sh=0,res=0,b;do{b=str.charCodeAt(i++)-63;res|=(b&31)<<sh;sh+=5;}while(b>=32);const d=res&1?~(res>>1):res>>1;if(k===0)lat+=d;else lng+=d;}out.push(Math.round((lng/1e5+122.52)*1e5),Math.round((lat/1e5-37.7)*1e5));}return out;}
+async function sPull(){if(sPulling||!sLoad())return;sPulling=true;
+  try{const FOOT=['Walk','Run','Hike','TrailRun','VirtualRun'];const first=!ES.Progress.allWalks().some(w=>w.source==='strava');
+    const after=first?0:Math.floor(Date.now()/1000)-30*86400;const out=[];
+    for(let page=1;page<100;page++){const r=await fetch(`https://www.strava.com/api/v3/athlete/activities?after=${after}&per_page=200&page=${page}`,{headers:{Authorization:'Bearer '+await sAccess()}});
+      if(!r.ok)break;const list=await r.json();if(!list.length)break;
+      for(const a of list)if(FOOT.includes(a.sport_type)&&a.map&&a.map.summary_polyline&&!String(a.external_id||'').startsWith('everystreet'))out.push({id:'strava:'+a.id,date:a.start_date_local.slice(0,10),name:a.name,source:'strava',c:sDecode(a.map.summary_polyline)});
+      if(list.length<200)break;}
+    if(out.length&&ES.Progress.add(out)){applyProgress();if(ES.Cloud.signedIn())cloudSync();}}
+  catch(e){}finally{sPulling=false;}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sPull();});
+setInterval(sPull,15*60*1000);
 async function sDisconnect(){try{await fetch('https://www.strava.com/oauth/deauthorize',{method:'POST',headers:{Authorization:'Bearer '+await sAccess()}});}catch(e){}sStore(null);renderStrava();}
 function gpxOf(ll,kind){const x=s=>s.replace(/[<&>]/g,'');let t='';for(const [la,lo,al,ts] of ll)t+=`<trkpt lat="${la.toFixed(7)}" lon="${lo.toFixed(7)}">${al!=null?`<ele>${al.toFixed(1)}</ele>`:''}<time>${new Date(ts).toISOString()}</time></trkpt>`;
   return `<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Every Street" xmlns="http://www.topografix.com/GPX/1/1"><metadata><time>${new Date(ll[0][3]).toISOString()}</time></metadata><trk><name>${x(kind)}</name><type>${x(kind.toLowerCase())}</type><trkseg>${t}</trkseg></trk></gpx>`;}
@@ -756,7 +770,7 @@ function loadDEM(){return new Promise((ok,no)=>{const im=new Image();im.onload=(
 (async()=>{try{
   [FG,ST,L]=await Promise.all([fetch('figures.json').then(r=>r.json()),fetch('stairways.json').then(r=>r.json()),fetch('land.json').then(r=>r.json()),loadDEM()]);
   ALLB=await fetch('blocks.json').then(r=>r.json());
-  BASE=await getJSON('streets.json');await ES.ready();ES.Progress.load(BASE.segs);applyProgress(false);acct();sFinish();loadRows();if(ES.Cloud.signedIn())cloudSync();
+  BASE=await getJSON('streets.json');await ES.ready();ES.Progress.load(BASE.segs);applyProgress(false);acct();sFinish().then(sPull);loadRows();if(ES.Cloud.signedIn())cloudSync();
   size();redraw();TER=terrain();scene.add(TER,water());
   stats();$('load').remove();frame();
   WC=await fetch('restrooms.json').then(r=>r.json());
