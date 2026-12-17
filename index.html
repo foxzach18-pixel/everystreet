@@ -144,7 +144,7 @@ header #tag{margin:4px 0 0;color:var(--mute)}
   <div class="pbar"><b id="plT">Drag across the map to pick the area you want to walk</b>
    <label for="plD">Distance <input type="range" id="plD" min="1" max="100" step="0.5" value="3"> <span id="plDv">3 mi</span></label>
    <label><input type="checkbox" id="plLoop" checked> End where I start</label>
-   <button class="chip go" id="plSave" hidden>Save route</button><button class="chip" id="plGo" hidden>Download GPX</button><button class="chip" id="plRe" hidden>Pick a new area</button><button class="chip" id="plX">Close</button></div></div>
+   <button class="chip go" id="plSave" hidden>Save route</button><button class="chip" id="plGo" hidden>Download GPX</button><button class="chip" id="plStrava" hidden title="Downloads the GPX and opens Strava’s route builder">Save to Strava</button><button class="chip" id="plRe" hidden>Pick a new area</button><button class="chip" id="plX">Close</button></div></div>
  <canvas id="gl" aria-label="3D fog map of San Francisco city streets"></canvas><canvas id="ov" aria-hidden="true"></canvas><div class="vig"></div>
  <div id="load">Loading the city… <span id="lp"></span></div>
  <div class="hud"><div class="big" id="pct">–<small>%</small></div><p id="sub">of city streets on foot</p><p id="sub2"></p></div>
@@ -435,7 +435,7 @@ let PLAN=false,PL=null,TER=null,pd=null;const ray=new THREE.Raycaster(),gnd=new 
 function toData(sx,sy){ray.setFromCamera(new THREE.Vector2(sx/W*2-1,-(sy/H)*2+1),camera);const h=TER&&ray.intersectObject(TER,false)[0];
   const p=h?h.point:ray.ray.intersectPlane(gnd,new THREE.Vector3());return p?[p.x*U/KX,-p.z*U]:null;}
 function openPlan(){PLAN=true;PL=null;document.body.classList.add('planning');$('plan').hidden=false;controls.enabled=false;
-  $('plT').textContent='Drag across the map to pick the area you want to walk. You can move the start after.';$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=true;
+  $('plT').textContent='Drag across the map to pick the area you want to walk. You can move the start after.';$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=$('plStrava').hidden=true;
   $('stage').scrollIntoView({behavior:'smooth',block:'center'});}
 function closePlan(){PLAN=false;PL=null;document.body.classList.remove('planning');$('plan').hidden=true;$('pbox').hidden=true;controls.enabled=true;window.EveryStreet.setRoute(null);}
 function hitPin(x,y){if(!PL||!PL.plan)return null;const loop=$('plLoop').checked;
@@ -455,7 +455,7 @@ function planUp(e){if(drag){drag=null;controls.enabled=true;runPlan();return;}
 function runPlan(){if(!PL)return;const poly=PL.poly,segs=S.segs,inA=new Uint8Array(segs.length),loop=$('plLoop').checked;let open=0,cx=0,cy=0;
   poly.forEach(q=>{cx+=q[0]/4;cy+=q[1]/4;});
   segs.forEach((s,i)=>{const c=s[5],m=(c.length>>2)<<1;if(inPoly(c[m],c[m+1],poly)){inA[i]=1;if(!s[0])open++;}});
-  if(!open){window.EveryStreet.setRoute(null);PL.plan=null;$('plT').textContent=inA.some(v=>v)?'You’ve walked every street in that area. Try another spot.':'No city streets there. Try another spot.';$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=true;return;}
+  if(!open){window.EveryStreet.setRoute(null);PL.plan=null;$('plT').textContent=inA.some(v=>v)?'You’ve walked every street in that area. Try another spot.':'No city streets there. Try another spot.';$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=$('plStrava').hidden=true;return;}
   ES.Planner.buildGraph(segs);const mi=+$('plD').value;
   if(!PL.a)PL.a=[cx,cy];
   if(!loop&&!PL.b){const far=poly.reduce((f,q)=>Math.hypot((q[0]-PL.a[0])*KX,q[1]-PL.a[1])>Math.hypot((f[0]-PL.a[0])*KX,f[1]-PL.a[1])?q:f,poly[0]);PL.b=[(PL.a[0]+far[0])/2,(PL.a[1]+far[1])/2];}
@@ -463,7 +463,7 @@ function runPlan(){if(!PL)return;const poly=PL.poly,segs=S.segs,inA=new Uint8Arr
   const pl=ES.Planner.plan(st,en,mi*1609.34,i=>!!inA[i]);PL.plan=pl;const n=pl.p.length;PL.a=pl.p.slice(0,2);if(!loop)PL.b=pl.p.slice(n-2);
   window.EveryStreet.setRoute(pl.p);controls.enabled=true;
   if(!PL.framed){PL.framed=1;const xs=poly.map(q=>q[0]*KX),ys=poly.map(q=>q[1]),span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));window.EveryStreet.focus(cx,cy,Math.max(120,span/U*1.5),0.75);}
-  $('plT').textContent=`${(pl.total/1609.34).toFixed(1)} mi ${loop?'loop':'route'} · ${(pl.fresh/1609.34).toFixed(1)} mi of new streets`+(pl.total<mi*1609.34*.8?' \u00b7 drag a bigger area for a longer route':'');$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=false;$('plSave').textContent='Save route';$('plSave').disabled=false;}
+  $('plT').textContent=`${(pl.total/1609.34).toFixed(1)} mi ${loop?'loop':'route'} · ${(pl.fresh/1609.34).toFixed(1)} mi of new streets`+(pl.total<mi*1609.34*.8?' \u00b7 drag a bigger area for a longer route':'');$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=$('plStrava').hidden=false;$('plSave').textContent='Save route';$('plSave').disabled=false;}
 function pin(g,q,fill,label){const [x,y]=px(q[0],q[1]);g.fillStyle=fill;g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(x,y,10,0,7);g.fill();g.stroke();
   g.font='700 13px Archivo,sans-serif';g.lineWidth=4;g.strokeStyle=isDark()?'#1d2228':'#fff';g.strokeText(label,x+15,y+4);g.fillStyle=isDark()?'#fff':'#1d2228';g.fillText(label,x+15,y+4);}
 function planOverlay(){if(!PLAN||!PL||!PL.poly)return;const g=oc;g.save();g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
@@ -475,9 +475,10 @@ function planOverlay(){if(!PLAN||!PL||!PL.poly)return;const g=oc;g.save();g.setT
   if(PL.plan&&PL.a)pin(g,PL.a,'#2fb36b',loop?'Start & finish':'Start');g.restore();}
 $('plLoop').onchange=()=>{if(PL)PL.b=null;runPlan();};
 $('plD').oninput=()=>{$('plDv').textContent=$('plD').value+' mi';};$('plD').onchange=runPlan;
-$('plRe').onclick=()=>{PL=null;controls.enabled=false;window.EveryStreet.setRoute(null);$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=true;$('plT').textContent='Drag across the map to pick the area you want to walk';};
+$('plRe').onclick=()=>{PL=null;controls.enabled=false;window.EveryStreet.setRoute(null);$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=$('plStrava').hidden=true;$('plT').textContent='Drag across the map to pick the area you want to walk';};
 $('plX').onclick=closePlan;
 $('plGo').onclick=()=>{if(PL&&PL.plan)gpxDownload(PL.plan.p,`Every Street ${$('plD').value} mi loop`);};
+$('plStrava').onclick=()=>{if(PL&&PL.plan)toStrava(PL.plan.p,`Every Street ${$('plD').value} mi loop`);};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&PLAN)closePlan();});
 // ---------- saved routes ----------
 let SAVED=null,WALKR=null;
@@ -494,11 +495,12 @@ function renderSaved(){const el=$('savedR');if(!el||!S)return;const C=ES.Cloud;
   if(!C.signedIn()){el.innerHTML=`<b>Saved routes</b><span class="note">Sign in above to save routes${DESK?' you plan with Plan route':''} and walk them later on your phone.</span>`;return;}
   if(SAVED===null){el.innerHTML='<b>Saved routes</b><span class="note">Loading…</span>';C.listRoutes().then(r=>{SAVED=r;renderSaved();}).catch(()=>{SAVED=[];renderSaved();});return;}
   el.innerHTML=`<b>Saved routes</b>`+(SAVED.length?SAVED.map((r,i)=>{const nw=ES.Progress.newMetres(r.route.p,S.segs)/1609.34;return `<div class="sr"><span>${esc(r.name)}<small class="note">${r.route.mi} mi · ${nw.toFixed(1)} mi new now · ${r.route.w.length/2} restrooms</small></span>
-    <button class="chip" data-s="${i}">Show</button>${DESK?'':`<button class="chip go" data-w="${i}">Walk it</button>`}<button class="chip" data-g="${i}">GPX</button><button class="chip" data-d="${i}" aria-label="Delete ${esc(r.name)}">Delete</button></div>`;}).join('')
+    <button class="chip" data-s="${i}">Show</button>${DESK?'':`<button class="chip go" data-w="${i}">Walk it</button>`}<button class="chip" data-g="${i}">GPX</button>${DESK?`<button class="chip" data-st="${i}">Save to Strava</button>`:''}<button class="chip" data-d="${i}" aria-label="Delete ${esc(r.name)}">Delete</button></div>`;}).join('')
    :`<span class="note">${DESK?'Use Plan route at the top to pick an area, then Save route.':'Plan a route on everystreet.city from a computer, or in the app, then save it.'}</span>`);
   el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const r=SAVED[+b.dataset.s].route;window.EveryStreet.setRoute(r.p);window.EveryStreet.focus(r.p[0],r.p[1],400,0.8);$('stage').scrollIntoView({behavior:'smooth',block:'center'});});
   el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{WALKR=SAVED[+b.dataset.w].route;window.EveryStreet.setRoute(WALKR.p);if(!ES.Cloud.signedIn())return openSign();startRec();});
   el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>gpxDownload(SAVED[+b.dataset.g].route.p,SAVED[+b.dataset.g].name));
+  el.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>toStrava(SAVED[+b.dataset.st].route.p,SAVED[+b.dataset.st].name));
   el.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';return;}const r=SAVED[+b.dataset.d];SAVED=SAVED.filter(x=>x!==r);renderSaved();try{await ES.Cloud.deleteRoute(r.id);}catch(e){}});}
 function startAt(x,y){const best={};for(const g of S.segs){const n=g[4];if(!n)continue;const c=g[5];for(let i=0;i<c.length-2;i+=2){const ax=c[i],ay=c[i+1],dx=c[i+2]-ax,dy=c[i+3]-ay,L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/L)),d=Math.hypot((ax+t*dx-x)*KX,ay+t*dy-y);if(!(d>=best[n]))best[n]=d;}}
   const nice=n=>n.toLowerCase().replace(/\b([a-z])/g,m=>m.toUpperCase()).replace(/\b(\d+)(St|Nd|Rd|Th)\b/g,(m,a,b)=>a+b.toLowerCase());
@@ -506,6 +508,9 @@ function startAt(x,y){const best={};for(const g of S.segs){const n=g[4];if(!n)co
 function gpxDownload(p,name){{const st=!/ from /.test(name)&&p.length>1?startAt(p[0],p[1]):'';if(st)name+=` from ${st}`;}name=name+',';const d=new Date(),iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;name=`${name} ${d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}`;let t='';for(let i=0;i<p.length;i+=2)t+=`<trkpt lat="${(p[i+1]/1e5+37.70).toFixed(6)}" lon="${(p[i]/1e5-122.52).toFixed(6)}"/>`;
   const gpx=`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Every Street" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${esc(name)}</name><trkseg>${t}</trkseg></trk></gpx>`;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gpx],{type:'application/gpx+xml'}));a.download=name.replace(/,? [A-Z][a-z]{2} \d+, \d{4}$/,'').replace(/[^A-Za-z0-9 ._-]/g,'').replace(/ +/g,'-').toLowerCase()+'-'+iso+'.gpx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+// Strava's API can't create routes, so: download the GPX and open Strava's route builder, where it takes a few clicks to import.
+function toStrava(p,name){const w=window.open('https://www.strava.com/maps/create?sport=Walk','_blank');gpxDownload(p,name);
+  alertBox(`${w?'Strava\u2019s route builder is open in a new tab, and the GPX is in your downloads.':'The GPX is in your downloads. Open strava.com/maps/create to import it.'} In Strava: click the upload icon at the top left of the map, choose the file, pick Walk, click Import GPX, then Save Route.`);}
 $('plSave').onclick=savePlan;
 {const a0=acct;acct=(m)=>{a0(m);if(!ES.Cloud.signedIn())SAVED=null;renderSaved();renderStrava();};}
 // ---------- Strava: walks recorded here upload to your Strava ----------
