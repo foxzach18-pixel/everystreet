@@ -531,7 +531,16 @@ async function sFinish(){const q=new URLSearchParams(location.search);if(!q.has(
 // Pull new on-foot Strava activities into the fog map: on load, when the tab comes back, and every 15 minutes.
 let sPulling=false;
 function sDecode(str){let i=0,lat=0,lng=0;const out=[];while(i<str.length){for(let k=0;k<2;k++){let sh=0,res=0,b;do{b=str.charCodeAt(i++)-63;res|=(b&31)<<sh;sh+=5;}while(b>=32);const d=res&1?~(res>>1):res>>1;if(k===0)lat+=d;else lng+=d;}out.push(Math.round((lng/1e5+122.52)*1e5),Math.round((lat/1e5-37.7)*1e5));}return out;}
-async function sPull(){if(sPulling||!sLoad())return;sPulling=true;
+// Signed in: the Every Street server keeps the Strava connection and adds new walks as Strava saves them,
+// even with nothing open. This asks it to catch up, links this browser's connection first if needed, then syncs down.
+async function sServer(){const C=ES.Cloud;if(!C.signedIn())return false;
+  const call=async()=>{const r=await fetch(C.FUNCTIONS+'/strava-hook',{method:'POST',headers:{'Content-Type':'application/json',apikey:C.PUBLIC_KEY,Authorization:'Bearer '+await C.accessToken()},body:JSON.stringify({action:'sync'})});return r.ok?r.json():null;};
+  let j=await call();if(!j)return false;
+  if(!j.linked){const t=sLoad();if(!t)return true;sStore({...t,...await sToken({refresh_token:t.refresh_token})});j=await call();if(!j)return false;}
+  await cloudSync();return true;}
+async function sPull(){if(sPulling)return;sPulling=true;
+  try{if(await sServer().catch(()=>false)){sPulling=false;return;}}catch(e){}
+  if(!sLoad()){sPulling=false;return;}
   try{const FOOT=['Walk','Run','Hike','TrailRun','VirtualRun'];const first=!ES.Progress.allWalks().some(w=>w.source==='strava');
     const after=first?0:Math.floor(Date.now()/1000)-30*86400;const out=[];
     for(let page=1;page<100;page++){const r=await fetch(`https://www.strava.com/api/v3/athlete/activities?after=${after}&per_page=200&page=${page}`,{headers:{Authorization:'Bearer '+await sAccess()}});
