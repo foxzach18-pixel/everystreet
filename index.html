@@ -565,6 +565,13 @@ async function sDisconnect(){try{await fetch('https://www.strava.com/oauth/deaut
 function gpxOf(ll,kind){const x=s=>s.replace(/[<&>]/g,'');let t='';for(const [la,lo,al,ts] of ll)t+=`<trkpt lat="${la.toFixed(7)}" lon="${lo.toFixed(7)}">${al!=null?`<ele>${al.toFixed(1)}</ele>`:''}<time>${new Date(ts).toISOString()}</time></trkpt>`;
   return `<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Every Street" xmlns="http://www.topografix.com/GPX/1/1"><metadata><time>${new Date(ll[0][3]).toISOString()}</time></metadata><trk><name>${x(kind)}</name><type>${x(kind.toLowerCase())}</type><trkseg>${t}</trkseg></trk></gpx>`;}
 async function stravaSend(r,kind,msg){if(!r.ll||r.ll.length<4)return;$('recS').textContent='Uploading to Strava…';
+  // signed in: the server uploads with the Strava connection it keeps, so any browser or phone works
+  if(ES.Cloud.signedIn()){try{const C=ES.Cloud;const res=await fetch(C.FUNCTIONS+'/strava-hook',{method:'POST',headers:{'Content-Type':'application/json',apikey:C.PUBLIC_KEY,Authorization:'Bearer '+await C.accessToken()},
+    body:JSON.stringify({action:'upload',gpx:gpxOf(r.ll,kind),name:`${kind} \u00b7 Every Street`,activity_type:{Walk:'walk',Run:'run',Hike:'hike'}[kind]||'walk',external_id:'everystreet-web-'+r.t0})});
+    const j=await res.json().catch(()=>({}));
+    if(j.uploaded){$('recS').textContent='Uploaded to Strava. It shows up there in a minute.';return;}
+    if(j.linked){$('recS').innerHTML=`${esc(j.error||'Strava upload failed')}. <a href="#" id="sRetry">Try again</a>`;$('sRetry').onclick=ev=>{ev.preventDefault();stravaSend(r,kind,msg);};return;}
+    if(!sLoad()){$('recS').innerHTML='Connect Strava once (in the Strava box below) and your walks will upload there on their own.';return;}}catch(e){}}
   try{const f=new FormData();f.append('file',new Blob([gpxOf(r.ll,kind)],{type:'application/gpx+xml'}),'walk.gpx');f.append('data_type','gpx');
     f.append('activity_type',{Walk:'walk',Run:'run',Hike:'hike'}[kind]||'walk');f.append('name',`${kind} \u00b7 Every Street`);f.append('external_id','everystreet-web-'+r.t0);
     const res=await fetch('https://www.strava.com/api/v3/uploads',{method:'POST',headers:{Authorization:'Bearer '+await sAccess()},body:f});
@@ -774,7 +781,7 @@ function stopRec(){if(POCKET)pocket(false);const r=REC;REC=null;if(!r)return;Eve
  ES.Progress.add([{id:'web:'+r.t0,date,name:KIND,source:'app',c:r.c}]);applyProgress();cloudSync();
  const gain=Math.min(r.m,Math.max(0,ES.Progress.totals(S.segs).metres-before));
  const msg=`Nice ${KIND.toLowerCase()}: ${fmtMi(r.m)} in ${hms(r.acc+(r.paused?0:Date.now()-r.since))}, ${fmtMi(gain)} of new streets.`;alertBox(msg);
- if(sLoad()&&localStorage.getItem('es_strava_auto')!=='off')stravaSend(r,KIND,msg);}
+ if((sLoad()||ES.Cloud.signedIn())&&localStorage.getItem('es_strava_auto')!=='off')stravaSend(r,KIND,msg);}
 $('aPause').onclick=pauseRec;
 $('aEnd').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){delete b.dataset.sure;stopRec();}else{b.dataset.sure=1;b.textContent='Tap again to end';setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent='End';}},3000);}};
 document.querySelectorAll('#act .kinds button').forEach(b=>b.onclick=()=>{KIND=b.dataset.k;document.querySelectorAll('#act .kinds button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
