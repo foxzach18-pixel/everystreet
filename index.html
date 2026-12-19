@@ -265,10 +265,20 @@ function paintColor(){const g=colC.getContext('2d'),k=[TS/DX,TS/DY],d=isDark();
   if(!bike){g.strokeStyle=d?'#efe2c4':'#8a6a45';g.lineWidth=TS/2600;g.beginPath();for(const s of S.segs)if(s[0])path(g,s[5],k);g.stroke();}
   paintRoute(g,k,TS/900);colT.needsUpdate=true;DIRTY=true;}
 let LIVE={segs:[],c:[]};
+// Fill the small leftover fog between streets you've walked (like the strip between two walked streets
+// a block apart): a closing (grow the cleared area by r pixels, then shrink it back by r). Gaps wider than
+// about 2r pixels (~60 m) stay, and nothing past the outside edge of where you've walked gets cleared.
+function closeGaps(g,n,r){g.filter='none';const im=g.getImageData(0,0,n,n),d=im.data,a=new Uint8Array(n*n),b=new Uint8Array(n*n);
+  for(let i=0;i<n*n;i++)a[i]=d[i*4];
+  const pass=(src,dst,mx,horiz)=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v=mx?0:255;for(let t=-r;t<=r;t++){const xx=horiz?x+t:x,yy=horiz?y:y+t;if(xx<0||yy<0||xx>=n||yy>=n)continue;const w=src[yy*n+xx];v=mx?(w>v?w:v):(w<v?w:v);}dst[y*n+x]=v;}};
+  pass(a,b,1,1);pass(b,a,1,0);pass(a,b,0,1);pass(b,a,0,0);
+  for(let i=0;i<n*n;i++){const v=a[i];if(v>d[i*4]){d[i*4]=d[i*4+1]=d[i*4+2]=v;}}
+  g.putImageData(im,0,0);g.filter='blur(3px)';}
 function paintMask(upto){const n=1024,g=maskC.getContext('2d'),k=[n/DX,n/DY];g.fillStyle='#000';g.fillRect(0,0,n,n);
   g.filter='blur(3px)';g.strokeStyle='#fff';g.lineCap=g.lineJoin='round';g.lineWidth=5;g.beginPath();
   if(!bike)for(const s of S.segs)if(s[0]&&(s[2]<0||upto===undefined))path(g,s[5],k);g.stroke();
   if(!bike&&LIVE.c.length>3){g.beginPath();for(const i of LIVE.segs)S.segs[i]&&path(g,S.segs[i][5],k);g.stroke();g.beginPath();g.moveTo(LIVE.c[0]*k[0],(DY-LIVE.c[1])*k[1]);for(let i=2;i<LIVE.c.length;i+=2)g.lineTo(LIVE.c[i]*k[0],(DY-LIVE.c[i+1])*k[1]);g.stroke();}
+  if(!bike)closeGaps(g,n,2);
   if(!bike&&BL){g.fillStyle='#fff';g.beginPath();for(const r of BL){g.moveTo(r[0]*k[0],(DY-r[1])*k[1]);for(let i=2;i<r.length;i+=2)g.lineTo(r[i]*k[0],(DY-r[i+1])*k[1]);g.closePath();}g.fill();}
   if(!bike&&upto!==undefined)walks(g,upto,k);g.filter='none';
   if(L&&L.parks){g.fillStyle='#fff';g.beginPath();L.parks.forEach(r=>ring(g,r[0],k));g.fill();}maskT.needsUpdate=true;DIRTY=true;}
