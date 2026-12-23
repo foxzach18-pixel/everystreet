@@ -41,6 +41,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 .pop .x{float:right;border:0;background:none;color:var(--ink);font-size:22px;min-width:44px;min-height:44px;cursor:pointer;margin:-10px -12px 0 0}
 .thumb{width:100%;aspect-ratio:160/112;border-radius:8px;background-color:#333;background-repeat:no-repeat;margin:8px 0}
 .pop ul{padding-left:18px;margin:6px 0;font-size:14px}
+.hfil{display:flex;flex-direction:column;gap:6px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px}
+.hfil .seg button{font-size:13px;padding:6px 12px;min-height:36px}
+.hfil select{font:600 13px Archivo,sans-serif;min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:4px 10px}
+.pop a.chip{text-decoration:none;display:inline-block}
+.hfil .note{font-size:12px;max-width:220px;text-align:right}
 .legend{position:absolute;left:16px;bottom:16px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink);background:var(--panel);border-radius:999px;padding:6px 14px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 main{padding:28px max(16px,calc(50% - 620px)) 48px;display:grid;gap:36px}
@@ -153,9 +158,16 @@ header #tag{margin:4px 0 0;color:var(--mute)}
   <button class="chip" id="tStairs" aria-pressed="true">Stairways</button>
   <button class="chip" id="tWC" aria-pressed="true">Restrooms</button>
   <button class="chip" id="tStory" aria-pressed="true">Street Stories</button>
+  <button class="chip" id="tHomes" aria-pressed="false">Homes for sale &amp; rent</button>
+  <div class="hfil" id="homeF" hidden>
+   <div class="seg" role="group" aria-label="Listing type" id="hKind"><button data-v="s" aria-pressed="false">For sale</button><button data-v="r" aria-pressed="false">For rent</button><button data-v="b" aria-pressed="true">Both</button></div>
+   <select id="hBeds" aria-label="Bedrooms"><option value="0">Any beds</option><option value="1">1+ beds</option><option value="2">2+ beds</option><option value="3">3+ beds</option><option value="4">4+ beds</option><option value="=0">Studios</option></select>
+   <select id="hMax" aria-label="Max price"></select>
+   <span class="note" id="hMsg"></span>
+  </div>
   <button class="chip" id="tTargets" aria-pressed="false">Show unwalked</button>
  </div>
- <div class="legend"><span><i style="background:#f4dca2"></i>Clear: walked</span><span><i style="background:#dfe4e9;border:1px solid #aab"></i>Fog: not yet</span><span><i style="background:#9fd3ea"></i>Historic photo</span><span><i style="background:#e4572e"></i>Stairway</span><span><i style="background:#3ccb7f"></i>Public restroom</span><span><i style="background:#7b5cd6"></i>Street Story</span></div>
+ <div class="legend"><span><i style="background:#f4dca2"></i>Clear: walked</span><span><i style="background:#dfe4e9;border:1px solid #aab"></i>Fog: not yet</span><span><i style="background:#9fd3ea"></i>Historic photo</span><span><i style="background:#e4572e"></i>Stairway</span><span><i style="background:#3ccb7f"></i>Public restroom</span><span><i style="background:#7b5cd6"></i>Street Story</span><span class="lgH" hidden><i style="background:#e07b26"></i>For sale</span><span class="lgH" hidden><i style="background:#c2449a"></i>For rent</span></div>
  <div class="pop" id="pop" role="dialog" aria-live="polite"><button class="x" id="px" aria-label="Close">×</button><div id="pbody"></div></div>
 </div>
 <main>
@@ -214,7 +226,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let S,P,ST,FG,WC,L,SS,DEM,BL,BASE,ALLB,ROWS=null;
 // crown holder for a neighborhood: top last-30-days share on the shared leaderboard, else you if you walked it
 function HOLD(z,mine){let best=null,bm=0;for(const r of ROWS||[]){const v=(r.hoods||{})[z];if(v&&v[1]>bm){bm=v[1];best=r.name;}}if(best)return best;return mine>0?'You':null;}
-let layers={photos:true,stairs:true,targets:false,wc:true,story:true},anim=null,bike=false;
+let layers={photos:true,stairs:true,targets:false,wc:true,story:true,homes:false},anim=null,bike=false;
 
 // ---------- geography: data units are (lon+122.52)*1e5, (lat-37.70)*1e5 ----------
 const KX=0.7903, U=10, EX=1.8;                       // 1 world unit = 10 m, hills x1.8
@@ -362,12 +374,13 @@ const v3=new THREE.Vector3();let W=0,H=0;
 function px(x,y,lift=1.2){v3.set(wx(x),hy(x,y)+lift,wz(y)).project(camera);return [(v3.x+1)/2*W,(1-v3.y)/2*H,v3.z];}
 function overlay(){oc.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);oc.clearRect(0,0,W,H);
   const d=camera.position.distanceTo(controls.target),z=1300/d;
-  const pin=(x,y,r,col,shape)=>{oc.beginPath();if(shape==='sq')oc.roundRect(x-r,y-r,2*r,2*r,r*.4);else if(shape==='tri'){oc.moveTo(x,y-r*1.2);oc.lineTo(x+r*1.1,y+r*.8);oc.lineTo(x-r*1.1,y+r*.8);oc.closePath();}else oc.arc(x,y,r,0,7);
+  const pin=(x,y,r,col,shape)=>{oc.beginPath();if(shape==='sq')oc.roundRect(x-r,y-r,2*r,2*r,r*.4);else if(shape==='house'){oc.moveTo(x,y-r*1.35);oc.lineTo(x+r*1.05,y-r*.35);oc.lineTo(x+r*1.05,y+r);oc.lineTo(x-r*1.05,y+r);oc.lineTo(x-r*1.05,y-r*.35);oc.closePath();}else if(shape==='tri'){oc.moveTo(x,y-r*1.2);oc.lineTo(x+r*1.1,y+r*.8);oc.lineTo(x-r*1.1,y+r*.8);oc.closePath();}else oc.arc(x,y,r,0,7);
     oc.shadowColor='rgba(0,0,0,.35)';oc.shadowBlur=4;oc.shadowOffsetY=1.5;oc.fillStyle=col;oc.fill();oc.shadowColor='transparent';oc.lineWidth=1.5;oc.strokeStyle='#fff';oc.stroke();};
   const at=(x,y,f)=>{const p=px(x,y);if(p[2]<1&&p[0]>-20&&p[1]>-20&&p[0]<W+20&&p[1]<H+20)f(p[0],p[1]);};
   if(layers.photos&&P&&z>4)for(const p of P)at((p[1]+122.52)*1e5,(p[0]-37.70)*1e5,(a,b)=>pin(a,b,z>7?5:3.5,'#5aa9cf'));
   if(layers.stairs&&ST&&z>1.4)for(const s of ST)at((s.lon+122.52)*1e5,(s.lat-37.70)*1e5,(a,b)=>pin(a,b,z>3?5.5:4,'#e4572e','tri'));
   if(layers.wc&&WC&&z>1.4)for(const w of WC)at((w.lon+122.52)*1e5,(w.lat-37.70)*1e5,(a,b)=>pin(a,b,z>3?5.5:4,'#2fb36f','sq'));
+  if(layers.homes&&HV&&z>1.6)for(const h of HV)at((h.lon+122.52)*1e5,(h.lat-37.70)*1e5,(a,b)=>pin(a,b,z>3?6:4.5,h.t==='s'?'#e07b26':'#c2449a','house'));
   if(layers.story&&SS&&z>1.1)for(const st of SS)if(st.kind!=='name')for(const q of st.pts)at((q[0]+122.52)*1e5,(q[1]-37.70)*1e5,(a,b)=>pin(a,b,st.kind==='hood'?7:(z>2?5.5:4),'#7b5cd6'));
   if(L&&z>1.2){oc.font=`600 ${z>3?14:12}px Archivo,sans-serif`;oc.textAlign='center';oc.lineWidth=3.5;oc.lineJoin='round';
     for(const [n,lx,ly] of L.labels)at(lx,ly,(a,b)=>{oc.strokeStyle='rgba(255,255,255,.9)';oc.fillStyle='#1d2228';oc.strokeText(n,a,b-10);oc.fillText(n,a,b-10);});}
@@ -431,8 +444,10 @@ function pick(x,y){let best=null,bd=14*14;
  if(layers.wc&&WC)for(const w of WC){const [a,b]=px((w.lon+122.52)*1e5,(w.lat-37.70)*1e5);const d=(a-x)**2+(b-y)**2;if(d<bd){bd=d;best={k:'w',v:w};}}
  if(layers.story&&SS)for(const st of SS)if(st.kind!=='name')for(const q of st.pts){const [a,b]=px((q[0]+122.52)*1e5,(q[1]-37.70)*1e5);const d=(a-x)**2+(b-y)**2;if(d<bd){bd=d;best={k:'t',v:st};}}
  if(layers.photos&&P)for(const p of P){const [a,b]=px((p[1]+122.52)*1e5,(p[0]-37.70)*1e5);const d=(a-x)**2+(b-y)**2;if(d<bd){bd=d;best={k:'p',v:p};}}
+ if(layers.homes&&HV)for(const v of HV){const [a,b]=px((v.lon+122.52)*1e5,(v.lat-37.70)*1e5);const d=(a-x)**2+(b-y)**2;if(d<bd){bd=d;best={k:'h',v};}}
  if(!best)return;let h='';
- if(best.k==='s'){const s=best.v;h=`<h3>${esc(s.name)}</h3><p class="note">${esc(s.hood)} · ${s.flights} flight${s.flights>1?'s':''}${s.steps?` · ${s.steps} steps`:''}</p><p>Stairway quest: climb it on foot to tick it off.</p>`;}
+ if(best.k==='h')h=homeCard(best.v);
+ else if(best.k==='s'){const s=best.v;h=`<h3>${esc(s.name)}</h3><p class="note">${esc(s.hood)} · ${s.flights} flight${s.flights>1?'s':''}${s.steps?` · ${s.steps} steps`:''}</p><p>Stairway quest: climb it on foot to tick it off.</p>`;}
  else if(best.k==='t'){const st=best.v;h=`<h3>${esc(st.title)}</h3><p class="note">Street Story · ${st.kind==='hood'?'plays as you enter the neighborhood':'plays as you walk this street'}</p><p>${esc(st.text)}</p><p><button class="chip go" id="say">Listen</button> <a href="${esc(st.url)}">Source: Wikipedia</a></p>`;}
  else if(best.k==='w'){const w=best.v;h=`<h3>${esc(w.name)}</h3><p class="note">Public restroom${w.hours?' · '+esc(w.hours):''}${w.wheelchair==='yes'?' · wheelchair accessible':''}${w.fee==='yes'?' · fee':''}</p><p>Shown on any route that passes within a block.</p>`;}
  else{const p=best.v;const photos=p[3];
@@ -589,7 +604,34 @@ function renderStrava(){const el=$('stravaBox');if(!el)return;const t=sLoad();
 $('px').onclick=()=>$('pop').classList.remove('on');
 
 function tog(id,key){const b=$(id);b.onclick=()=>{layers[key]=!layers[key];b.setAttribute('aria-pressed',layers[key]);};}
-tog('tPhotos','photos');tog('tStairs','stairs');tog('tTargets','targets');tog('tWC','wc');tog('tStory','story');
+tog('tPhotos','photos');
+// ---------- homes for sale & rent (RentCast via our server; details link to Zillow) ----------
+let HM=null,HV=null,HLOAD=null;
+const HF=(()=>{let f={k:'b',beds:'0',max:'0'};try{Object.assign(f,JSON.parse(localStorage.getItem('es_homes')||'{}'));}catch(e){}return f;})();
+const SALE_MAX=[0,750e3,1e6,1.5e6,2e6,3e6,5e6],RENT_MAX=[0,2500,3500,4500,6000,8000,12000];
+const money=n=>n==null?'':n>=1e6?'$'+(+(n/1e6).toFixed(2))+'M':'$'+Math.round(n).toLocaleString('en-US');
+function homeFilter(){const bd=HF.beds,mx=+HF.max;
+  HV=HM?HM.filter(h=>(HF.k==='b'||h.t===HF.k)&&(bd==='=0'?h.bd===0:(+bd===0||(h.bd||0)>=+bd))&&(!mx||HF.k==='b'||(h.p!=null&&h.p<=mx))):null;
+  try{localStorage.setItem('es_homes',JSON.stringify(HF));}catch(e){}
+  if(HV)$('hMsg').textContent=`${HV.length.toLocaleString('en-US')} ${HV.length===1?'home':'homes'} · zoom in and tap one`;}
+function homeUI(){document.querySelectorAll('#hKind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===HF.k));
+  const list=HF.k==='s'?SALE_MAX:HF.k==='r'?RENT_MAX:[0],sel=$('hMax');
+  if(!list.includes(+HF.max))HF.max='0';
+  sel.innerHTML=list.map(v=>`<option value="${v}">${v?'Up to '+money(v)+(HF.k==='r'?'/mo':''):'Any price'}</option>`).join('');
+  sel.value=HF.max;sel.hidden=HF.k==='b';$('hBeds').value=HF.beds;}
+async function homeLoad(){if(HM||HLOAD)return HLOAD;$('hMsg').textContent='Loading homes…';
+  HLOAD=(async()=>{try{const C=ES.Cloud;const r=await fetch(C.FUNCTIONS+'/listings',{headers:{apikey:C.PUBLIC_KEY,Authorization:'Bearer '+C.PUBLIC_KEY}});
+    const j=await r.json();if(!r.ok)throw new Error(j.error||'Couldn\u2019t load homes.');HM=j.homes||[];homeFilter();}
+   catch(x){$('hMsg').textContent=x.message||'Couldn\u2019t load homes.';}finally{HLOAD=null;}})();return HLOAD;}
+function zillowURL(h){return 'https://www.zillow.com/homes/'+encodeURIComponent(h.a.replace(/\s+/g,'-')).replace(/%2C/g,',')+'_rb/';}
+function homeCard(h){const rent=h.t==='r',facts=[h.bd!=null?(h.bd===0?'Studio':h.bd+' bd'):'',h.ba!=null?h.ba+' ba':'',h.sf?h.sf.toLocaleString('en-US')+' sq ft':''].filter(Boolean).join(' · ');
+  const more=[h.ty,h.yr?'Built '+h.yr:'',h.lot?h.lot.toLocaleString('en-US')+' sq ft lot':'',h.hoa?'HOA '+money(h.hoa)+'/mo':'',h.dom!=null?h.dom+' day'+(h.dom===1?'':'s')+' on market':'',(!rent&&h.p&&h.sf)?money(h.p/h.sf)+'/sq ft':''].filter(Boolean);
+  return `<h3>${h.p!=null?money(h.p)+(rent?'/mo':''):(rent?'For rent':'For sale')}</h3><p class="note">${rent?'For rent':'For sale'} · ${esc(h.a)}</p>${facts?`<p><b>${esc(facts)}</b></p>`:''}${more.length?`<p>${more.map(esc).join(' · ')}</p>`:''}
+  <p><a class="chip go" href="${esc(zillowURL(h))}" target="_blank" rel="noopener">See it on Zillow</a></p><p class="note">Listing data from RentCast${h.ld?' · listed '+esc(h.ld):''}. Check Zillow for photos and the latest status.</p>`;}
+$('tHomes').onclick=()=>{layers.homes=!layers.homes;$('tHomes').setAttribute('aria-pressed',layers.homes);$('homeF').hidden=!layers.homes;
+  document.querySelectorAll('.lgH').forEach(e=>e.hidden=!layers.homes);if(layers.homes){homeUI();HM?homeFilter():homeLoad();}};
+document.querySelectorAll('#hKind button').forEach(b=>b.onclick=()=>{HF.k=b.dataset.v;homeUI();homeFilter();});
+$('hBeds').onchange=e=>{HF.beds=e.target.value;homeFilter();};$('hMax').onchange=e=>{HF.max=e.target.value;homeFilter();};tog('tStairs','stairs');tog('tTargets','targets');tog('tWC','wc');tog('tStory','story');
 
 function setWing(b){bike=b;$('wFoot').setAttribute('aria-pressed',!b);$('wBike').setAttribute('aria-pressed',b);stats();redraw();}
 $('wFoot').onclick=()=>setWing(false);$('wBike').onclick=()=>setWing(true);
