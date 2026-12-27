@@ -146,6 +146,7 @@ header #tag{margin:4px 0 0;color:var(--mute)}
  <div class="plan" id="plan" hidden><div class="pbox" id="pbox" hidden></div>
   <div class="pbar"><b id="plT">Drag across the map to pick the area you want to walk</b>
    <label for="plD">Distance <input type="range" id="plD" min="1" max="100" step="0.5" value="3"> <input type="number" id="plDn" min="0.5" max="200" step="0.1" value="3" inputmode="decimal" aria-label="Distance in miles"> mi</label>
+   <span class="seg" id="plStyle" role="group" aria-label="Route style"><button data-v="greedy" aria-pressed="false" title="The most new streets for the distance">Most new</button><button data-v="tight" aria-pressed="true" title="One compact patch, missing as few new streets as possible">Tight</button></span>
    <label><input type="checkbox" id="plLoop" checked> End where I start</label>
    <span class="seg" id="plMode" role="group" aria-label="Map mode" hidden><button data-m="shape" aria-pressed="true">Shape route</button><button data-m="pan" aria-pressed="false">Move map</button></span><button class="chip" id="plClr" hidden>Undo changes</button>
    <span class="note" id="plHelp" hidden></span>
@@ -457,6 +458,9 @@ function closePlan(){PLAN=false;PL=null;PLM='shape';document.body.classList.remo
 // After a route is suggested: 'shape' mode edits it (drag pins, corners, the box, or the route line to bend it;
 // tap a street to avoid it, tap it again to allow it), 'pan' mode moves the map normally.
 let PLM='shape',drag=null;const HIT=18;
+let PLSTY=(()=>{try{return localStorage.getItem('es_plan_style')||'tight';}catch(e){return 'tight';}})();
+function styleUI(){document.querySelectorAll('#plStyle button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===PLSTY));}styleUI();
+document.querySelectorAll('#plStyle button').forEach(b=>b.onclick=()=>{PLSTY=b.dataset.v;try{localStorage.setItem('es_plan_style',PLSTY);}catch(e){}styleUI();runPlan();});
 function planUI(){const on=!!(PL&&PL.plan);$('plMode').hidden=!on;document.body.classList.toggle('pan',on&&PLM==='pan');document.body.classList.toggle('shape',on&&PLM==='shape');
   document.querySelectorAll('#plMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===PLM));
   controls.enabled=!PLAN||(on&&PLM==='pan');$('plClr').hidden=!(on&&((PL.vias&&PL.vias.length)||(PL.avoid&&PL.avoid.size)));
@@ -506,7 +510,7 @@ function runPlan(){if(!PL)return;PL.vias=PL.vias||[];PL.avoid=PL.avoid||new Set(
   if(!loop&&!PL.b){const far=poly.reduce((f,q)=>Math.hypot((q[0]-PL.a[0])*KX,q[1]-PL.a[1])>Math.hypot((f[0]-PL.a[0])*KX,f[1]-PL.a[1])?q:f,poly[0]);PL.b=[(PL.a[0]+far[0])/2,(PL.a[1]+far[1])/2];}
   const st=RP.nearestNode(PL.a[0],PL.a[1]),en=loop?st:RP.nearestNode(PL.b[0],PL.b[1]);
   const pts=[st,...PL.vias.map(v=>RP.nearestNode(v[0],v[1])),en];
-  const pl=RP.planVia&&PL.vias.length?RP.planVia(pts,mi*1609.34,i=>!!inA[i]):RP.plan(st,en,mi*1609.34,i=>!!inA[i]);PL.plan=pl;const n=pl.p.length;PL.a=pl.p.slice(0,2);if(!loop)PL.b=pl.p.slice(n-2);
+  const pl=RP.planMode?RP.planMode(PLSTY,pts,mi*1609.34,i=>!!inA[i]):RP.plan(st,en,mi*1609.34,i=>!!inA[i]);PL.plan=pl;const n=pl.p.length;PL.a=pl.p.slice(0,2);if(!loop)PL.b=pl.p.slice(n-2);
   window.EveryStreet.setRoute(pl.p);
   if(!PL.framed){PL.framed=1;const xs=poly.map(q=>q[0]*KX),ys=poly.map(q=>q[1]),span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));window.EveryStreet.focus(cx,cy,Math.max(120,span/U*1.5),0.75);}
   $('plT').textContent=`${(pl.total/1609.34).toFixed(1)} mi ${loop?'loop':'route'} · ${(pl.fresh/1609.34).toFixed(1)} mi of new streets`+(pl.total<mi*1609.34*.8?' \u00b7 drag a bigger area for a longer route':'');$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=$('plStrava').hidden=false;$('plSave').textContent='Save route';$('plSave').disabled=false;planUI();}
