@@ -73,6 +73,9 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .plan .pbar b{font:800 18px "Archivo Narrow",Archivo,sans-serif;margin-right:auto}
 .plan label{display:flex;gap:8px;align-items:center;font:600 14px Archivo,sans-serif}.plan input[type=range]{width:240px;accent-color:#2f8fe0}
 .plan .chip.go{background:var(--sun);color:#1d2228;border-color:transparent}
+#plDn{width:68px;font:600 14px Archivo,sans-serif;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+#plHelp{flex-basis:100%;font-size:13px}
+body.planning.pan #gl{cursor:grab}body.planning.shape #gl{cursor:default}
 .pbox{position:absolute;border:2px dashed #2f8fe0;background:#2f8fe022;border-radius:6px;pointer-events:none}.pbox[hidden]{display:none}
 body.planning #gl{cursor:crosshair}body.planning .pop,body.planning .tools,body.planning .hud{display:none}
 .sr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}.sr:first-of-type{border-top:0}.sr span{margin-right:auto}.sr .note{display:block}
@@ -142,8 +145,10 @@ header #tag{margin:4px 0 0;color:var(--mute)}
  <button class="locb" id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21 3 3 10.5l7.2 2.3L12.5 20z"/></svg></button>
  <div class="plan" id="plan" hidden><div class="pbox" id="pbox" hidden></div>
   <div class="pbar"><b id="plT">Drag across the map to pick the area you want to walk</b>
-   <label for="plD">Distance <input type="range" id="plD" min="1" max="100" step="0.5" value="3"> <span id="plDv">3 mi</span></label>
+   <label for="plD">Distance <input type="range" id="plD" min="1" max="100" step="0.5" value="3"> <input type="number" id="plDn" min="0.5" max="200" step="0.1" value="3" inputmode="decimal" aria-label="Distance in miles"> mi</label>
    <label><input type="checkbox" id="plLoop" checked> End where I start</label>
+   <span class="seg" id="plMode" role="group" aria-label="Map mode" hidden><button data-m="shape" aria-pressed="true">Shape route</button><button data-m="pan" aria-pressed="false">Move map</button></span><button class="chip" id="plClr" hidden>Undo changes</button>
+   <span class="note" id="plHelp" hidden></span>
    <button class="chip go" id="plSave" hidden>Save route</button><button class="chip" id="plGo" hidden>Download GPX</button><button class="chip" id="plStrava" hidden title="Downloads the GPX and opens Strava’s route builder">Save to Strava</button><button class="chip" id="plRe" hidden>Pick a new area</button><button class="chip" id="plX">Close</button></div></div>
  <canvas id="gl" aria-label="3D fog map of San Francisco city streets"></canvas><canvas id="ov" aria-hidden="true"></canvas><div class="vig"></div>
  <div id="load">Loading the city… <span id="lp"></span></div>
@@ -204,6 +209,7 @@ header #tag{margin:4px 0 0;color:var(--mute)}
  <p class="note">Street data: DataSF Streets (active, city-maintained). Walk data: your own files, kept in this browser. Historic photos: San Francisco Public Library collection, located by OldSF. Stairways and restrooms: OpenStreetMap contributors. Street Stories: adapted from Wikipedia (CC BY-SA).</p>
 </main>
 <script src="es.js"></script>
+<script src="planner.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -447,45 +453,81 @@ function toData(sx,sy){ray.setFromCamera(new THREE.Vector2(sx/W*2-1,-(sy/H)*2+1)
 function openPlan(){PLAN=true;PL=null;document.body.classList.add('planning');$('plan').hidden=false;controls.enabled=false;
   $('plT').textContent='Drag across the map to pick the area you want to walk. You can move the start after.';$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=$('plStrava').hidden=true;
   $('stage').scrollIntoView({behavior:'smooth',block:'center'});}
-function closePlan(){PLAN=false;PL=null;document.body.classList.remove('planning');$('plan').hidden=true;$('pbox').hidden=true;controls.enabled=true;window.EveryStreet.setRoute(null);}
-function hitPin(x,y){if(!PL||!PL.plan)return null;const loop=$('plLoop').checked;
-  for(const k of loop?['a']:['b','a']){const q=PL[k];if(!q)continue;const [a,b]=px(q[0],q[1]);if((a-x)**2+(b-y)**2<18*18)return k;}return null;}
-let drag=null;
+function closePlan(){PLAN=false;PL=null;PLM='shape';document.body.classList.remove('planning','pan','shape');$('plMode').hidden=$('plClr').hidden=$('plHelp').hidden=true;$('plan').hidden=true;$('pbox').hidden=true;controls.enabled=true;window.EveryStreet.setRoute(null);}
+// After a route is suggested: 'shape' mode edits it (drag pins, corners, the box, or the route line to bend it;
+// tap a street to avoid it, tap it again to allow it), 'pan' mode moves the map normally.
+let PLM='shape',drag=null;const HIT=18;
+function planUI(){const on=!!(PL&&PL.plan);$('plMode').hidden=!on;document.body.classList.toggle('pan',on&&PLM==='pan');document.body.classList.toggle('shape',on&&PLM==='shape');
+  document.querySelectorAll('#plMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===PLM));
+  controls.enabled=!PLAN||(on&&PLM==='pan');$('plClr').hidden=!(on&&((PL.vias&&PL.vias.length)||(PL.avoid&&PL.avoid.size)));
+  $('plHelp').hidden=!on;$('plHelp').textContent=PLM==='pan'?'Move and zoom the map. Pick Shape route to edit again.':'Drag the pins, the corners or the box. Drag the blue line to bend the route. Tap a street to avoid it, tap it again to allow it.';}
+document.querySelectorAll('#plMode button').forEach(b=>b.onclick=()=>{PLM=b.dataset.m;planUI();});
+$('plClr').onclick=()=>{if(!PL)return;PL.vias=[];PL.avoid=new Set();runPlan();};
+const near=(q,x,y)=>{if(!q)return false;const [a,b,z]=px(q[0],q[1]);return z<1&&(a-x)**2+(b-y)**2<HIT*HIT;};
+function segHit(x,y,only){let best=-1,bd=12*12;const segs=S.segs;
+  for(const i of only){const c=segs[i][5];let pr=null;for(let k=0;k<c.length;k+=2){const p=px(c[k],c[k+1],.5);if(pr&&p[2]<1){const dx=p[0]-pr[0],dy=p[1]-pr[1],L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-pr[0])*dx+(y-pr[1])*dy)/L)),d=(pr[0]+t*dx-x)**2+(pr[1]+t*dy-y)**2;if(d<bd){bd=d;best=i;}}pr=p;}}
+  return best;}
+function routeHit(x,y){const p=PL.plan.p;let pr=null;for(let i=0;i<p.length;i+=2){const s=px(p[i],p[i+1]);if(pr&&s[2]<1){const dx=s[0]-pr[0],dy=s[1]-pr[1],L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-pr[0])*dx+(y-pr[1])*dy)/L));if((pr[0]+t*dx-x)**2+(pr[1]+t*dy-y)**2<12*12)return true;}pr=s;}return false;}
+function routeIdx(q){const p=PL.plan.p;let bi=0,bd=Infinity;for(let i=0;i<p.length;i+=2){const d=Math.hypot((p[i]-q[0])*KX,p[i+1]-q[1]);if(d<bd){bd=d;bi=i;}}return bi;}
+function hitPlan(x,y){const loop=$('plLoop').checked;
+  for(let i=PL.vias.length-1;i>=0;i--)if(near(PL.vias[i],x,y))return {k:'via',i};
+  if(!loop&&near(PL.b,x,y))return {k:'b'};if(near(PL.a,x,y))return {k:'a'};
+  for(let i=0;i<4;i++)if(near(PL.poly[i],x,y))return {k:'corner',i};
+  if(PL.avoid.size){const i=segHit(x,y,PL.avoid);if(i>=0)return {k:'seg',i};}
+  if(routeHit(x,y))return {k:'line',x,y};
+  const q=toData(x,y);if(q&&inPoly(q[0],q[1],PL.poly))return {k:'box',from:q,poly:PL.poly.map(v=>v.slice()),a:PL.a&&PL.a.slice(),b:PL.b&&PL.b.slice(),vias:PL.vias.map(v=>v.slice())};
+  return null;}
 function planDown(e){const r=gl.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-  if(PL&&PL.plan){const k=hitPin(x,y);if(!k)return;drag=k;controls.enabled=false;gl.setPointerCapture(e.pointerId);return;}
+  if(PL&&PL.plan){if(PLM==='pan')return;const h=hitPlan(x,y);if(!h)return;drag=h;drag.sx=x;drag.sy=y;gl.setPointerCapture(e.pointerId);return;}
   pd=[x,y];gl.setPointerCapture(e.pointerId);const b=$('pbox');b.hidden=false;Object.assign(b.style,{left:x+'px',top:y+'px',width:0,height:0});}
 gl.addEventListener('pointermove',e=>{if(!PLAN)return;const r=gl.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-  if(drag){const q=toData(x,y);if(q)PL[drag]=q;return;}
-  if(!pd){gl.style.cursor=hitPin(x,y)?'grab':'';return;}
+  if(drag){const moved=Math.hypot(x-drag.sx,y-drag.sy)>6;if(!moved&&!drag.moved)return;drag.moved=true;const q=toData(x,y);if(!q)return;
+    if(drag.k==='line'){const at=routeIdx(q);let ins=PL.vias.length;for(let i=0;i<PL.vias.length;i++)if(routeIdx(PL.vias[i])>at){ins=i;break;}PL.vias.splice(ins,0,q);drag={k:'via',i:ins,moved:true,sx:x,sy:y};}
+    else if(drag.k==='via')PL.vias[drag.i]=q;else if(drag.k==='a'||drag.k==='b')PL[drag.k]=q;else if(drag.k==='corner')PL.poly[drag.i]=q;
+    else if(drag.k==='box'){const dx=q[0]-drag.from[0],dy=q[1]-drag.from[1],mv=v=>v&&[v[0]+dx,v[1]+dy];PL.poly=drag.poly.map(mv);PL.a=mv(drag.a);PL.b=mv(drag.b);PL.vias=drag.vias.map(mv);}
+    DIRTY=true;return;}
+  if(!pd){if(PL&&PL.plan&&PLM==='shape'){const h=hitPlan(x,y);gl.style.cursor=!h?'':h.k==='line'||h.k==='seg'?'pointer':'grab';}else gl.style.cursor='';return;}
   Object.assign($('pbox').style,{left:Math.min(x,pd[0])+'px',top:Math.min(y,pd[1])+'px',width:Math.abs(x-pd[0])+'px',height:Math.abs(y-pd[1])+'px'});});
-function planUp(e){if(drag){drag=null;controls.enabled=true;runPlan();return;}
+function planUp(e){if(drag){const d=drag;drag=null;const r=gl.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    if(!d.moved){ // a tap: avoid (or allow again) the street under it
+      if(d.k==='seg'){PL.avoid.delete(d.i);runPlan();}
+      else if(d.k==='line'){const i=segHit(x,y,PL.inArea||[]);if(i>=0){PL.avoid.add(i);runPlan();}}
+      return;}
+    runPlan();return;}
   if(!pd)return;const r=gl.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,a=pd;pd=null;$('pbox').hidden=true;
   if(Math.abs(x-a[0])<20||Math.abs(y-a[1])<20)return;
-  const poly=[[a[0],a[1]],[x,a[1]],[x,y],[a[0],y]].map(q=>toData(q[0],q[1]));if(poly.some(q=>!q))return;PL={poly};runPlan();}
-function runPlan(){if(!PL)return;const poly=PL.poly,segs=S.segs,inA=new Uint8Array(segs.length),loop=$('plLoop').checked;let open=0,cx=0,cy=0;
+  const poly=[[a[0],a[1]],[x,a[1]],[x,y],[a[0],y]].map(q=>toData(q[0],q[1]));if(poly.some(q=>!q))return;PL={poly,vias:[],avoid:new Set()};PLM='shape';runPlan();}
+function runPlan(){if(!PL)return;PL.vias=PL.vias||[];PL.avoid=PL.avoid||new Set();const poly=PL.poly,segs=S.segs,inA=new Uint8Array(segs.length),loop=$('plLoop').checked;let open=0,cx=0,cy=0;const ins=[];
   poly.forEach(q=>{cx+=q[0]/4;cy+=q[1]/4;});
-  segs.forEach((s,i)=>{const c=s[5],m=(c.length>>2)<<1;if(inPoly(c[m],c[m+1],poly)){inA[i]=1;if(!s[0])open++;}});
-  if(!open){window.EveryStreet.setRoute(null);PL.plan=null;$('plT').textContent=inA.some(v=>v)?'You’ve walked every street in that area. Try another spot.':'No city streets there. Try another spot.';$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=$('plStrava').hidden=true;return;}
-  ES.Planner.buildGraph(segs);const mi=+$('plD').value;
+  segs.forEach((s,i)=>{const c=s[5],m=(c.length>>2)<<1;if(inPoly(c[m],c[m+1],poly)){ins.push(i);if(PL.avoid.has(i))return;inA[i]=1;if(!s[0])open++;}});PL.inArea=ins;
+  if(!open){window.EveryStreet.setRoute(null);PL.plan=null;$('plT').textContent=inA.some(v=>v)?'You’ve walked every street in that area. Try another spot.':'No city streets there. Try another spot.';$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=$('plStrava').hidden=true;planUI();return;}
+  const RP=window.RoutePlanner||ES.Planner;RP.buildGraph(PL.avoid.size?segs.map((s,i)=>PL.avoid.has(i)?[s[0],s[1],s[2],s[3],s[4],[]]:s):segs);const mi=Math.max(0.5,+$('plDn').value||+$('plD').value);
   if(!PL.a)PL.a=[cx,cy];
   if(!loop&&!PL.b){const far=poly.reduce((f,q)=>Math.hypot((q[0]-PL.a[0])*KX,q[1]-PL.a[1])>Math.hypot((f[0]-PL.a[0])*KX,f[1]-PL.a[1])?q:f,poly[0]);PL.b=[(PL.a[0]+far[0])/2,(PL.a[1]+far[1])/2];}
-  const st=ES.Planner.nearestNode(PL.a[0],PL.a[1]),en=loop?st:ES.Planner.nearestNode(PL.b[0],PL.b[1]);
-  const pl=ES.Planner.plan(st,en,mi*1609.34,i=>!!inA[i]);PL.plan=pl;const n=pl.p.length;PL.a=pl.p.slice(0,2);if(!loop)PL.b=pl.p.slice(n-2);
-  window.EveryStreet.setRoute(pl.p);controls.enabled=true;
+  const st=RP.nearestNode(PL.a[0],PL.a[1]),en=loop?st:RP.nearestNode(PL.b[0],PL.b[1]);
+  const pts=[st,...PL.vias.map(v=>RP.nearestNode(v[0],v[1])),en];
+  const pl=RP.planVia&&PL.vias.length?RP.planVia(pts,mi*1609.34,i=>!!inA[i]):RP.plan(st,en,mi*1609.34,i=>!!inA[i]);PL.plan=pl;const n=pl.p.length;PL.a=pl.p.slice(0,2);if(!loop)PL.b=pl.p.slice(n-2);
+  window.EveryStreet.setRoute(pl.p);
   if(!PL.framed){PL.framed=1;const xs=poly.map(q=>q[0]*KX),ys=poly.map(q=>q[1]),span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));window.EveryStreet.focus(cx,cy,Math.max(120,span/U*1.5),0.75);}
-  $('plT').textContent=`${(pl.total/1609.34).toFixed(1)} mi ${loop?'loop':'route'} · ${(pl.fresh/1609.34).toFixed(1)} mi of new streets`+(pl.total<mi*1609.34*.8?' \u00b7 drag a bigger area for a longer route':'');$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=$('plStrava').hidden=false;$('plSave').textContent='Save route';$('plSave').disabled=false;}
+  $('plT').textContent=`${(pl.total/1609.34).toFixed(1)} mi ${loop?'loop':'route'} · ${(pl.fresh/1609.34).toFixed(1)} mi of new streets`+(pl.total<mi*1609.34*.8?' \u00b7 drag a bigger area for a longer route':'');$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=$('plStrava').hidden=false;$('plSave').textContent='Save route';$('plSave').disabled=false;planUI();}
 function pin(g,q,fill,label){const [x,y]=px(q[0],q[1]);g.fillStyle=fill;g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(x,y,10,0,7);g.fill();g.stroke();
   g.font='700 13px Archivo,sans-serif';g.lineWidth=4;g.strokeStyle=isDark()?'#1d2228':'#fff';g.strokeText(label,x+15,y+4);g.fillStyle=isDark()?'#fff':'#1d2228';g.fillText(label,x+15,y+4);}
 function planOverlay(){if(!PLAN||!PL||!PL.poly)return;const g=oc;g.save();g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
   const q=PL.poly.map(p=>px(p[0],p[1],0));g.strokeStyle='#2f8fe0';g.lineWidth=2;g.setLineDash([8,6]);g.fillStyle='#2f8fe014';g.beginPath();q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();g.stroke();g.setLineDash([]);
-  if(PL.plan&&!drag){const p=PL.plan.p;g.lineCap=g.lineJoin='round';g.beginPath();for(let i=0;i<p.length;i+=2){const [x,y]=px(p[i],p[i+1]);i?g.lineTo(x,y):g.moveTo(x,y);}
+  if(PL.plan&&!(drag&&drag.moved)){const p=PL.plan.p;g.lineCap=g.lineJoin='round';g.beginPath();for(let i=0;i<p.length;i+=2){const [x,y]=px(p[i],p[i+1]);i?g.lineTo(x,y):g.moveTo(x,y);}
    g.strokeStyle='#ffffffcc';g.lineWidth=7;g.stroke();g.strokeStyle='#2f8fe0';g.lineWidth=4;g.stroke();}
+  if(PL.avoid&&PL.avoid.size){g.lineCap='round';for(const i of PL.avoid){const c=S.segs[i][5];g.beginPath();for(let k=0;k<c.length;k+=2){const [x,y]=px(c[k],c[k+1],.5);k?g.lineTo(x,y):g.moveTo(x,y);}
+    g.strokeStyle='#ffffffcc';g.lineWidth=7;g.stroke();g.strokeStyle='#e4572e';g.lineWidth=4;g.setLineDash([6,5]);g.stroke();g.setLineDash([]);}}
+  const dot=(v,r)=>{const [x,y,z]=px(v[0],v[1],0);if(z>=1)return;g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#2f8fe0';g.fill();g.lineWidth=2.5;g.strokeStyle='#fff';g.stroke();};
+  if(PL.plan&&PLM==='shape'){for(const v of PL.poly)dot(v,7);for(const v of PL.vias||[])dot(v,6);}
   const loop=$('plLoop').checked;
   if(PL.plan&&!loop&&PL.b)pin(g,PL.b,'#1d2228','Finish');
   if(PL.plan&&PL.a)pin(g,PL.a,'#2fb36b',loop?'Start & finish':'Start');g.restore();}
 $('plLoop').onchange=()=>{if(PL)PL.b=null;runPlan();};
-$('plD').oninput=()=>{$('plDv').textContent=$('plD').value+' mi';};$('plD').onchange=runPlan;
-$('plRe').onclick=()=>{PL=null;controls.enabled=false;window.EveryStreet.setRoute(null);$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=$('plStrava').hidden=true;$('plT').textContent='Drag across the map to pick the area you want to walk';};
+$('plD').oninput=()=>{$('plDn').value=$('plD').value;};$('plD').onchange=runPlan;
+$('plDn').onchange=()=>{let v=Math.round(Math.min(200,Math.max(0.5,+$('plDn').value||3))*10)/10;$('plDn').value=v;$('plD').value=Math.min(100,Math.max(1,v));runPlan();};
+$('plDn').onkeydown=e=>{if(e.key==='Enter')e.target.blur();};
+$('plRe').onclick=()=>{PL=null;PLM='shape';planUI();controls.enabled=false;window.EveryStreet.setRoute(null);$('plGo').hidden=$('plRe').hidden=$('plSave').hidden=$('plStrava').hidden=true;$('plT').textContent='Drag across the map to pick the area you want to walk';};
 $('plX').onclick=closePlan;
 $('plGo').onclick=()=>{if(PL&&PL.plan)gpxDownload(PL.plan.p,`Every Street ${$('plD').value} mi loop`);};
 $('plStrava').onclick=()=>{if(PL&&PL.plan)toStrava(PL.plan.p,`Every Street ${$('plD').value} mi loop`);};
