@@ -546,8 +546,20 @@ function sDecode(str){let i=0,lat=0,lng=0;const out=[];while(i<str.length){for(l
 async function sServer(){const C=ES.Cloud;if(!C.signedIn())return false;
   const call=async()=>{const r=await fetch(C.FUNCTIONS+'/strava-hook',{method:'POST',headers:{'Content-Type':'application/json',apikey:C.PUBLIC_KEY,Authorization:'Bearer '+await C.accessToken()},body:JSON.stringify({action:'sync'})});return r.ok?r.json():null;};
   let j=await call();if(!j)return false;
-  if(!j.linked){const t=sLoad();if(!t)return true;sStore({...t,...await sToken({refresh_token:t.refresh_token})});j=await call();if(!j)return false;}
+  if(!j.linked){const t=sLoad();if(!t){sAfterLogin();return true;}sStore({...t,...await sToken({refresh_token:t.refresh_token})});j=await call();if(!j)return false;}
   await cloudSync();return true;}
+// Right after someone signs in, make sure their account is linked to Strava on the server, so walks sync
+// to every browser and the phone app. Someone who has used Strava with Every Street before is sent straight
+// through Strava's authorize page (Strava skips the approval screen for an app they've already approved);
+// anyone else gets a one-tap prompt. Only on sign-in, never on an ordinary page load or mid-walk.
+function sMarkLogin(){try{sessionStorage.setItem('es_justin',String(Date.now()));}catch(e){}}
+function sAfterLogin(){let fresh=false;try{fresh=Date.now()-Number(sessionStorage.getItem('es_justin')||0)<120000;sessionStorage.removeItem('es_justin');}catch(e){}
+  if(!fresh||REC||!ES.Cloud.signedIn())return;
+  if(ES.Progress.allWalks().some(w=>w.source==='strava'))return sConnect();
+  $('recbar').hidden=false;$('recT').textContent='Connect Strava?';
+  $('recS').innerHTML='Bring in your Strava walks and upload new ones automatically. <a href="#" id="sNudgeGo">Connect with Strava</a>';
+  $('sNudgeGo').onclick=e=>{e.preventDefault();$('recbar').hidden=true;$('recEnd').textContent='End walk';$('recEnd').onclick=stopRec;sConnect();};
+  $('recEnd').textContent='Not now';$('recEnd').onclick=()=>{$('recbar').hidden=true;$('recEnd').textContent='End walk';$('recEnd').onclick=stopRec;};}
 async function sPull(){if(sPulling)return;sPulling=true;
   try{if(await sServer().catch(()=>false)){sPulling=false;return;}}catch(e){}
   if(!sLoad()){sPulling=false;return;}
@@ -677,7 +689,7 @@ function acct(msg=''){const a=$('acct'),C=ES.Cloud,modal=!$('signModal').hidden;
   <span id="aM" style="font-weight:600"></span>`;
   try{$('aE').value=sessionStorage.getItem('acctEmail')||'';}catch(_){}
   const remember=()=>{try{sessionStorage.setItem('acctEmail',em())}catch(_){}};
-  const after=async(viaCode)=>{SENT=false;remember();ASKPW=viaCode;if(window.onSignedIn&&!viaCode){window.onSignedIn();cloudSync();return;}acct('Signed in. Syncing…');const r=await cloudSync();if($('aM'))$('aM').textContent=r;};
+  const after=async(viaCode)=>{SENT=false;remember();ASKPW=viaCode;sMarkLogin();setTimeout(sPull,1500);if(window.onSignedIn&&!viaCode){window.onSignedIn();cloudSync();return;}acct('Signed in. Syncing…');const r=await cloudSync();if($('aM'))$('aM').textContent=r;};
   if($('aIn'))$('aIn').onclick=async()=>{if(!okEm())return void($('aM').textContent='Enter your email address.');$('aM').textContent='Signing in…';try{await C.signInPassword(em(),$('aP').value);await after(false);}catch(x){$('aM').textContent=x.message;}};
   if($('aP'))$('aP').onkeydown=e=>{if(e.key==='Enter')$('aIn').click();};
   for(const id of ['aNew','aFg'])if($(id))$(id).onclick=()=>{remember();AM='code';acct();};
